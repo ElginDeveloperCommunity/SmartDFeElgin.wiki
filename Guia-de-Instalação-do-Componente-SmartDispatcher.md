@@ -1,5 +1,3 @@
-# Guia de Instalação do Componente SmartDispatcher
-
 ## Antes de iniciar a instalação
 
 É importante compreender o funcionamento da solução e seus principais componentes.
