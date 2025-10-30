@@ -1,4 +1,3 @@
-# Como Enviar Comandos aos Dispositivos
 
 A plataforma Veraciti permite o controle remoto dos dispositivos, possibilitando o envio de comandos para executar determinadas funções e facilitar o suporte técnico.
 
