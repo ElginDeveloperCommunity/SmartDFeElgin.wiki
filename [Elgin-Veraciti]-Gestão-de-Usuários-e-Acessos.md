@@ -1,5 +1,3 @@
-# Elgin Portal Veraciti
-
 ## Gestão de Usuários e Acessos
 
 ### Primários
