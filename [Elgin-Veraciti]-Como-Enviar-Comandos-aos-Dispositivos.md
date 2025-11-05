@@ -53,8 +53,8 @@ Existem duas formas de enviar comandos pela plataforma:
 
 ## Atualizando o emissor SmartNFCe
 Usando uma das duas formas descritas de enviar comandos pela plataforma:
-•	Por dispositivo individual
-•	Por empresa (abrangendo todos os dispositivos vinculados à empresa selecionada)
+- Por dispositivo individual
+- Por empresa (abrangendo todos os dispositivos vinculados à empresa selecionada)
 
 <img width="645" height="416" alt="image" src="https://github.com/user-attachments/assets/b5c6a976-74bd-4c86-9ebc-7ff06b40d0bf" />
 
