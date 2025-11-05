@@ -50,3 +50,16 @@ Existem duas formas de enviar comandos pela plataforma:
 
 - Os comandos só serão executados se os dispositivos estiverem **ligados** e **conectados à internet**.
 - Caso o dispositivo esteja offline, o comando permanecerá **pendente** até que ele volte a se comunicar com a plataforma.
+
+## Atualizando o emissor SmartNFCe
+Usando uma das duas formas descritas de enviar comandos pela plataforma:
+•	Por dispositivo individual
+•	Por empresa (abrangendo todos os dispositivos vinculados à empresa selecionada)
+
+<img width="645" height="416" alt="image" src="https://github.com/user-attachments/assets/b5c6a976-74bd-4c86-9ebc-7ff06b40d0bf" />
+
+Escolha a opção Atualizar software e depois clique em enviar comando.
+
+<img width="686" height="367" alt="image" src="https://github.com/user-attachments/assets/b23f37b8-0883-40b4-a8cd-a037dc1298fc" />
+
+O comando aparecerá em fila com status pendente, executando e quando for concluído o status mudará para sucesso.
