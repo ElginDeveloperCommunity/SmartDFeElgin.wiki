@@ -19,7 +19,9 @@ Para instalar o **Elgin SmartDFe**, você pode escolher entre duas opções de t
 Assista ao vídeo tutorial para acompanhar o passo a passo completo da instalação.
 
 <a href="https://youtu.be/eMpv0Ky9rK4">
-  <img src="https://img.youtube.com/vi/eMpv0Ky9rK4/maxresdefault.jpg" alt="Vídeo Tutorial de Instalação" width="600">
+
+<img width="1920" height="1080" alt="videoframe_2004" src="https://github.com/user-attachments/assets/5f087eb8-91a5-4ca6-b8a5-ce84d0ac8295" />
+
 </a>
 
 **[▶️ Assistir no YouTube](https://www.youtube.com/watch?v=eMpv0Ky9rK4)**
