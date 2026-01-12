@@ -20,7 +20,7 @@ Assista ao vídeo tutorial para acompanhar o passo a passo completo da instalaç
 
 <a href="https://youtu.be/eMpv0Ky9rK4">
 
-<img width="1920" height="1080" alt="videoframe_2004" src="https://github.com/user-attachments/assets/5f087eb8-91a5-4ca6-b8a5-ce84d0ac8295" />
+<img width="600" alt="videoframe_2004" src="https://github.com/user-attachments/assets/5f087eb8-91a5-4ca6-b8a5-ce84d0ac8295" />
 
 </a>
 
