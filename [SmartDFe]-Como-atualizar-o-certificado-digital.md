@@ -1,6 +1,6 @@
 # Como atualizar o certificado digital
 
-Para atualizar o certificado digital de um CNPJ, siga o procedimento abaixo:
+Para atualizar o certificado digital do PDV, acesse https://console.veraciti.com.br e siga o procedimento abaixo:
 
 1. Acesse a página de Dispositivos.
 
