@@ -6,7 +6,7 @@ A configuração de White Label do Portal Veraciti é realizada exclusivamente p
 
 ## Como Solicitar a Configuração
 
-Para solicitar a personalização, é necessário enviar o formulário preenchido juntamente com o logotipo da empresa por e-mail para os contatos abaixo:
+Para solicitar a personalização, é necessário enviar os dados preenchidos juntamente com o logotipo da empresa por e-mail para os contatos abaixo:
 
 * jean.santos@elgin.com.br
 * felipe.moreira@elgin.com.br
