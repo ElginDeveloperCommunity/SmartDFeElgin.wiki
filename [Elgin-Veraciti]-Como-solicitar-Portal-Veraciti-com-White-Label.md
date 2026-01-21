@@ -21,6 +21,7 @@ No e-mail de solicitação, devem constar as seguintes informações:
   * .jpeg
   * .png
   * .webp
+* Tamanho máximo 10 mb.
 
 ## Itens Personalizáveis
 
