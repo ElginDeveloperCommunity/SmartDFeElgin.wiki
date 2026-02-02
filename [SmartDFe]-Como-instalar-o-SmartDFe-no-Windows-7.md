@@ -26,6 +26,17 @@ Agora deve seguir a instalação padrão conforme vídeo baixo:
 
 **[▶️ Assistir no YouTube](https://www.youtube.com/watch?v=eMpv0Ky9rK4)**
 
+É necessário copiar o arquivo SmartNFCeConfig.json, fornecido pelo time de Integração da Elgin, para que a Software House realize a ativação no Windows 7.
+
+O arquivo deve ser copiado para o diretório:
+C:\SmartNFCe\emissor
+
+Após a cópia, é necessário iniciar os serviços:
+
+• SmartAgent  
+• SmartExpress  
+• SmartMonitor
+
 
 
 Em algumas versões do Windows 7 é necessário executar o aplicativo SmartAgent.exe na pasta C:\SmartNFCe\emissor esperar alguns segundos e permitir o aplicativo no Windows Defender Firewall.
