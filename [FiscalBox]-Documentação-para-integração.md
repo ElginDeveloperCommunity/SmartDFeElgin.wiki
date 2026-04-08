@@ -1,4 +1,4 @@
-# API ElginSmartNFCe
+# API FiscalBox 
 
 ## Visão Geral
 
@@ -15,7 +15,6 @@ Utilize o IP configurado na sua rede.
 ## Autenticação
 
 - **Tipo:** Bearer Token
-- **Variável no Postman:** `fb9ff5c0-2777-4e94-988f-d910958d28db`
 
 ---
 
