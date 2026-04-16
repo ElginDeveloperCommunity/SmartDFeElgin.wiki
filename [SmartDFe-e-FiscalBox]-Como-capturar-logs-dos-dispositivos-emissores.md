@@ -21,9 +21,17 @@ Seleciona o comando “Solicitar logs” e clique em enviar comando.
 
 <img width="680" height="495" alt="image" src="https://github.com/user-attachments/assets/b80ae817-d801-4043-ad40-7c0b2ae074e6" />
 
-Pronto, seu comando foi enviado. Após enviado o comando ficará no histórico e você deverá aguardar até que o campo status fique com status de “sucesso”. 
+Após o envio, o comando ficará disponível no histórico do sistema.
 
-Aparecerá um ícone de um clipe . Clique na para abrir o comando e clique em “Baixar logs”. 
+Aguarde até que o campo Status seja atualizado para “Sucesso”, indicando que a execução foi concluída corretamente.
+
+Após isso:
+
+Será exibido um ícone de clipe ao lado do comando.
+Clique na seta para expandir os detalhes da execução.
+Em seguida, clique na opção “Baixar arquivo” para realizar o download dos arquivos.
+
+Os logs são importantes para análise e diagnóstico de possíveis problemas.
 
 <img width="886" height="525" alt="image" src="https://github.com/user-attachments/assets/8fbc4acc-b073-4840-b417-710b1eb4d143" />
 
