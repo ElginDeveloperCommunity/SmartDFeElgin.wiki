@@ -1,5 +1,9 @@
 # Guia de testes — Elgin Veraciti: Emissores Terceiros
 
+<img height="250" alt="WhatsApp Image 2026-04-28 at 14 43 57 (1)" src="https://github.com/user-attachments/assets/b58e831d-60f1-4111-8252-4856518318d7" />
+
+---
+
 A linha completa de documentos fiscais da Elgin oferece praticidade e segurança para que a Software House possa focar no principal objetivo do seu software. Disponibilizamos um software para Windows que monitora o diretório onde seu sistema armazena os XMLs, realizando a custódia dos documentos fiscais de forma automática.
 
 ---
