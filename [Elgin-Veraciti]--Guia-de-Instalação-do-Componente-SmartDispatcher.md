@@ -10,7 +10,7 @@
 Antes de iniciar, certifique-se de ter em mãos:
 
 - **Licença** fornecida pela Elgin
-- **Client ID** gerado no portal Veraciti
+- **Client ID** fornecida pela Elgin
 - **Certificado digital** do cliente e respectiva senha
 - Permissão de **administrador** no sistema operacional Windows
 
