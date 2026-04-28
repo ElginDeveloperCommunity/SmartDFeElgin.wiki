@@ -2,6 +2,8 @@
 
 A linha completa de documentos fiscais da Elgin oferece praticidade e segurança para que a Software House possa focar no principal objetivo do seu software. Disponibilizamos um software para Windows que monitora o diretório onde seu sistema armazena os XMLs, realizando a custódia dos documentos fiscais de forma automática.
 
+<img width="2560" height="753" alt="Novo Projeto" src="https://github.com/user-attachments/assets/21c0ddcf-d1b1-48ab-aca0-ebfc5b3ea1b9" />
+
 ---
 
 ## Visão Geral
