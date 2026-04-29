@@ -1,4 +1,5 @@
-# Guia de testes — Elgin Veraciti: Emissores Terceiros
+# Como iniciar com Elgin Veraciti: Emissores Terceiros
+
 
 <img height="250" alt="WhatsApp Image 2026-04-28 at 14 43 57 (1)" src="https://github.com/user-attachments/assets/b58e831d-60f1-4111-8252-4856518318d7" />
 
