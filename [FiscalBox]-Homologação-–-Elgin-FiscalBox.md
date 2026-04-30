@@ -102,6 +102,8 @@ Durante o processo de homologação, utilize o roteiro de testes para acompanhar
 
 🔗 [Roteiro de Testes e Integração]([URL])
 
+[Roteiro_Homologacao_SmartDFe e FiscalBox.xlsx](https://github.com/user-attachments/files/27258765/Roteiro_Homologacao_SmartDFe.e.FiscalBox.xlsx)
+
 ---
 
 ## Suporte
