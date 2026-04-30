@@ -2,10 +2,9 @@
 
 ## Visão Geral
 
-API responsável pela comunicação com o dispositivo FiscalBox para emissão e gerenciamento de documentos fiscais
-
-🌐 **Base URL**
-`http://[IP_FISCALBOX]:3001`
+API responsável pela comunicação com o software SmartDFe e o dispositivo FiscalBox para emissão e gerenciamento de documentos fiscais
+Quando utilizar a versão software - SmartDFe  :🌐 Base URL http://localhost:3001
+Quando utilizar a versão hardware - FiscalBox :🌐 Base URL http://[IP_FISCALBOX]:3001
 
 ℹ️ **Exemplo:** `http://192.168.0.19:3001`
 Utilize o IP configurado na sua rede.
@@ -15,6 +14,8 @@ Utilize o IP configurado na sua rede.
 ## Autenticação
 
 - **Tipo:** Bearer Token
+
+Token deve ser solicitado para o time de suporte no📱 +55 11 99851-9559 — selecione a opção 2
 
 ---
 
