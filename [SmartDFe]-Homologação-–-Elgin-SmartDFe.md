@@ -79,7 +79,7 @@ Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ. Re
 
 Oferece suporte completo para emissão, geração de DANFE e impressão via spooler do Windows. A documentação é acessível localmente após a instalação do SmartDFe:
 
-🔗 [Documentação — API E1 (Swagger)](http://localhost:8080/swagger/index.html)
+🔗 [Documentação — API E1 (Swagger)](http://localhost:4001/swagger/index.html)
 
 #### Software Exemplo de Integração
 
