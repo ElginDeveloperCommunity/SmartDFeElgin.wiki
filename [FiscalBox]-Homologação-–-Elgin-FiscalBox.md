@@ -80,13 +80,13 @@ Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ. Re
 
 > Para este tipo de integração, o ERP/PDV deve montar o XML. No link a seguir você encontrará alguns modelos de XML de exemplo:
 >
-> 🔗 [XML Exemplos]([URL])
+> 🔗 [XML Exemplos](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/XML%20Exemplos)
 
 #### Software Exemplo de Integração
 
 Exemplos de integração em diversas linguagens de programação estão disponíveis no repositório oficial:
 
-🔗 [Exemplos de Integração]([URL])
+🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Exemplos)
 
 > Caso necessite de ajuda na escolha do modelo, nossa equipe de especialistas está disponível para orientá-lo na definição do tipo de integração e da arquitetura mais adequados às suas necessidades técnicas.
 
