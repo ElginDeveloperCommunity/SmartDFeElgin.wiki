@@ -1,0 +1,108 @@
+# Homologação – Elgin SmartDFe
+
+A linha completa de documentos fiscais da Elgin oferece praticidade e segurança para que a Software House possa focar no principal objetivo do seu software.
+
+Disponibilizamos diferentes opções para emissão de documentos fiscais, além de recursos para gestão e monitoramento das operações realizadas nos ambientes de seus clientes.
+
+<img width="886" height="489" alt="image" src="https://github.com/user-attachments/assets/d7414932-c5ae-468d-b206-b60234ed5a34" />
+
+---
+
+## Visão Geral
+
+O SmartDFe auxilia nos processos abaixo:
+
+- Controle de numeração
+- Gestão de contingência, inutilização e cancelamento por substituição
+- Assinatura do XML
+- Cálculo total de impostos
+- Criação do QR Code
+- Custódia dos documentos na nuvem
+- Totalmente integrado com plataforma completa de gestão fiscal
+- Gestão remota de dispositivos via portal Veraciti
+
+---
+
+## Guia de Integração — Elgin SmartDFe
+
+### 1. Contato com a Equipe Elgin
+
+Entre em contato com nosso time de especialistas pelo canal oficial de WhatsApp:
+
+📱 **+55 11 99851-9559** — selecione a opção 2
+
+Um especialista irá criar seu cadastro no portal Veraciti e gerar seu **Client ID**.
+
+---
+
+### 2. Instalação do Ambiente de Homologação
+
+Com o Client ID em mãos, faça o download do instalador:
+
+🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Instaladores)
+
+Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
+
+🔗 [Guia de Instalação do Elgin SmartDFe](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe)
+
+---
+
+### 3. Escolhendo o Tipo de Integração
+
+O Elgin SmartDFe oferece diferentes modalidades de integração para se adaptar à arquitetura do seu software:
+
+- Biblioteca — DLL
+- API REST
+- Outros modelos de integração
+
+> Nossa equipe de especialistas está disponível para orientar você na escolha da abordagem mais adequada às suas necessidades técnicas. Além disso, o SmartDFe oferece suporte completo para geração e impressão de PDF dos documentos fiscais.
+
+Após a instalação, escolha o tipo de integração mais adequado ao seu software. Documentações específicas estão disponíveis para cada modalidade.
+
+#### Biblioteca — DLL
+
+Oferece suporte completo para emissão, geração de XML, geração de DANFE e impressão.
+
+🔗 [Documentação — Componente DLL](https://elgindevelopercommunity.github.io/group__g11.html)
+
+Para utilizar esta modalidade, baixe a DLL correspondente:
+
+🔗 [Download das Bibliotecas](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Bibliotecas)
+
+#### API Direta
+
+Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ. Retorna o XML assinado ou o resultado da requisição.
+
+🔗 [Documentação — API Direta (SmartDFe)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BFiscalBox%5D-Documenta%C3%A7%C3%A3o-para-integra%C3%A7%C3%A3o)
+
+#### API E1
+
+Oferece suporte completo para emissão, geração de DANFE e impressão via spooler do Windows. A documentação é acessível localmente após a instalação do SmartDFe:
+
+🔗 [Documentação — API E1 (Swagger)](http://localhost:8080/swagger/index.html)
+
+#### Software Exemplo de Integração
+
+Exemplos de integração em diversas linguagens de programação estão disponíveis no repositório oficial:
+
+🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Exemplos)
+
+---
+
+### 4. Integrando seu Software
+
+Após escolher o tipo de integração e baixar todo o material de apoio, insira todas as funções presentes na documentação. Para melhor apoiá-lo, utilize como base o roteiro de integração abaixo.
+
+#### Roteiro de Testes e Integração
+
+Durante o processo de homologação, utilize o roteiro de testes para acompanhar a evolução da integração. Ao final, envie o roteiro preenchido ao time Elgin conforme as instruções disponíveis no link abaixo:
+
+🔗 [Roteiro de Testes e Integração]([URL])
+
+---
+
+## Suporte
+
+Em caso de dúvidas durante o processo de integração ou homologação, entre em contato com a equipe de especialistas Elgin:
+
+📱 **+55 11 99851-9559** — opção 2
