@@ -46,7 +46,7 @@ Com o Client ID em mãos, faça o download do instalador:
 
 Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
 
-🔗 [Guia de Instalação do Elgin FiscalBox](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BFiscalBox%5D-Homologa%C3%A7%C3%A3o-%E2%80%93-Elgin-FiscalBox)
+🔗 [Guia de Instalação do Elgin FiscalBox](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe)
 
 > **OBS:** Caso já tenha recebido o FiscalBox físico, siga as instruções abaixo:
 >
