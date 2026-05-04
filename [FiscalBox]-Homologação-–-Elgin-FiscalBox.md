@@ -40,6 +40,14 @@ Um especialista irá criar seu cadastro no portal Veraciti e gerar seu **Client 
 
 ### 2. Instalação do Ambiente de Homologação
 
+Não é necessário aguardar o envio do hardware para iniciar o processo de homologação.
+
+A integração pode ser iniciada imediatamente por meio da instalação do SmartDFe, utilizando as requisições direcionadas para o ambiente local conforme abaixo:
+
+Base URL: http://localhost:3001
+
+Dessa forma, é possível realizar todos os testes e validações da integração antecipadamente, garantindo maior agilidade no processo de homologação.
+
 Com o Client ID em mãos, faça o download do instalador:
 
 🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Instaladores)
