@@ -42,11 +42,11 @@ Um especialista irá criar seu cadastro no portal Veraciti e gerar seu **Client 
 
 Com o Client ID em mãos, faça o download do instalador:
 
-🔗 [Baixar Instalador]([URL])
+🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Instaladores)
 
 Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
 
-🔗 [Guia de Instalação do Elgin FiscalBox]([URL])
+🔗 [Guia de Instalação do Elgin FiscalBox](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BFiscalBox%5D-Homologa%C3%A7%C3%A3o-%E2%80%93-Elgin-FiscalBox)
 
 > **OBS:** Caso já tenha recebido o FiscalBox físico, siga as instruções abaixo:
 >
@@ -66,17 +66,17 @@ O Elgin FiscalBox oferece diferentes modalidades de integração para se adaptar
 
 Integração exclusiva para **Windows**. Oferece suporte completo para emissão, geração de XML, geração de DANFE e impressão.
 
-🔗 [Documentação — Componente DLL]([URL])
+🔗 [Documentação — Componente DLL](https://elgindevelopercommunity.github.io/group__g11.html)
 
 Para utilizar esta modalidade, baixe a DLL correspondente:
 
-🔗 [Download das Bibliotecas]([URL])
+🔗 [Download das Bibliotecas](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Bibliotecas)
 
 #### API REST (API Direta)
 
 Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ. Retorna o XML assinado ou o resultado da requisição.
 
-🔗 [Documentação — API Direta (FiscalBox)]([URL])
+🔗 [Documentação — API Direta (FiscalBox)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Documenta%C3%A7%C3%A3o-para-integra%C3%A7%C3%A3o)
 
 > Para este tipo de integração, o ERP/PDV deve montar o XML. No link a seguir você encontrará alguns modelos de XML de exemplo:
 >
