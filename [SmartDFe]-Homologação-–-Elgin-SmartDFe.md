@@ -73,7 +73,7 @@ Para utilizar esta modalidade, baixe a DLL correspondente:
 
 Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ. Retorna o XML assinado ou o resultado da requisição.
 
-🔗 [Documentação — API Direta (SmartDFe)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BFiscalBox%5D-Documenta%C3%A7%C3%A3o-para-integra%C3%A7%C3%A3o)
+🔗 [Documentação — API Direta (SmartDFe)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe)
 
 #### API E1
 
