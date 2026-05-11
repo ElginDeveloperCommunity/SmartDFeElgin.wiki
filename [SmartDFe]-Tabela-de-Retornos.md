@@ -1,3 +1,5 @@
+Nessa documentação você encontrará códigos de retorno do software de emissão da Elgin e os retornos padrão da Sefaz. Use a documentação [SmartDFe e FiscalBox] Campos Json Retorno Emissor no link : https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor para tratar seus retornos.
+
 # Tabela de Retornos campo cStat - SmartNFCe
 
 ## Retorno do Emissor
