@@ -3,7 +3,7 @@ Nessa documentação você encontrará códigos de retorno do software de emiss�
 
 Exemplo de fluxo para tratamento de retorno:
 
-<img width="900"  alt="Fluxo_retorno_SmartDFe" src="https://github.com/user-attachments/assets/f439b6ea-13a5-4c89-b777-2a9821c28906" />
+<img width="750"  alt="Fluxo_retorno_SmartDFe" src="https://github.com/user-attachments/assets/f439b6ea-13a5-4c89-b777-2a9821c28906" />
 
 # Tabela de Retornos campo cStat - SmartNFCe
 
