@@ -33,7 +33,6 @@ Envia o XML de uma NFC-e ou NF-e para emissão.
 - **Método:** `POST`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/xml/uuid`
 - **Headers:**
-  - `Authorization: Bearer {{Token}}`
   - `Content-Type: multipart/form-data`
 - **Body (form-data):**
   - `xml` — Arquivo `.xml` da NFC-e
