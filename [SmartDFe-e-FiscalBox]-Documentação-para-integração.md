@@ -1,23 +1,26 @@
-# API FiscalBox 
+# API FiscalBox — Documentação de Integração
 
 ## Visão Geral
 
-API responsável pela comunicação com o software SmartDFe e o dispositivo FiscalBox para emissão e gerenciamento de documentos fiscais.
+API responsável pela comunicação com o software **SmartDFe** e o dispositivo **FiscalBox** para emissão e gerenciamento de documentos fiscais.
 
-Quando utilizar a versão software - SmartDFe  :🌐 Base URL http://localhost:3001
+| Versão | Base URL |
+|--------|----------|
+| Software (SmartDFe) | `http://localhost:3001` |
+| Hardware (FiscalBox) | `http://[IP_FISCALBOX]:3001` |
 
-Quando utilizar a versão hardware - FiscalBox :🌐 Base URL http://[IP_FISCALBOX]:3001
-
-ℹ️ **Exemplo:** `http://192.168.0.19:3001`
-Utilize o IP configurado na sua rede.
+> **Exemplo:** `http://192.168.0.19:3001` — utilize o IP configurado na sua rede.
 
 ---
 
-## Autenticação
+## Retornos
 
-- **Tipo:** Bearer Token
+As respostas dos endpoints retornam um JSON com o campo `cStat`, que é o código de status oficial da Sefaz. Recomenda-se utilizar os campos `xMotivo` e `data` para entender rejeições e o conteúdo da resposta.
 
-Token deve ser solicitado para o time de suporte no📱 +55 11 99851-9559 — selecione a opção 2
+Referências úteis:
+
+- [Campos JSON disponíveis no retorno do emissor](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor)
+- [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos)
 
 ---
 
@@ -25,47 +28,40 @@ Token deve ser solicitado para o time de suporte no📱 +55 11 99851-9559 — se
 
 ### 1. EmitirNota
 
-**Função**
-Envia o XML de uma NFCe e NFe para emissão.
+Envia o XML de uma NFC-e ou NF-e para emissão.
 
-**Requisição**
-- **Método:** POST
+- **Método:** `POST`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/xml/uuid`
 - **Headers:**
   - `Authorization: Bearer {{Token}}`
   - `Content-Type: multipart/form-data`
-- **Body:**
-  - `xml`: Arquivo `.xml` da NFC-e.
-  - `uuid`: Identificador único.
+- **Body (form-data):**
+  - `xml` — Arquivo `.xml` da NFC-e
+  - `uuid` — Identificador único
 
-**Resposta**
-- `200 OK` → Retorna a chave da NFCe (chNFe) e status da emissão.
+**Resposta:** Retorna o `cStat` com sucesso ou rejeição e os dados pertinentes ao documento fiscal.
 
 ---
 
 ### 2. ConsultarNota
 
-**Função**
-Consulta o status de uma NFC-e pela chave.
+Consulta o status de uma NFC-e pela chave de acesso.
 
-**Requisição**
-- **Método:** GET
+- **Método:** `GET`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/{{Chave NFCE}}`
 
-**Resposta**
-- Retorna os dados completos da NFCe (XML autorizado, protocolo, status).
+**Resposta:** Retorna o `cStat` com o resultado e os dados pertinentes ao documento fiscal.
 
 ---
 
 ### 3. CancelarNota
 
-**Função**
 Cancela uma NFC-e autorizada.
 
-**Requisição**
-- **Método:** POST
+- **Método:** `POST`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/{{Chave NFCE}}/cancel`
 - **Body (JSON):**
+
 ```json
 {
   "justificativa": "cancelado pelo emissor",
@@ -73,20 +69,18 @@ Cancela uma NFC-e autorizada.
 }
 ```
 
-**Resposta**
-- Confirmação do cancelamento com protocolo da SEFAZ.
+**Resposta:** Retorna o `cStat` com o resultado e os dados pertinentes ao cancelamento.
 
 ---
 
-### 4. CancelamentoPorSubstituicao
+### 4. CancelamentoPorSubstituição
 
-**Função**
 Cancela a NFC-e substituindo por outra nota.
 
-**Requisição**
-- **Método:** POST
+- **Método:** `POST`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/{{Chave NFCE}}/cancellationBySubstitution`
 - **Body (JSON):**
+
 ```json
 {
   "chCFeRef": "Chave da chCFeRef",
@@ -95,34 +89,36 @@ Cancela a NFC-e substituindo por outra nota.
 }
 ```
 
+**Resposta:** Retorna o `cStat` com o resultado e os dados pertinentes ao documento fiscal.
+
 ---
 
 ### 5. CartaDeSubstituição
 
-**Função**
 Emite uma Carta de Correção Eletrônica (CC-e).
 
-**Requisição**
-- **Método:** POST
+- **Método:** `POST`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfe/{{Chave NFCE}}/electronicCorrectionLetter`
 - **Body (JSON):**
+
 ```json
 {
   "xCorrecao": "ncm invalido"
 }
 ```
 
+**Resposta:** Retorna o `cStat` com o resultado e os dados pertinentes ao documento fiscal.
+
 ---
 
 ### 6. InutilizarNumeracao
 
-**Função**
 Solicita a inutilização de numeração de notas não utilizadas.
 
-**Requisição**
-- **Método:** POST
+- **Método:** `POST`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/discard`
 - **Body (JSON):**
+
 ```json
 {
   "ano": "25",
@@ -136,27 +132,26 @@ Solicita a inutilização de numeração de notas não utilizadas.
 }
 ```
 
+**Resposta:** Retorna o `cStat` com o resultado e os dados pertinentes à numeração inutilizada.
+
 ---
 
 ### 7. ProcessamentoContingencia
 
-**Função**
 Consulta notas emitidas em contingência.
 
-**Requisição**
-- **Método:** GET
+- **Método:** `GET`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/processamentocontigencia`
+
+**Resposta:** Retorna os documentos processados em contingência pelo SmartDFe ou FiscalBox. A execução apaga o histórico.
 
 ---
 
 ### 8. ConsultarStatusUUID
 
-**Função**
-Consulta o status da emissão por uuid, armazena as 100 últimas emissões.
+Consulta o status da emissão por UUID. Armazena as 100 últimas emissões.
 
-**Requisição**
-- **Método:** GET
+- **Método:** `GET`
 - **URL:** `http://192.168.0.19:3001/api/v1/nfce/authorization/status/uuid`
 
-**Resposta**
-- Retorna os dados completos da transação pelo uuid enviado, seja emissão, rejeição, contingência, etc.
+**Resposta:** Retorna os dados completos da transação pelo UUID enviado (emissão, rejeição, contingência, etc.).
