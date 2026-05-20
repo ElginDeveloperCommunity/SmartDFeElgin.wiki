@@ -19,9 +19,9 @@ As respostas dos endpoints retornam um JSON com o campo `cStat`, que é o códig
 
 Referências úteis:
 
-- <a href="https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor" target="_blank" rel="noopener noreferrer">Campos JSON disponíveis no retorno do emissor</a>
+- [Campos JSON disponíveis no retorno do emissor](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor)
+- [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos)
 
-- <a href="https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos" target="_blank" rel="noopener noreferrer">Tabela de retornos Sefaz</a>
 ---
 
 ## Endpoints
