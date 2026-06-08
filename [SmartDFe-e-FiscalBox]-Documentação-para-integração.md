@@ -26,7 +26,7 @@ Referências úteis:
 
 ## Endpoints
 
-1. EmitirNota
+### 1. EmitirNota
 
 Envia o XML de uma NFC-e ou NF-e para emissão.
 
