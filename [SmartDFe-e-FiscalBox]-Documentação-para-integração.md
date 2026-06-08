@@ -26,19 +26,49 @@ Referências úteis:
 
 ## Endpoints
 
-### 1. EmitirNota
+1. EmitirNota
 
 Envia o XML de uma NFC-e ou NF-e para emissão.
 
-- **Método:** `POST`
-- **URL:** `http://192.168.0.19:3001/api/v1/nfce/xml/uuid`
-- **Headers:**
-  - `Content-Type: multipart/form-data`
-- **Body (form-data):**
-  - `xml` — Arquivo `.xml` da NFC-e
-  - `uuid` — Identificador único
+**Método:** `POST`
 
-**Resposta:** Retorna o `cStat` com sucesso ou rejeição e os dados pertinentes ao documento fiscal.
+**URL:**
+`http://192.168.0.19:3001/api/v1/nfce/xml/uuid`
+
+**Headers:**
+
+```
+Content-Type: multipart/form-data
+```
+
+**Body (form-data):**
+
+| Campo | Tipo             | Obrigatório | Descrição                                                                     |
+| ----- | ---------------- | ----------- | ----------------------------------------------------------------------------- |
+| xml   | Arquivo ou Texto | Sim         | Pode ser enviado como um arquivo `.xml` ou como o conteúdo XML em texto puro. |
+| uuid  | String           | Sim         | Identificador único da requisição.                                            |
+
+**Exemplo 1 – Envio de arquivo**
+
+* Chave: `xml`
+* Tipo: `File`
+* Valor: `nota.xml`
+
+**Exemplo 2 – Envio de XML em texto**
+
+* Chave: `xml`
+* Tipo: `Text`
+* Valor:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe>
+    ...
+</NFe>
+```
+
+**Resposta:**
+Retorna o resultado do processamento contendo o código de status (`cStat`), mensagem de retorno e demais informações da NFC-e/NF-e emitida ou rejeitada.
 
 ---
 
