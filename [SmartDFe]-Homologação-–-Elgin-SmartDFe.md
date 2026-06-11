@@ -12,7 +12,7 @@ Disponibilizamos diferentes opções para emissão de documentos fiscais, além 
 
 ## SmartDFe (software emissor)
 
-Responsável pela emissão e processamento dos documentos fiscais.
+Responsável pela emissão e processamento dos documentos fiscais. O software é destinado a sistema operacional windows e deve ser instalado por pdv ou servidor local.
 
 ### Recursos
 
