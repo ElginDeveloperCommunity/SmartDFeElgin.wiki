@@ -8,20 +8,59 @@ Disponibilizamos diferentes opções para emissão de documentos fiscais, além 
 
 ---
 
-## Visão Geral
+# Plataforma Completa de Emissão Fiscal
 
-O SmartDFe auxilia nos processos abaixo:
+## SmartDFe (software emissor)
 
-- Controle de numeração
-- Gestão de contingência, inutilização e cancelamento por substituição
-- Assinatura do XML
+Responsável pela emissão e processamento dos documentos fiscais.
+
+### Recursos
+
+- Controle de numeração fiscal
+- Gestão automática de contingência
+- Assinatura digital dos XMLs
 - Cálculo total de impostos
-- Criação do QR Code
-- Custódia dos documentos na nuvem
-- Totalmente integrado com plataforma completa de gestão fiscal
-- Gestão remota de dispositivos via portal Veraciti
+- Geração automática de QR Code
+- Custódia dos documentos em nuvem
+- Auxílio na geração do xml
+- Geração do DANFE (Documento Auxiliar da Nota Fiscal Eletrônica).
+- Suporte à impressão em impressoras térmicas, incluindo modelos da Elgin e de outros fabricantes compatíveis.
+- Integração simplificada para aplicações que já geram XML
 
 ---
+
+## Portal Veraciti (Gestão e Inteligência Fiscal)
+
+Plataforma centralizada para gestão, monitoramento e análise das operações fiscais.
+
+### Gestão e Monitoramento
+
+- Dashboard executivo com consolidação de receitas, impostos, produtos e indicadores
+- Monitoramento de rejeições, contingências e certificados digitais
+- Gestão centralizada de dispositivos emissores
+- Execução de comandos remotos
+- Gestão de usuários e permissões
+- Download de documentos fiscais individuais ou em lote
+- Custódia centralizada dos documentos
+- Envio programado de documentos por e-mail
+- Acompanhamento em tempo real das operações fiscais
+
+---
+
+## Benefícios da Solução Completa
+
+Ao utilizar o FiscalBox em conjunto com o Portal Veraciti, sua empresa conta com uma plataforma fiscal completa que une:
+
+- Emissão fiscal robusta e automatizada
+- Monitoramento centralizado
+- Governança e compliance fiscal
+- Armazenamento seguro dos documentos
+- Gestão remota dos dispositivos
+- Inteligência operacional através de dashboards e indicadores
+
+---
+
+## Como iniciar a homologação? Simples, siga os passos abaixo.
 
 ## Guia de Integração — Elgin SmartDFe
 
@@ -98,6 +137,11 @@ Após escolher o tipo de integração e baixar todo o material de apoio, insira 
 Durante o processo de homologação, utilize o roteiro de testes para acompanhar a evolução da integração. Ao final, envie o roteiro preenchido ao time Elgin conforme as instruções disponíveis no link abaixo:
 
 🔗 [Roteiro_Homologacao_SmartDFe e FiscalBox.xlsx](https://github.com/user-attachments/files/27258765/Roteiro_Homologacao_SmartDFe.e.FiscalBox.xlsx)
+
+Durante o processo de integração, é imprescindível realizar o tratamento adequado dos retornos da API. Recomenda-se utilizar os campos cStat, xMotivo e data como referência para identificar autorizações, rejeições e demais informações presentes na resposta.
+
+- [Campos JSON disponíveis no retorno do emissor](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor)
+- [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos)
 
 ---
 
