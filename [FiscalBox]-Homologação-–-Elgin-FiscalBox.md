@@ -11,8 +11,6 @@ Disponibilizamos diferentes opções para emissão de documentos fiscais, além 
 
 # Plataforma Completa de Emissão Fiscal
 
-A solução é composta por dois módulos integrados:
-
 ## FiscalBox (Hardware emissor)
 
 Responsável pela emissão e processamento dos documentos fiscais.
