@@ -142,6 +142,12 @@ Durante o processo de homologação, utilize o roteiro de testes para acompanhar
 
 🔗 [Roteiro_Homologacao_SmartDFe e FiscalBox.xlsx](https://github.com/user-attachments/files/27258765/Roteiro_Homologacao_SmartDFe.e.FiscalBox.xlsx)
 
+
+Durante o processo de integração, é imprescindível realizar o tratamento adequado dos retornos da API. Recomenda-se utilizar os campos cStat, xMotivo e data como referência para identificar autorizações, rejeições e demais informações presentes na resposta.
+
+- [Campos JSON disponíveis no retorno do emissor](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor)
+- [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos)
+
 ---
 
 ## Suporte
