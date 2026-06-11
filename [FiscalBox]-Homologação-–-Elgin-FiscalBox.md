@@ -58,7 +58,7 @@ Ao utilizar o FiscalBox em conjunto com o Portal Veraciti, sua empresa conta com
 
 ---
 
-Como iniciar a homologação? Simples, siga os passoa abaixo.
+# Como iniciar a homologação? Simples, siga os passoa abaixo.
 
 ## Guia de Integração — Elgin FiscalBox
 
