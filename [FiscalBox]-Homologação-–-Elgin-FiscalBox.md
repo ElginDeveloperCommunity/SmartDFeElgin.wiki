@@ -9,20 +9,54 @@ Disponibilizamos diferentes opções para emissão de documentos fiscais, além 
 
 ---
 
-## Visão Geral
+# Plataforma Completa de Emissão Fiscal
 
-O FiscalBox auxilia nos processos abaixo:
+A solução é composta por dois módulos integrados:
 
-- Controle de numeração
-- Gestão de contingência, inutilização e cancelamento por substituição
-- Assinatura do XML
+## FiscalBox (Hardware emissor)
+
+Responsável pela emissão e processamento dos documentos fiscais.
+
+### Recursos
+
+- Controle de numeração fiscal
+- Gestão automática de contingência
+- Assinatura digital dos XMLs
 - Cálculo total de impostos
-- Criação do QR Code
-- Custódia dos documentos na nuvem
-- Totalmente integrado com plataforma completa de gestão fiscal
-- Gestão remota de dispositivos via portal Veraciti
+- Geração automática de QR Code
+- Custódia dos documentos em nuvem
+- Integração simplificada para aplicações que já geram XML
 
-> **Nota:** Caso sua aplicação já realize a criação do XML, é possível adaptá-la para enviar o arquivo diretamente ao FiscalBox. Consulte os exemplos disponíveis para mais detalhes.
+---
+
+## Portal Veraciti (Gestão e Inteligência Fiscal)
+
+Plataforma centralizada para gestão, monitoramento e análise das operações fiscais.
+
+### Gestão e Monitoramento
+
+- Dashboard executivo com consolidação de receitas, impostos, produtos e indicadores
+- Monitoramento de rejeições, contingências e certificados digitais
+- Gestão centralizada de dispositivos emissores
+- Execução de comandos remotos
+- Gestão de usuários e permissões
+- Download de documentos fiscais individuais ou em lote
+- Custódia centralizada dos documentos
+- Envio programado de documentos por e-mail
+- Acompanhamento em tempo real das operações fiscais
+
+---
+
+## Benefícios da Solução Completa
+
+Ao utilizar SmartDFe ou FiscalBox em conjunto com o Portal Veraciti, sua empresa conta com uma plataforma fiscal completa que une:
+
+- Emissão fiscal robusta e automatizada
+- Monitoramento centralizado
+- Governança e compliance fiscal
+- Armazenamento seguro dos documentos
+- Gestão remota dos dispositivos
+- Inteligência operacional através de dashboards e indicadores
 
 ---
 
