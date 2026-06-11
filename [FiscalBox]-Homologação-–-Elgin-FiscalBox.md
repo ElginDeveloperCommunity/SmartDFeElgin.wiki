@@ -47,7 +47,7 @@ Plataforma centralizada para gestão, monitoramento e análise das operações f
 
 ## Benefícios da Solução Completa
 
-Ao utilizar FiscalBox em conjunto com o Portal Veraciti, sua empresa conta com uma plataforma fiscal completa que une:
+Ao utilizar o FiscalBox em conjunto com o Portal Veraciti, sua empresa conta com uma plataforma fiscal completa que une:
 
 - Emissão fiscal robusta e automatizada
 - Monitoramento centralizado
