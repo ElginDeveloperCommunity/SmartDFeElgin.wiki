@@ -35,11 +35,11 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
    - Insira o **Client ID** fornecido pela Elgin para sua empresa.
    - Clique em **Salvar**.
 
-<img width="761" height="591" alt="image" src="https://github.com/user-attachments/assets/e006cb93-b78b-4fd4-b035-6c99c4963a90" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/e006cb93-b78b-4fd4-b035-6c99c4963a90" />
 
 6. Aguarde a conclusão da instalação. Ao finalizar, clique em **Concluir**.
 
-<img width="766" height="591" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
 
 > ✅ A instalação no PDV está concluída. Prossiga para a etapa de autorização e configuração via portal **Veraciti**.
 
@@ -55,27 +55,27 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 3. Clique em **Autorizar** no dispositivo desejado.
 
-<img width="907" height="35" alt="image" src="https://github.com/user-attachments/assets/c4e6a45d-173f-433e-9a0f-1b1ecf05ff36" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/c4e6a45d-173f-433e-9a0f-1b1ecf05ff36" />
 
 4. Selecione se é uma **empresa existente** ou uma **nova empresa**. Em seguida:
    - Faça o upload do **certificado digital**.
    - Preencha a **senha** do certificado.
    - Clique em **Próximo**.
 
-<img width="766" height="564" alt="image" src="https://github.com/user-attachments/assets/b8f1a21d-286e-49f7-a344-7942bbac32f6" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/b8f1a21d-286e-49f7-a344-7942bbac32f6" />
 
 5. Informe o número de série que será utilizado para emissão:
    - Para manter uma série já em uso, insira o **último número emitido** de NF-e ou NFC-e.
    - Para iniciar uma nova série, deixe o campo **em branco**.
    - Clique em **Próximo**.
 
-<img width="766" height="534" alt="image" src="https://github.com/user-attachments/assets/50da8b81-9345-430b-9658-e2153b407f10" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/50da8b81-9345-430b-9658-e2153b407f10" />
 
 6. Escolha o **ambiente de emissão**:
    - **Produção** — para uso em ambiente do cliente (emissão real).
    - **Homologação** — para testes e desenvolvimento.
 
-<img width="766" height="472" alt="image" src="https://github.com/user-attachments/assets/4239ffd7-d022-4fb0-8e47-648d0dfdaa44" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/4239ffd7-d022-4fb0-8e47-648d0dfdaa44" />
 
 7. O comando de configuração será enviado ao dispositivo.
 
@@ -96,7 +96,7 @@ Para verificar o resultado da configuração:
 | **Executando** | Comando em processo de execução. |
 | **Sucesso** | Comando concluído com êxito. |
 
-<img width="945" height="319" alt="image" src="https://github.com/user-attachments/assets/f31af131-deb6-4a8e-8b58-444df5c5ea5a" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/f31af131-deb6-4a8e-8b58-444df5c5ea5a" />
 
 ---
 
