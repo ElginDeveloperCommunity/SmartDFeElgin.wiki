@@ -1,126 +1,103 @@
-# Instalação do Elgin SmartDFe
+# Instalação e Configuração do Elgin SmartDFe
 
-Para instalar o **Elgin SmartDFe**, você pode escolher entre duas opções de tutorial:
-
-- **Assistir ao vídeo de instalação e ativação**, que demonstra todo o processo de forma prática.  
-- **Acompanhar o tutorial escrito**, com o passo a passo detalhado.
-
-> ⚠️ **Importante:**  
-> Antes de iniciar, tenha em mãos:
-> - Certificado digital do cliente emissor  
-> - Inscrição Estadual (IE)  
-> - Regime Tributário  
-> - Cliente devidamente credenciado para emissão de **NFC-e** na **SEFAZ** do seu estado  
+Este guia descreve o processo completo de instalação do **Elgin SmartDFe** no PDV (Ponto de Venda) e sua configuração no portal **Veraciti**.
 
 ---
 
-## 🎥 Vídeo Tutorial
+## ⚠️ Pré-requisitos
 
-Assista ao vídeo tutorial para acompanhar o passo a passo completo da instalação.
+Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
-<a href="https://youtu.be/eMpv0Ky9rK4">
-
-<img width="600" alt="videoframe_2004" src="https://github.com/user-attachments/assets/5f087eb8-91a5-4ca6-b8a5-ce84d0ac8295" />
-
-</a>
-
-**[▶️ Assistir no YouTube](https://www.youtube.com/watch?v=eMpv0Ky9rK4)**
-
+- Certificado digital do cliente
+- Inscrição Estadual (IE)
+- Regime Tributário
+- Credenciamento ativo para emissão de **NFC-e** na **SEFAZ** do seu estado
 
 ---
 
 ## 1. Instalação Local (PDV)
 
-1. Após baixar o instalador do **SmartDFe** no Git da Elgin, localize o arquivo no computador.  
-2. Clique com o botão direito do mouse sobre o instalador e selecione **“Executar como administrador”**.  
-3. A tela de instalação será exibida:
-   - Leia atentamente os termos de uso.  
-   - Aceite os termos e clique em **Avançar**.  
-4. Ao concluir a primeira etapa da instalação, será aberta automaticamente uma tela de configuração.  
-5. Nessa tela:
-   - Insira o **Client ID** fornecido pela Elgin para sua empresa.  
-   - Clique em **Salvar**.  
-6. Feche a janela de configuração.  
-7. Aguarde a finalização do processo de instalação e clique em **Concluir**.
+1. Após baixar o instalador do **SmartDFe** no repositório Git da Elgin, localize o arquivo no computador.
+
+2. Clique com o botão direito do mouse sobre o instalador e selecione **"Executar como administrador"**.
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/044f4ee4-4d32-4e4a-8ebf-20fbf74507d0" />
+
+3. A tela de instalação será exibida. Leia os termos de uso, aceite-os e clique em **Avançar**.
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/431c78e7-4a5e-4d05-945f-d19ee3ed5569" />
+
+4. Na tela seguinte, serão exibidas três opções de instalação. Selecione **Emissor + Contingência** e clique em **Avançar**.
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/e80be3b2-3f8b-43bf-aa46-eb5bdf03dc5d" />
+
+5. Na etapa de configuração:
+   - Insira o **Client ID** fornecido pela Elgin para sua empresa.
+   - Clique em **Salvar**.
+
+<img width="761" height="591" alt="image" src="https://github.com/user-attachments/assets/e006cb93-b78b-4fd4-b035-6c99c4963a90" />
+
+6. Aguarde a conclusão da instalação. Ao finalizar, clique em **Concluir**.
+
+<img width="766" height="591" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
+
+> ✅ A instalação no PDV está concluída. Prossiga para a etapa de autorização e configuração via portal **Veraciti**.
 
 ---
 
-## 2. Configuração no Veraciti
+## 2. Configuração no Portal Veraciti
 
 ### 2.1 Autorização do Dispositivo
 
-1. Acesse o **Veraciti**.  
-2. Vá até a aba **Dispositivos**.  
-3. Clique em **Autorizar** no dispositivo desejado.  
-4. Atualize a página.  
-5. Após a atualização, clique em **Vincular**.
+1. Acesse o portal **Veraciti**.
+
+2. Navegue até a aba **Dispositivos**.
+
+3. Clique em **Autorizar** no dispositivo desejado.
+
+<img width="907" height="35" alt="image" src="https://github.com/user-attachments/assets/c4e6a45d-173f-433e-9a0f-1b1ecf05ff36" />
+
+4. Selecione se é uma **empresa existente** ou uma **nova empresa**. Em seguida:
+   - Faça o upload do **certificado digital**.
+   - Preencha a **senha** do certificado.
+   - Clique em **Próximo**.
+
+<img width="766" height="564" alt="image" src="https://github.com/user-attachments/assets/b8f1a21d-286e-49f7-a344-7942bbac32f6" />
+
+5. Informe o número de série que será utilizado para emissão:
+   - Para manter uma série já em uso, insira o **último número emitido** de NF-e ou NFC-e.
+   - Para iniciar uma nova série, deixe o campo **em branco**.
+   - Clique em **Próximo**.
+
+<img width="766" height="534" alt="image" src="https://github.com/user-attachments/assets/50da8b81-9345-430b-9658-e2153b407f10" />
+
+6. Escolha o **ambiente de emissão**:
+   - **Produção** — para uso em ambiente do cliente (emissão real).
+   - **Homologação** — para testes e desenvolvimento.
+
+<img width="766" height="472" alt="image" src="https://github.com/user-attachments/assets/4239ffd7-d022-4fb0-8e47-648d0dfdaa44" />
+
+7. O comando de configuração será enviado ao dispositivo.
 
 ---
 
-### 2.2 Configuração da Empresa
+### 2.2 Acompanhamento do Status do Dispositivo
 
-1. Acesse a aba **Empresa**.  
-2. Selecione o certificado digital do cliente.  
-3. Informe a senha do certificado.  
-4. Preencha:
-   - Inscrição Estadual (IE)  
-   - Regime Tributário  
-5. Clique em **Próximo**.
+Para verificar o resultado da configuração:
 
----
+1. Clique no dispositivo configurado.
+2. Role até o final da página, na seção **Histórico de Comandos**.
+3. Verifique o comando enviado e seu respectivo status:
 
-### 2.3 Configuração de Série
+| Status | Descrição |
+|---|---|
+| **Pendente** | Aguardando o emissor receber o comando. |
+| **Confirmado** | Emissor recepcionou o comando com sucesso. |
+| **Executando** | Comando em processo de execução. |
+| **Sucesso** | Comando concluído com êxito. |
 
-1. Na aba **Série**, selecione a série que será utilizada para emissão.  
-2. Caso a série já esteja em uso, informe:
-   - Último número da **NFC-e**  
-   - Último número da **NF-e**  
-3. Caso seja uma série nova, deixe os campos em branco.  
-4. Clique em **Próximo**.
+<img width="945" height="319" alt="image" src="https://github.com/user-attachments/assets/f31af131-deb6-4a8e-8b58-444df5c5ea5a" />
 
 ---
 
-### 2.4 Ambiente de Emissão
-
-1. Na aba **Ambiente**, selecione:
-   - **Homologação** ou  
-   - **Produção**  
-2. Clique em **Vincular Dispositivo**.
-
----
-
-## 3. Validação da Configuração
-
-1. Após o vínculo, o Veraciti enviará automaticamente um comando de configuração de ambiente para o emissor instalado.  
-2. Clique no endereço do dispositivo.  
-3. Role a tela até a seção **Histórico de Comandos** e verifique se o comando foi enviado.
-   - O emissor busca novos comandos a cada **5 minutos**.  
-4. Para forçar a busca do comando:
-   - Acesse o **PDV**  
-   - Reinicie o serviço **SmartAgent**
-
----
-
-## 4. Confirmação Final
-
-1. No Veraciti, acompanhe o status do comando, que deverá passar por:
-   - **Confirmado**  
-   - **Executando**  
-   - **Sucesso**  
-2. Quando o status estiver como **Sucesso**:
-   - Retorne ao **PDV**  
-   - Reinicie novamente o serviço **SmartAgent**  
-3. Para validar que o ambiente está ativo:
-   - Abra o arquivo `logs.txt` no caminho:  
-     ```
-     C:\SmartNFCe
-     ```
-   - Procure pela linha **Licence Status**  
-   - O status deve estar como:
-     ```
-     Operating Licence
-     ```
-
----
-
-✅ **Pronto!** O ambiente está corretamente configurado e liberado para emissão de documentos fiscais.
+*Documentação baseada no guia interno de instalação do Elgin SmartDFe.*
