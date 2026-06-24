@@ -197,11 +197,3 @@ Emitido ao final de cada ciclo de reenvio das notas emitidas em contingência, i
 |--------------------|--------------------------------------------------------|
 | `sincronizadas`    | Quantidade de notas transmitidas com sucesso neste ciclo |
 | `ainda_pendentes`  | Quantidade de notas que ainda aguardam transmissão     |
-
----
-
-## Observações
-
-- O campo `agente` identifica o módulo emissor (ex.: `SmartNFCe`, `SmartNFe`, `FiscalBox`).
-- O campo `versao` indica a versão do contrato do payload. Mudanças de versão serão comunicadas antecipadamente.
-- O PDV deve responder com HTTP `200` para confirmar o recebimento. Falhas de entrega poderão gerar retentativas conforme a política configurada no motor.
