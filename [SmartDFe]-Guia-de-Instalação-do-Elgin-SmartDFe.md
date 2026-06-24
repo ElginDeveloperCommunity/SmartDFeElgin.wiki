@@ -104,9 +104,9 @@ Quando o status estiver como "Sucesso" o software estará pronto para uso.
 
 *Documentação baseada no guia interno de instalação do Elgin SmartDFe.*
 
-https://github.com/user-attachments/assets/af2c629c-4419-4c90-9933-3a07583b1f5c
 
  
+### Vídeo tutorial de instalação
 
-
+https://github.com/user-attachments/assets/2468f58c-91da-45b9-8709-0d522ec3494d
 
