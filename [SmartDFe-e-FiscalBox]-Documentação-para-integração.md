@@ -26,6 +26,20 @@ Referências úteis:
 
 ---
 
+## Variáveis de rota
+
+| Variável          | Descrição                                          |
+| ----------------- | -------------------------------------------------- |
+| `{{URL Base}}`| URL base do SmartDFe ou FiscalBox                  |
+| `{{UUID}}`        | UUID da requisição de emissão                      |
+| `{{Chave NFCE}}`  | Chave de acesso de 44 dígitos da NFC-e             |
+| `{{Protocolo NFCE}}` | Protocolo de autorização da NFC-e              |
+| `{{UUID NFCE}}`   | UUID da nota para consulta de status               |
+| `{{nNF}}`         | Número da nota fiscal                              |
+
+
+---
+
 ## Endpoints — Emissão, Consulta, etc.
 
 ---
@@ -35,7 +49,7 @@ Referências úteis:
 Envia o XML de uma NFC-e ou NF-e para emissão, identificada por um UUID.
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/xml/{{UUID}}`
+- **URL:** `{{URL Base}}/api/v1/nfce/xml/{{UUID}}`
 
 **Headers:**
 
@@ -78,7 +92,7 @@ Envia o XML de uma NFC-e ou NF-e para emissão, identificada por um UUID.
 Consulta o status de uma NFC-e pela chave de acesso.
 
 - **Método:** `GET`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/{{Chave NFCE}}`
+- **URL:** `{{URL Base}}/api/v1/nfce/{{Chave NFCE}}`
 
 **Resposta:** Retorna o `cStat` com o resultado e os dados pertinentes ao documento fiscal.
 
@@ -89,7 +103,7 @@ Consulta o status de uma NFC-e pela chave de acesso.
 Cancela uma NFC-e autorizada.
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/{{Chave NFCE}}/cancel`
+- **URL:** `{{URL Base}}/api/v1/nfce/{{Chave NFCE}}/cancel`
 
 **Body (JSON):**
 
@@ -114,7 +128,7 @@ Cancela uma NFC-e autorizada.
 Cancela uma NFC-e substituindo por outra nota.
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/{{Chave NFCE}}/cancellationBySubstitution`
+- **URL:** `{{URL Base}}/api/v1/nfce/{{Chave NFCE}}/cancellationBySubstitution`
 
 **Headers:**
 
@@ -148,7 +162,7 @@ Cancela uma NFC-e substituindo por outra nota.
 Emite uma Carta de Correção Eletrônica (CC-e).
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfe/{{Chave NFCE}}/electronicCorrectionLetter`
+- **URL:** `{{URL Base}}/api/v1/nfe/{{Chave NFCE}}/electronicCorrectionLetter`
 
 **Headers:**
 
@@ -178,7 +192,7 @@ Emite uma Carta de Correção Eletrônica (CC-e).
 Solicita a inutilização de numeração de notas não utilizadas.
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/discard`
+- **URL:** `{{URL Base}}/api/v1/nfce/discard`
 
 **Headers:**
 
@@ -224,7 +238,7 @@ Consulta notas emitidas em contingência e retorna o resultado do processamento.
 > **Atenção:** A execução deste endpoint apaga o histórico de contingência.
 
 - **Método:** `GET`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/processamentocontigencia`
+- **URL:** `{{URL Base}}/api/v1/nfce/processamentocontigencia`
 
 **Resposta:** Retorna os documentos processados em contingência pelo SmartDFe ou FiscalBox.
 
@@ -235,7 +249,7 @@ Consulta notas emitidas em contingência e retorna o resultado do processamento.
 Consulta o status da emissão de uma NFC-e pelo seu UUID. Armazena as 100 últimas emissões.
 
 - **Método:** `GET`
-- **URL:** `{{URL SmartDFe}}/api/v1/nfce/authorization/status/{{UUID NFCE}}`
+- **URL:** `{{URL Base}}/api/v1/nfce/authorization/status/{{UUID NFCE}}`
 
 **Parâmetros de rota:**
 
@@ -256,7 +270,7 @@ Consulta o status da emissão de uma NFC-e pelo seu UUID. Armazena as 100 últim
 Configura o webhook para receber notificações do SmartDFe sobre eventos fiscais.
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/webhook/config`
+- **URL:** `{{URL Base}}/api/v1/webhook/config`
 
 **Body (JSON):**
 
@@ -283,7 +297,7 @@ Configura o webhook para receber notificações do SmartDFe sobre eventos fiscai
 Retorna a configuração atual do webhook.
 
 - **Método:** `GET`
-- **URL:** `{{URL SmartDFe}}/api/v1/webhook/config`
+- **URL:** `{{URL Base}}/api/v1/webhook/config`
 
 **Resposta:** Retorna os dados da configuração atual do webhook (URL, status, retry, timeout).
 
@@ -298,7 +312,7 @@ Retorna a configuração atual do webhook.
 Configura o servidor SMTP para envio de e-mails com os documentos fiscais emitidos.
 
 - **Método:** `POST`
-- **URL:** `{{URL SmartDFe}}/api/v1/email/config`
+- **URL:** `{{URL Base}}/api/v1/email/config`
 
 **Body (JSON):**
 
@@ -335,23 +349,11 @@ Configura o servidor SMTP para envio de e-mails com os documentos fiscais emitid
 Retorna a configuração atual do servidor SMTP.
 
 - **Método:** `GET`
-- **URL:** `{{URL SmartDFe}}/api/v1/email/config`
+- **URL:** `{{URL Base}}/api/v1/email/config`
 
 **Resposta:** Retorna os dados da configuração SMTP cadastrada (host, porta, usuário, remetente, status).
 
 ---
-
-## Variáveis de rota
-
-| Variável          | Descrição                                          |
-| ----------------- | -------------------------------------------------- |
-| `{{URL SmartDFe}}`| URL base do SmartDFe ou FiscalBox                  |
-| `{{UUID}}`        | UUID da requisição de emissão                      |
-| `{{Chave NFCE}}`  | Chave de acesso de 44 dígitos da NFC-e             |
-| `{{Protocolo NFCE}}` | Protocolo de autorização da NFC-e              |
-| `{{UUID NFCE}}`   | UUID da nota para consulta de status               |
-| `{{nNF}}`         | Número da nota fiscal                              |
-
 
 ## Collection para download
 
