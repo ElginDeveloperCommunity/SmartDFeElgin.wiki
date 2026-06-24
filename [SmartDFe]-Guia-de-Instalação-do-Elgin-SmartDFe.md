@@ -96,8 +96,17 @@ Para verificar o resultado da configuração:
 | **Executando** | Comando em processo de execução. |
 | **Sucesso** | Comando concluído com êxito. |
 
+Quando o status estiver como "Sucesso" o software estará pronto para uso.
+
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/f31af131-deb6-4a8e-8b58-444df5c5ea5a" />
 
 ---
 
 *Documentação baseada no guia interno de instalação do Elgin SmartDFe.*
+
+https://github.com/user-attachments/assets/af2c629c-4419-4c90-9933-3a07583b1f5c
+
+ 
+
+
+
