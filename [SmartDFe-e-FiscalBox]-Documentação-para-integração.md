@@ -15,7 +15,7 @@ API responsável pela comunicação com o software **SmartDFe** e o dispositivo 
 
 ---
 
-## Retornos
+## Retornos e tratamentos de erros
 
 As respostas dos endpoints retornam um JSON com o campo `cStat`, que é o código de status oficial da Sefaz. Recomenda-se utilizar os campos `xMotivo` e `data` para entender rejeições e o conteúdo da resposta.
 
@@ -23,6 +23,7 @@ Referências úteis:
 
 - [Campos JSON disponíveis no retorno do emissor](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor)
 - [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos)
+- [Retorno Webhook Fiscal](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Retorno-Webhook-Fiscal)
 
 ---
 
