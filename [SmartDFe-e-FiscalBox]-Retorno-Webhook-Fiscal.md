@@ -12,8 +12,9 @@ Cada notificação é enviada via requisição HTTP POST para a URL configurada,
 
 | Evento                      | Disparado quando                                                  |
 |-----------------------------|-------------------------------------------------------------------|
-| `nota_autorizada`           | Retorno `cStat` 100 (normal) ou -100 (contingência autorizada)   |
-| `nota_rejeitada`            | Retorno `cStat` diferente de 100 ou -100                         |
+| `nota_autorizada`           | Retorno `cStat` 100 normal                                        |
+| `nota_emitida_contingencia` | Retorno `cStat`-100 (contingência autorizada)                     |
+| `nota_rejeitada`            | Retorno `cStat` diferente de 100 ou -100                          |
 | `nota_cancelada`            | Cancelamento simples ou por substituição                          |
 | `contingencia_ativada`      | Motor entra em modo contingência (automático ou manual)           |
 | `contingencia_desativada`   | Motor sai do modo contingência (automático ou manual)             |
