@@ -1,5 +1,5 @@
 Nessa documentação você encontrará códigos de retorno do software de emissão da Elgin e os retornos padrão da Sefaz. Use a documentação [[SmartDFe e FiscalBox] Campos Json Retorno Emissor
-](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Campos-Json-Retorno-Emissor) para entender quais os campos de retornos do SmartDFe e fiscalbox.
+](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Retorno-das-requisi%C3%A7%C3%B5es-pelo-SmartDFe-e-FiscalBox) para entender quais os campos de retornos do SmartDFe e fiscalbox.
 
 Exemplo de fluxo para tratamento de retorno:
 
