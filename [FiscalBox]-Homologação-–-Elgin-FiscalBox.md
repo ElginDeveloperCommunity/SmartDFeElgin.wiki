@@ -128,7 +128,7 @@ Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ. Re
 
 Exemplos de integração em diversas linguagens de programação estão disponíveis no repositório oficial:
 
-🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Exemplos)
+🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Exemplos)
 
 > Caso necessite de ajuda na escolha do modelo, nossa equipe de especialistas está disponível para orientá-lo na definição do tipo de integração e da arquitetura mais adequados às suas necessidades técnicas.
 
