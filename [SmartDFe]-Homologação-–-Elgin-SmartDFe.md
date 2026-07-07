@@ -124,7 +124,7 @@ Oferece suporte completo para emissão, geração de DANFE e impressão via spoo
 
 Exemplos de integração em diversas linguagens de programação estão disponíveis no repositório oficial:
 
-🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Exemplos)
+🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Exemplos)
 
 ---
 
