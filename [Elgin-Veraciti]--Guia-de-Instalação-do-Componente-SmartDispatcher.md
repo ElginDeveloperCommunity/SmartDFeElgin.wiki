@@ -5,89 +5,113 @@
 
 ---
 
-## Pré-requisitos
+> Software responsável por capturar os XMLs de documentos fiscais emitidos por sistemas de terceiros.
 
-Antes de iniciar, certifique-se de ter em mãos:
+## Sobre o SmartDispatcher
 
-- **Licença** fornecida pela Elgin
-- **Client ID** fornecida pela Elgin
-- **Certificado digital** do cliente e respectiva senha
-- Permissão de **administrador** no sistema operacional Windows
+O **SmartDispatcher** é um serviço para Windows que monitora um ou mais diretórios configurados, capturando automaticamente os XMLs dos documentos fiscais e seus respectivos eventos.
+
+### Características
+
+- Compatível exclusivamente com sistemas operacionais Windows.
+- Pode ser instalado no computador (PDV) ou em um servidor local dedicado.
+- Captura documentos fiscais **NF-e** e **NFC-e**.
+- Armazena os documentos em nuvem por até **11 anos**.
+- Instalação autônoma, sem necessidade de integração por código.
+
+### Documentos capturados
+
+Todos os XMLs devem permanecer no mesmo diretório monitorado, incluindo documentos autorizados e seus respectivos eventos.
+
+O SmartDispatcher captura:
+
+- NF-e autorizadas;
+- NFC-e autorizadas;
+- NFC-e e NFe sem autorização (Caso não obtenha protocolo por erro de resposta da Sefaz)
+- Documentos emitidos em contingência;
+- Eventos de cancelamento;
+- Eventos de inutilização.
+
+OBS: Os documentos que não possuírem protocolo de autorização serão consultados no Veraciti, que realizará a obtenção e a inserção do protocolo de autorização, desde que o certificado digital da empresa tenha sido previamente carregado (upload) no portal.
+
+Recomenda-se que a pasta monitorada contenha apenas documentos fiscais já emitidos, ou seja, que já tenham sido transmitidos à SEFAZ para autorização.
+---
+
+# Pré-requisitos
+
+Antes de iniciar a instalação, tenha em mãos:
+
+- Licença fornecida pela Elgin;
+- Client ID fornecido pela Elgin;
+- CNPJ do cliente;
+- Caminho da pasta onde os XMLs são armazenados.
 
 ---
 
-## Passo 1 — Download e Instalação
+# Passo 1 — Download e Instalação
 
-1. Acesse o repositório oficial da Elgin no GitHub e baixe o instalador **SmartDispatcher**
+1. Acesse o repositório oficial da Elgin no GitHub e faça o download do instalador do **SmartDispatcher**.
 
-🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/PortalVeraciti)
+   🔗 https://github.com/ElginDeveloperCommunity/SmartDFeElgin
 
-2. Após o download, clique com o **botão direito** sobre o arquivo e selecione **"Executar como administrador"**
-3. Na tela do instalador, aceite os termos de uso
-4. Clique em **"Avançar"** e em seguida em **"Instalar"**
-5. Aguarde até que a instalação seja concluída
+2. Clique com o botão direito sobre o instalador e selecione **Executar como administrador**.
+
+3. Aceite os termos de uso.
+
+4. Clique em **Avançar**.
+
+5. Na tela **Componentes**, selecione **Dispatcher (HUB)** e clique em **Avançar**.
+
+Após concluir esta etapa, prossiga para o **Passo 2**.
 
 ---
 
-## Passo 2 — Configuração Inicial
+# Passo 2 — Configuração Inicial
 
-Ao término da instalação, a tela de configuração do aplicativo será exibida automaticamente. Preencha os campos conforme abaixo:
+Preencha os campos conforme a tabela abaixo.
 
 | Campo | Descrição |
-|---|---|
-| **Diretório NF-e / NFC-e** | Caminho onde seu software armazena os XMLs dos documentos fiscais |
-| **Licença** | Código de licença fornecido pela Elgin |
-| **Client ID** | Código gerado pela Elgin ao cadastrar sua empresa no portal Veraciti |
-| **Certificado** | Veja as opções abaixo. Função para PDV com arquitetura de certificado digital local |
+|--------|-----------|
+| **Client ID** | Código gerado pela Elgin ao cadastrar a empresa na plataforma Veraciti. |
+| **Licença** | Código de licença fornecido pela Elgin. |
+| **CNPJ do Cliente** | CNPJ da empresa que utilizará o SmartDispatcher. |
+| **Diretório Monitorado** | Pasta onde o sistema emissor grava os XMLs dos documentos fiscais. |
 
-**Opções de certificado digital:**
+1. Informe o **Client ID**, a **Licença** e o **CNPJ do Cliente**.
 
-- **Opção A:** Quando a arquitetura do PDV utilizar certificado digital local. Selecione o local onde o certificado digital está armazenado e informe a senha correspondente
-- **Opção B:** Quando for utilizar o diretório padrão. Selecione `C:\SmartDispatcher\certificados` com a senha `12345678`
+2. Clique em **Avançar**.
 
-Após preencher todos os campos, clique em **"Salvar"** e depois em **"Concluir"**
+3. Informe o **Diretório Monitorado**.
 
----
+> **Importante**
+>
+> O SmartDispatcher monitora a pasta selecionada e todas as suas subpastas.
+>
+> Caso o sistema emissor organize os XMLs em várias pastas, selecione apenas a pasta principal que contém todas elas.
 
-## Passo 3 — Ativação do Serviço
+4. Clique em **Avançar**.
 
-1. Abra o **Gerenciador de Serviços do Windows**
-   - Atalho: `Win + R` → digite `services.msc` → pressione Enter
-2. Localize o serviço chamado **"SmartDispatcher"**
-3. Clique em **"Iniciar"** para ativá-lo
+5. Clique em **Instalar**.
 
----
+6. Ao término da instalação, clique em **Concluir**.
 
-## Passo 4 — Validação da Licença
-
-1. Acesse a pasta `C:\SmartDispatcher`
-2. Abra o arquivo **`logs.txt`**
-3. Verifique se as seguintes confirmações estão presentes no log:
-   - ✅ Licença ativada com sucesso
-   - ✅ Sistema operacional e em execução
-   - ✅ Token enviado corretamente para a plataforma Veraciti
+Em seguida, prossiga para o **Passo 3**.
 
 ---
 
-## Passo 5 — Autorização na Plataforma Veraciti
+# Passo 3 — Autorização na Plataforma Veraciti
 
-1. Acesse a plataforma **Veraciti**
-2. Navegue até a aba **"Dispositivos"**
-3. Localize os tokens exibidos na lista e clique em **"Autorizar"**
+1. Acesse a plataforma **Veraciti**.
 
-✅ O SmartDispatcher estará totalmente ativo e integrado à plataforma Veraciti.
+2. Abra a aba **Dispositivos**.
 
----
+3. Localize o dispositivo recém-instalado.
 
-## Vídeo Tutorial
+4. Clique em **Autorizar**.
 
-Assista ao vídeo tutorial para acompanhar o passo a passo completo da instalação:
+5. Selecione a opção **Apenas autorizar**.
 
-<a href="https://youtu.be/iyzJwYkczeA">
-  <img src="https://img.youtube.com/vi/iyzJwYkczeA/maxresdefault.jpg" alt="Vídeo Tutorial de Instalação" width="600">
-</a>
-
-**[▶️ Assistir no YouTube](https://youtu.be/iyzJwYkczeA)**
+✅ Após a autorização, o SmartDispatcher iniciará automaticamente o monitoramento da pasta configurada e enviará os XMLs para a plataforma Veraciti, onde ficarão armazenados para consulta.
 
 ---
 
