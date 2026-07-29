@@ -57,10 +57,10 @@ Envia o XML de uma NFC-e ou NF-e para emissão, identificada por um UUID.
 | Header               | Valor                                        |
 | -------------------- | -------------------------------------------- |
 | `Content-Type`       | `multipart/form-data` (application/octet-stream para o arquivo) |
-| `Accept`             | `application/json`                           |
+| `Accept`             | `application/xml`                           |
 | `Content-Disposition`| `form-data; name="xml"; filename="document.xml"` |
 
-**Body (form-data):**
+**Body (form-data/raw):**
 
 | Campo  | Tipo             | Obrigatório | Descrição                                                                      |
 | ------ | ---------------- | ----------- | ------------------------------------------------------------------------------ |
