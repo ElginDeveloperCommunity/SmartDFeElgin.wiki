@@ -78,7 +78,7 @@ Um especialista irá criar seu cadastro no portal Veraciti e gerar seu **Client 
 
 Com o Client ID em mãos, faça o download do instalador:
 
-🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Instaladores)
+🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Instaladores)
 
 Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
 
