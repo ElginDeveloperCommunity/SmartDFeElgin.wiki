@@ -17,7 +17,7 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 ## 1. Instalação Local (PDV)
 
-1. Após baixar o instalador do **SmartDFe** no repositório do [GitHub da Elgin](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/blob/master/SmartDFe/Instaladores/), localize o arquivo no computador.
+1. Após baixar o instalador do **SmartDFe** no repositório do [GitHub da Elgin](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/blob/master/SmartDFe/Instaladores), localize o arquivo no computador.
 
 2. Clique com o botão direito do mouse sobre o instalador e selecione **"Executar como administrador"**.
 
