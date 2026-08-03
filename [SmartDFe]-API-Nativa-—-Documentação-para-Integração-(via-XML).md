@@ -49,15 +49,21 @@ As respostas dos endpoints retornam um JSON com o campo **`cStat`**, que é o c�
 
 ---
 
-## Variáveis de Coleção
+## Variáveis de rota
 
-| Variável | Valor padrão | Descrição |
-|----------|-------------|-----------|
-| `URL Base` | `http://localhost:3001` | URL base da API SmartDFe |
-| `Chave NFCE` | _chave)_ | Chave de acesso da NFC-e / NF-e (44 dígitos) |
-| `Protocolo NFCE` | _nºProtocolo_ | Número do protocolo de autorização da NFC-e |
-| `UUID` | _uuid enviado_ | UUID gerado localmente para identificar a requisição |
-| `nNF` | _(n°nota_ | Número da Nota Fiscal |
+| Variável | Descrição |
+|----------|-----------|
+| `{{URL Base}}` | URL base do SmartDFe ou FiscalBox. |
+| `{{UUID}}` | UUID da requisição de emissão. |
+| `{{Chave NFCE}}` | Chave de acesso da NFC-e (44 dígitos). |
+| `{{Protocolo NFCE}}` | Protocolo de autorização da NFC-e. |
+| `{{UUID NFCE}}` | UUID da NFC-e utilizado para consulta de status. |
+| `{{nNF}}` | Número da nota fiscal. |
+
+### Exemplo
+
+```http
+GET {{URL Base}}/v1/nfce/{{UUID NFCE}}
 
 ---
 
@@ -67,7 +73,6 @@ As respostas dos endpoints retornam um JSON com o campo **`cStat`**, que é o c�
 - [2. Webhook](#2-webhook)
 - [3. Servidor SMTP](#3-servidor-smtp)
 - [4. DANFE](#4-danfe)
-- [5. Inteligência Fiscal](#5-inteligência-fiscal)
 
 ---
 
@@ -119,20 +124,6 @@ Habilite apenas **uma** das opções abaixo:
 </NFe>
 ```
 
-#### Pós-resposta:
-
-Cada requisição de emissão deve utilizar um UUID único. Esse identificador é utilizado pela API para identificar a operação, evitando o processamento duplicado da mesma solicitação (idempotência).
-
-A API é responsável por todo o processo fiscal de geração do documento, incluindo:
-
-Controle da sequência da numeração da NFC-e;
-Geração da chave de acesso;
-Assinatura digital do XML;
-Geração do QR Code;
-Retorno dos identificadores do documento autorizado.
-
-Por esse motivo, recomenda-se capturar e armazenar as informações retornadas na resposta da API, pois elas serão utilizadas em operações posteriores, como impressão, consulta, cancelamento, entre outras opções.
-
 #### Resposta de Sucesso (cStat 100)
 
 ```json
@@ -180,6 +171,20 @@ Por esse motivo, recomenda-se capturar e armazenar as informações retornadas n
 | `tpAmb` | string | Ambiente: `1` = Produção, `2` = Homologação |
 
 Usar link na cessão **Referências úteis** no inicio da documentação para ter acesso a documentação de retornos.
+
+#### Pós-resposta:
+
+Cada requisição de emissão deve utilizar um UUID único. Esse identificador é utilizado pela API para identificar a operação, evitando o processamento duplicado da mesma solicitação (idempotência).
+
+A API é responsável por todo o processo fiscal de geração do documento, incluindo:
+
+Controle da sequência da numeração da NFC-e;
+Geração da chave de acesso;
+Assinatura digital do XML;
+Geração do QR Code;
+Retorno dos identificadores do documento autorizado.
+
+Por esse motivo, recomenda-se capturar e armazenar as informações retornadas na resposta da API, pois elas serão utilizadas em operações posteriores, como impressão, consulta, cancelamento, entre outras opções.
 ---
 
 ### 1.2 CancelarNota
