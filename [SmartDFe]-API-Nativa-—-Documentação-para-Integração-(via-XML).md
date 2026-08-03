@@ -62,9 +62,9 @@ As respostas dos endpoints retornam um JSON com o campo **`cStat`**, que √© o c√
 
 ### Exemplo
 
-```http
+http
 GET {{URL Base}}/v1/nfce/{{UUID NFCE}}
-```
+
 ---
 
 ## Grupos de Endpoints
