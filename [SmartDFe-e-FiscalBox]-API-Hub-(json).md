@@ -7,7 +7,6 @@ A collection contém exemplos de requisições e configurações necessárias pa
 
 [SmartDFe API Hub - json.postman_collection - 8780.json](https://github.com/user-attachments/files/30792731/SmartDFe.API.Hub.-.json.postman_collection.-.8780.json)
 
-[!IMPORTANT]
 > Para o correto tratamento dos retornos da API, consulte a documentação **Tratamento de Retorno - SmartDFe API Hub (JSON)**.
 >
 > Nela estão descritas as regras para interpretação dos campos `sefaz.codigo`, `sefaz.mensagem`, `status` , incluindo os cenários de autorização, rejeição, contingência, cancelamento, inutilização e consulta de documentos fiscais.
