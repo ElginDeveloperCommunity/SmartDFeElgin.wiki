@@ -13,7 +13,7 @@ A collection contém exemplos de requisições e configurações necessárias pa
 >
 > Consulte a documentação:
 >
-> https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-(json)
+> [Tratamento de Retorno - SmartDFe API Hub (json)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-(json))
 
 
 # Visão Geral
