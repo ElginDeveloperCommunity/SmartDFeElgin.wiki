@@ -16,13 +16,13 @@ API responsável pela comunicação com o **SmartDFe** e o **FiscalBox**, permit
 
 | Ambiente | URL Base |
 |----------|----------|
-| **Software (SmartDFe)** | `http://localhost:3001` |
-| **Hardware (FiscalBox)** | `http://[IP_FISCALBOX]:3001` |
+| **Software (SmartDFe)** | `http://localhost:8780` |
+| **Hardware (FiscalBox)** | `http://[IP_FISCALBOX]:8780` |
 
 **Exemplo:**
 
 ```text
-http://192.168.0.19:3001 - > Substitua `IP_FISCALBOX` pelo endereço IP configurado do FiscalBox na sua rede local.
+http://192.168.0.19:8780- > Substitua `IP_FISCALBOX` pelo endereço IP configurado do FiscalBox na sua rede local.
 
 ```
 
