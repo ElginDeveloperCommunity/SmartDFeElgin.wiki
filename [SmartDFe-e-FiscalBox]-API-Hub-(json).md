@@ -1,6 +1,10 @@
 # Documentação e Integração: SmartDFe API Hub - json
 Colecao completa da API nativa do SmartDFe Hub (porta 8780). NFC-e (mod 65) e NF-e (mod 55): emitir, simular, consultar, XML, DANFE, cancelar, inutilizar e eventos.
 
+Caso queira realizar testes utilizando o Postman, faça o download da collection abaixo e importe-a em seu ambiente.
+
+A collection contém exemplos de requisições e configurações necessárias para validar a integração com a SmartDFe API.
+
 [SmartDFe API Hub - json.postman_collection - 8780.json](https://github.com/user-attachments/files/30792731/SmartDFe.API.Hub.-.json.postman_collection.-.8780.json)
 
 
