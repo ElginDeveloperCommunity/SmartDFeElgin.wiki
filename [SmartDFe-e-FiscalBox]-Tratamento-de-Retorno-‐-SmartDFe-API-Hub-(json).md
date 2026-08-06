@@ -21,7 +21,7 @@ Todos os retornos fiscais da SmartDFe possuem uma estrutura baseada nos seguinte
 | :--- | :--- |
 | `sefaz.codigo` | Código retornado pela SEFAZ ou pelo processamento fiscal. Deve ser utilizado para definir o fluxo da aplicação. |
 | `sefaz.mensagem` | Mensagem descritiva do retorno. Deve ser utilizada para exibição ao usuário e registro de logs. |
-| `status` / `situacao` | Representa a situação atual do documento fiscal. |
+| `status` | Representa a situação atual do documento fiscal. |
 
 > **❗ IMPORTANTE:**
 > O código HTTP da resposta indica apenas se a API SmartDFe conseguiu processar a requisição. A autorização ou rejeição fiscal deve sempre ser validada através do campo **`sefaz.codigo`**.
