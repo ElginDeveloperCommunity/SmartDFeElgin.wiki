@@ -37,8 +37,6 @@ http://192.168.0.19:8780- > Substitua `IP_FISCALBOX` pelo endereço IP configura
 **Formas de envio - json:**
 
 Essa API aceita somente json para realizar as emissões.
--   
-    Como arquivo XML (`multipart/form-data`);  
     
 -   
     Diretamente no payload (`body`) (`raw`).
