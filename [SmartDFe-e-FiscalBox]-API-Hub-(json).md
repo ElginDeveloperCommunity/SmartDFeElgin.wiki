@@ -7,6 +7,15 @@ A collection contém exemplos de requisições e configurações necessárias pa
 
 [SmartDFe API Hub - json.postman_collection - 8780.json](https://github.com/user-attachments/files/30792731/SmartDFe.API.Hub.-.json.postman_collection.-.8780.json)
 
+[!IMPORTANT]
+> Para o correto tratamento dos retornos da API, consulte a documentação **Tratamento de Retorno - SmartDFe API Hub (JSON)**.
+>
+> Nela estão descritas as regras para interpretação dos campos `sefaz.codigo`, `sefaz.mensagem`, `status` , incluindo os cenários de autorização, rejeição, contingência, cancelamento, inutilização e consulta de documentos fiscais.
+>
+> Consulte a documentação:
+>
+> https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-(json)
+
 
 # Visão Geral
 
