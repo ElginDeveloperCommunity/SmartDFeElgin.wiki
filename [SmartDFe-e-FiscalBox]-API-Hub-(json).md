@@ -12,13 +12,13 @@ API responsável pela comunicação com o **SmartDFe** e o **FiscalBox**, permit
 
 | Ambiente | URL Base |
 |----------|----------|
-| **Software (SmartDFe)** | `http://localhost:3001` |
-| **Hardware (FiscalBox)** | `http://[IP_FISCALBOX]:3001` |
+| **Software (SmartDFe)** | `http://localhost:8780` |
+| **Hardware (FiscalBox)** | `http://[IP_FISCALBOX]:8780` |
 
 **Exemplo:**
 
 ```text
-http://192.168.0.19:3001 - > Substitua `IP_FISCALBOX` pelo endereço IP configurado do FiscalBox na sua rede local.
+http://192.168.0.19:8780 - > Substitua `IP_FISCALBOX` pelo endereço IP configurado do FiscalBox na sua rede local.
 
 ```
 
@@ -48,55 +48,10 @@ Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
 
 ---
 
-## Categoria: 1. Configuração
+## Categoria: 1. Configuração Inicial (Obrigatória)
 
-### Sub-categoria: Utilidades
 
-### Capacidades da API
-
-**Método:** `GET` | **Endpoint:** `{{base}}/capacidades`
-
-Retorna os recursos e capacidades suportados pelo SmartDFe Hub, como status de serviços e módulos habilitados.
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/capacidades' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
-```
-
----
-### Health Check
-
-**Método:** `GET` | **Endpoint:** `{{base}}/health`
-
-Verifica a saúde e disponibilidade da API e seus serviços dependentes.
-
-Retorna o status atual de operação do sistema.
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/health'
-```
-
----
-### Contrato OpenAPI
-
-**Método:** `GET` | **Endpoint:** `{{base}}/openapi.json`
-
-Retorna o contrato completo da API no formato OpenAPI (Swagger), contendo a especificação técnica de todos os endpoints disponíveis.
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/openapi.json'
-```
-
----
-### Sub-categoria: Configurar Emitente
-
-### Configurar Emitente
+### 🟢 [POST] Configurar Emitente
 
 **Método:** `POST` | **Endpoint:** `{{base}}/config/emitente`
 
@@ -161,7 +116,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
 ```
 
 ---
-### Consultar Configuração do Emitente
+### 🔵 [GET] Consultar Configuração do Emitente
 
 **Método:** `GET` | **Endpoint:** `{{base}}/config/emitente`
 
@@ -175,125 +130,10 @@ curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
 ```
 
 ---
-### Sub-categoria: Webhook 
-
-### Configurar Webhook
-
-**Método:** `POST` | **Endpoint:** `{{base}}/webhook`
-
-Define a URL de Webhook para recebimento de notificações assíncronas do SmartDFe Hub, como retornos da Sefaz (autorização, rejeição, etc).
-
-Você deve enviar no body (JSON) a URL que receberá os POSTs de notificação.
-
-### Exemplo de Body
-```json
-{
-    "Agent version": "01.03.48",
-    "ativo": true,
-    "command": "",
-    "retryMax": 3,
-    "secret": "",
-    "timeoutMs": 5000,
-    "url": "http://127.0.0.1:8780/api/v1/webhook/inbound/"
-}
-```
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
---header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
---data '{
-    "Agent version": "01.03.48",
-    "ativo": true,
-    "command": "",
-    "retryMax": 3,
-    "secret": "",
-    "timeoutMs": 5000,
-    "url": "http://127.0.0.1:8780/api/v1/webhook/inbound/"
-}'
-```
-
----
-### Consultar Configuração de Webhook
-
-**Método:** `GET` | **Endpoint:** `{{base}}/webhook`
-
-Retorna a URL do Webhook atualmente configurada no sistema para o token ativo.
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
-```
-
----
-### Sub-categoria: SMTP (OPCIONAL)
-
-### Consultar Configuração SMTP
-
-**Método:** `GET` | **Endpoint:** `{{base}}/smtp`
-
-Retorna as configurações atuais do servidor SMTP utilizado para envio automático de e-mails de notas autorizadas.
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
-```
-
----
-### Configurar SMTP
-
-**Método:** `POST` | **Endpoint:** `{{base}}/smtp`
-
-Configura as credenciais e parâmetros do servidor SMTP (como Host, Porta, Usuário e Senha) para o envio de e-mails com XML e PDF para os clientes.
-
-#### Body
-
-O body em formato JSON deve conter os parâmetros de envio de email conforme o exemplo fornecido.
-
-### Exemplo de Body
-```json
-{
-  "smtp_host":       "smtp.gmail.com",                  // Endereço do servidor SMTP
-  "smtp_porta":      465,                               // numero da porta configurada no smtp
-  "smtp_usuario":    "botautomacaopedidos@gmail.com",   // Usuário no servidor SMTP
-  "smtp_senha":      "****",                            // App Password
-  "smtp_tls":        false,                             // Conexão TLS
-  "remetente_email": "botautomacaopedidos@gmail.com",   // E-mail remetente
-  "remetente_nome":  "Empresa Fiscal",                  // Nome exibido no e-mail
-  "assunto":         "Sua NFC-e nº {nNF}",              // Assunto
-  "ativo":           true                               //SMTP Está habilitada?
-}
-```
-
-### Exemplo cURL
-
-```bash
-curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
---header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
---data '{
-  "smtp_host":       "smtp.gmail.com",
-  "smtp_porta":      465,
-  "smtp_usuario":    "botautomacaopedidos@gmail.com",
-  "smtp_senha":      "****",
-  "smtp_tls":        false,
-  "remetente_email": "botautomacaopedidos@gmail.com",
-  "remetente_nome":  "Empresa Fiscal",
-  "assunto":         "Sua NFC-e nº {nNF}",
-  "ativo":           true
-}'
-```
-
----
 ## Categoria: 2. NFC-e (mod 65)
 
-### Emitir NFC-e
+
+### 🟢 [POST] Emitir NFC-e
 
 **Método:** `POST` | **Endpoint:** `{{base}}/nfce`
 
@@ -474,7 +314,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce' \
 ```
 
 ---
-### Cancelar NFC-e
+### 🟢 [POST] Cancelar NFC-e
 **Método:** `POST`  
 **URL:** `{{base}}/nfce/{{chave}}/cancelamento`
 
@@ -576,7 +416,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/cancelamento' 
 ```
 
 ---
-### Inutilizar Faixa de Numeração NFC-e
+### 🟢 [POST] Inutilizar Faixa de Numeração NFC-e
 
 **Método:** `POST` | **Endpoint:** `{{base}}/nfce/inutilizacao`
 
@@ -646,7 +486,8 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/inutilizacao' \
 ```
 
 ---
-### Consultar Situação de NFC-e na Sefaz
+
+### 🔵 [GET] Consultar Situação de NFC-e na Sefaz
 
 **Método:** `GET` | **Endpoint:** `{{base}}/nfce/{{chave}}/situacao`
 
@@ -701,7 +542,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/situacao' \
 ```
 
 ---
-### Consultar NFC-e-Ref/uuid
+### 🔵 [GET] Consultar NFC-e-Ref/uuid
 **Método:** `GET`  
 **URL:** `{{base}}/nfce/{{chave}}`
 
@@ -740,7 +581,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI' \
 ```
 
 ---
-### XML autorizado
+### 🔵 [GET] XML autorizado
 
 **Método:** `GET` | **Endpoint:** `{{base}}/nfce/{{chave}}/xml`
 
@@ -791,9 +632,9 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/xml' \
 ```
 
 ---
-### DANFE (PDF)
+### 🔵 [GET] DANFE (PDF)
 
-**Método:** `GET` | **Endpoint:** `{{base}}/{nfe_ou_nfce}/{{chave}}/pdf`
+**Método:** `GET` | **Endpoint:** `{{base}}/nfce/{{chave}}/pdf`
 
 Gera e retorna o arquivo PDF do Documento Auxiliar da Nota Fiscal (DANFE) correspondente à nota informada.
 
@@ -807,7 +648,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/pdf' \
 ```
 
 ---
-### Escpos (Impressão Térmica)
+### 🔵 [GET] Escpos (Impressão Térmica)
 
 **Método:** `GET` | **Endpoint:** `{{base fiscalbox}}/nfce/{{chave}}/escpos`
 
@@ -823,7 +664,8 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/escpos' \
 ---
 ## Categoria: 3. NF-e (mod 55)
 
-### Emitir NF-e (mod 55)
+
+### 🟢 [POST] Emitir NF-e (mod 55)
 
 **Método:** `POST` | **Endpoint:** `{{base}}/nfe`
 
@@ -995,7 +837,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe' \
 ```
 
 ---
-### Cancelar NF-e
+### 🟢 [POST] Cancelar NF-e
 
 **Método:** `POST` | **Endpoint:** `{{base}}/nfe/{{chave}}/cancelamento`
 
@@ -1021,7 +863,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/cancelamento' \
 ```
 
 ---
-### Consultar Situação da NF-e na Sefaz
+### 🔵 [GET] Consultar Situação da NF-e na Sefaz
 
 **Método:** `GET` | **Endpoint:** `{{base}}/nfe/{{chave}}/situacao`
 
@@ -1037,7 +879,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/situacao' \
 ```
 
 ---
-### Consultar NF-e Local
+### 🔵 [GET] Consultar NF-e Local
 
 **Método:** `GET` | **Endpoint:** `{{base}}/nfe/{{chave}}`
 
@@ -1051,9 +893,9 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI' \
 ```
 
 ---
-### XML Autorizado
+### 🔵 [GET] XML Autorizado
 
-**Método:** `GET` | **Endpoint:** `{{base}}/{nfe_ou_nfce}/{{chave}}/xml`
+**Método:** `GET` | **Endpoint:** `{{base}}/nfe/{{chave}}/xml`
 
 Retorna o arquivo XML oficial da nota, devidamente assinado e com o protocolo de autorização da Sefaz anexado.
 
@@ -1065,9 +907,9 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/xml' \
 ```
 
 ---
-### DANFE (PDF)
+### 🔵 [GET] DANFE (PDF)
 
-**Método:** `GET` | **Endpoint:** `{{base}}/{nfe_ou_nfce}/{{chave}}/pdf`
+**Método:** `GET` | **Endpoint:** `{{base}}/nfe/{{chave}}/pdf`
 
 Gera e retorna o arquivo PDF do Documento Auxiliar da Nota Fiscal (DANFE) correspondente à nota informada.
 
@@ -1081,7 +923,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/pdf' \
 ```
 
 ---
-### Carta de Correção (CC-e)
+### 🟢 [POST] Carta de Correção (CC-e)
 
 **Método:** `POST` | **Endpoint:** `{{base}}/nfe/{{chave}}/eventos`
 
@@ -1108,9 +950,123 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/eventos' \
 ```
 
 ---
-## Categoria: 4. Extras
+## Categoria: 4. Serviços Complementares e Integração Avançada
 
-### Consultar IE por CNPJ
+
+### 🟢 [POST] Configurar Webhook
+
+**Método:** `POST` | **Endpoint:** `{{base}}/webhook`
+
+Define a URL de Webhook para recebimento de notificações assíncronas do SmartDFe Hub, como retornos da Sefaz (autorização, rejeição, etc).
+
+Você deve enviar no body (JSON) a URL que receberá os POSTs de notificação.
+
+### Exemplo de Body
+```json
+{
+    "Agent version": "01.03.48",
+    "ativo": true,
+    "command": "",
+    "retryMax": 3,
+    "secret": "",
+    "timeoutMs": 5000,
+    "url": "http://127.0.0.1:8780/api/v1/webhook/inbound/"
+}
+```
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+    "Agent version": "01.03.48",
+    "ativo": true,
+    "command": "",
+    "retryMax": 3,
+    "secret": "",
+    "timeoutMs": 5000,
+    "url": "http://127.0.0.1:8780/api/v1/webhook/inbound/"
+}'
+```
+
+---
+### 🔵 [GET] Consultar Configuração de Webhook
+
+**Método:** `GET` | **Endpoint:** `{{base}}/webhook`
+
+Retorna a URL do Webhook atualmente configurada no sistema para o token ativo.
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+
+### 🔵 [GET] Consultar Configuração SMTP
+
+**Método:** `GET` | **Endpoint:** `{{base}}/smtp`
+
+Retorna as configurações atuais do servidor SMTP utilizado para envio automático de e-mails de notas autorizadas.
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+### 🟢 [POST] Configurar SMTP
+
+**Método:** `POST` | **Endpoint:** `{{base}}/smtp`
+
+Configura as credenciais e parâmetros do servidor SMTP (como Host, Porta, Usuário e Senha) para o envio de e-mails com XML e PDF para os clientes.
+
+#### Body
+
+O body em formato JSON deve conter os parâmetros de envio de email conforme o exemplo fornecido.
+
+### Exemplo de Body
+```json
+{
+  "smtp_host":       "smtp.gmail.com",                  // Endereço do servidor SMTP
+  "smtp_porta":      465,                               // numero da porta configurada no smtp
+  "smtp_usuario":    "botautomacaopedidos@gmail.com",   // Usuário no servidor SMTP
+  "smtp_senha":      "****",                            // App Password
+  "smtp_tls":        false,                             // Conexão TLS
+  "remetente_email": "botautomacaopedidos@gmail.com",   // E-mail remetente
+  "remetente_nome":  "Empresa Fiscal",                  // Nome exibido no e-mail
+  "assunto":         "Sua NFC-e nº {nNF}",              // Assunto
+  "ativo":           true                               //SMTP Está habilitada?
+}
+```
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "smtp_host":       "smtp.gmail.com",
+  "smtp_porta":      465,
+  "smtp_usuario":    "botautomacaopedidos@gmail.com",
+  "smtp_senha":      "****",
+  "smtp_tls":        false,
+  "remetente_email": "botautomacaopedidos@gmail.com",
+  "remetente_nome":  "Empresa Fiscal",
+  "assunto":         "Sua NFC-e nº {nNF}",
+  "ativo":           true
+}'
+```
+
+---
+### 🔵 [GET] Consultar IE por CNPJ
 
 **Método:** `GET` | **Endpoint:** `{{base}}/util/ie/{cnpj}/?uf={uf}`
 
@@ -1121,6 +1077,49 @@ Consulta a Inscrição Estadual e o status cadastral de uma empresa na Sefaz a p
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/util/ie/29720473000145/?uf=sp' \
 --header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+
+### 🔵 [GET] Capacidades da API
+
+**Método:** `GET` | **Endpoint:** `{{base}}/capacidades`
+
+Retorna os recursos e capacidades suportados pelo SmartDFe Hub, como status de serviços e módulos habilitados.
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/capacidades' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+### 🔵 [GET] Health Check
+
+**Método:** `GET` | **Endpoint:** `{{base}}/health`
+
+Verifica a saúde e disponibilidade da API e seus serviços dependentes.
+
+Retorna o status atual de operação do sistema.
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/health'
+```
+
+---
+### 🔵 [GET] Contrato OpenAPI
+
+**Método:** `GET` | **Endpoint:** `{{base}}/openapi.json`
+
+Retorna o contrato completo da API no formato OpenAPI (Swagger), contendo a especificação técnica de todos os endpoints disponíveis.
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/openapi.json'
 ```
 
 ---
