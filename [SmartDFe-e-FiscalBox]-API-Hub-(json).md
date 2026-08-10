@@ -1,5 +1,8 @@
 # Documentação e Integração: SmartDFe API Hub - json
-Colecao completa da API nativa do SmartDFe Hub (porta 8780). NFC-e (mod 65) e NF-e (mod 55): emitir, simular, consultar, XML, DANFE, cancelar, inutilizar e eventos.
+
+Ao realizar a instalação do Elgin SmartDFe será ativado a API na porta 8780, voce utilizará o Client ID como token para autenticação.
+
+Colecao completa da API nativa do SmartDFe Hub (porta 8780). NFC-e (mod 65) e NF-e (mod 55): emitir, consultar, XML, DANFE, cancelar, inutilizar e eventos.
 
 # Visão Geral
 
@@ -29,7 +32,7 @@ Variaveis de ambiente:
 
 - base = [http://127.0.0.1:8780/api/v1](http://127.0.0.1:8780/api/v1)
     
-- token = seu token (multi-empresa)
+- token = seu token (Utilize o client ID fornecido pela Elgin), pode se utilizar tipo Bearer Token. 
     
 - chave = preenchida automaticamente pelo 'emitir' (via test script)
     
@@ -342,21 +345,47 @@ O corpo da requisição deve ser enviado em JSON com os seguintes campos:
 
 ``` json
 {
-  "ref": "PEDIDO-{{$timestamp}}",
+  "ref": "PEDIDO-6a1b17e9-3c44-4410-b18f-92341b9c02f7",
   "ambiente": "homologacao",
   "itens": [
     {
-      "descricao": "REFRIGERANTE LATA 350ML",
-      "quantidade": 1,
-      "valor_unitario": 5.0,
-      "ncm": "22021000",
+      "descricao": "Arroz Branco",
+      "quantidade": 1.0,
+      "valor_unitario": 12.0,
+      "ncm": "10063021",
       "cfop": "5102",
       "gtin": "SEM GTIN",
-      "tributacao": { "icms": { "csosn": "102" } }
+      "tributacao": {
+        "origem": 0,
+        "icms": {
+          "csosn": "102",
+          "modalidade_base": 0
+        },
+        "pis": {
+          "cst": "49"
+        },
+        "cofins": {
+          "cst": "49"
+        },
+        "ibs_cbs": {
+          "cst": "000",
+          "cClassTrib": "000001",
+          "pIBSUF": 0.1,
+          "pIBSMun": 0.0,
+          "pCBS": 0.9
+        }
+      }
     }
   ],
   "pagamentos": [
-    { "forma": "dinheiro", "valor": 5.0 }
+    {
+      "forma": "credito",
+      "valor": 12.0,
+      "bandeira": "01",
+      "cnpj_credenciadora": "45984642000100",
+      "autorizacao": "123456",
+      "integrado": true
+    }
   ]
 }
 
@@ -405,68 +434,6 @@ Quando a NFC-e é autorizada, a resposta contém o campo `status` com o valor `"
 
 ---
 
-### Scripts de Teste
-
-Após a resposta, o script de testes executa automaticamente:
-
-- Salva o valor de `chave` na variável de coleção `chave` (se presente na resposta).
-    
-- Valida que o campo `status` da resposta é igual a `"autorizado"`.
-
-### Exemplo de Body
-```json
-{
-  "ref": "NFE-{{$timestamp}}",
-  "ambiente": "homologacao",
-  "itens": [
-    {
-      "descricao": "Bolo de Limão",
-      "quantidade": 2.0,
-      "valor_unitario": 2.86,
-      "ncm": "22030000",
-      "cfop": "5102",
-      "gtin": "SEM GTIN",
-      "tributacao": {
-        "origem": 0,
-        "icms": {
-          "csosn": "400",
-          "modalidade_base": 0
-        },
-        "pis": {
-          "cst": "99",
-          "aliquota": 1.65
-        },
-        "cofins": {
-          "cst": "01",
-          "aliquota": 7.6
-        },
-        "ibs_cbs": {
-  "cst": "000",
-  "cClassTrib": "000001",
-  "gIBSUF": {
-    "pIBSUF": 0.10,
-    "pRedAliq": 50.00
-  },
-  "gCBS": {
-    "pCBS": 0.45,
-    "pRedAliq": 50.00
-  }
-}
-      }
-    }
-  ],
-  "pagamentos": [
-    {
-      "forma": "debito",
-      "valor": 5.72,
-      "bandeira": "01",
-      "cnpj_credenciadora": "45984642000100",
-      "autorizacao": "123456",
-      "integrado": true
-    }
-  ]
-}
-```
 
 ### Exemplo cURL
 
