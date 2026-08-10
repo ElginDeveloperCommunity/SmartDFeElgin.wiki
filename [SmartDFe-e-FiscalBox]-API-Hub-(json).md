@@ -1,21 +1,6 @@
 # Documentação e Integração: SmartDFe API Hub - json
 Colecao completa da API nativa do SmartDFe Hub (porta 8780). NFC-e (mod 65) e NF-e (mod 55): emitir, simular, consultar, XML, DANFE, cancelar, inutilizar e eventos.
 
-Caso queira realizar testes utilizando o Postman, faça o download da collection abaixo e importe-a em seu ambiente.
-
-A collection contém exemplos de requisições e configurações necessárias para validar a integração com a SmartDFe API.
-
-[SmartDFe API Hub - json.postman_collection - 8780.json](https://github.com/user-attachments/files/30792731/SmartDFe.API.Hub.-.json.postman_collection.-.8780.json)
-
-> Para o correto tratamento dos retornos da API, consulte a documentação **Tratamento de Retorno - SmartDFe API Hub (JSON)**.
->
-> Nela estão descritas as regras para interpretação dos campos `sefaz.codigo`, `sefaz.mensagem`, `status` , incluindo os cenários de autorização, rejeição, contingência, cancelamento, inutilização e consulta de documentos fiscais.
->
-> Consulte a documentação:
->
-> [Tratamento de Retorno - SmartDFe API Hub (json)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-(json))
-
-
 # Visão Geral
 
 API responsável pela comunicação com o **SmartDFe** e o **FiscalBox**, permitindo a emissão e o gerenciamento de documentos fiscais.
@@ -24,22 +9,20 @@ API responsável pela comunicação com o **SmartDFe** e o **FiscalBox**, permit
 
 | Ambiente | URL Base |
 |----------|----------|
-| **Software (SmartDFe)** | `http://localhost:8780` |
-| **Hardware (FiscalBox)** | `http://[IP_FISCALBOX]:8780` |
+| **Software (SmartDFe)** | `http://localhost:3001` |
+| **Hardware (FiscalBox)** | `http://[IP_FISCALBOX]:3001` |
 
 **Exemplo:**
 
 ```text
-http://192.168.0.19:8780- > Substitua `IP_FISCALBOX` pelo endereço IP configurado do FiscalBox na sua rede local.
+http://192.168.0.19:3001 - > Substitua `IP_FISCALBOX` pelo endereço IP configurado do FiscalBox na sua rede local.
 
 ```
 
-**Formas de envio - json:**
+**Formato de Envio (Payload)**
 
-Essa API aceita somente json para realizar as emissões.
-    
--   
-    Diretamente no payload (`body`) (`raw`).
+Esta API foi projetada para receber requisições utilizando exclusivamente o formato **JSON**. 
+Os dados de emissão devem ser enviados diretamente no corpo da requisição (`body`) em formato bruto (`raw`), utilizando o cabeçalho `Content-Type: application/json`.
 
 
 Variaveis de ambiente:
@@ -66,64 +49,59 @@ Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
 
 ### Sub-categoria: Utilidades
 
-### GET capacidades
-**Método:** `GET`  
-**URL:** `{{base}}/capacidades`
+### Capacidades da API
 
-## Capacidades da API
+**Método:** `GET` | **Endpoint:** `{{base}}/capacidades`
 
 Retorna os recursos e capacidades suportados pelo SmartDFe Hub, como status de serviços e módulos habilitados.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/capacidades`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/capacidades' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
-### GET health
-**Método:** `GET`  
-**URL:** `{{base}}/health`
+### Health Check
 
-## Health Check
+**Método:** `GET` | **Endpoint:** `{{base}}/health`
 
 Verifica a saúde e disponibilidade da API e seus serviços dependentes.
 
-### Endpoint
-
-`GET {{base}}/health`
-
 Retorna o status atual de operação do sistema.
 
----
-### GET openapi.json (contrato)
-**Método:** `GET`  
-**URL:** `{{base}}/openapi.json`
+### Exemplo cURL
 
-## Contrato OpenAPI
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/health'
+```
+
+---
+### Contrato OpenAPI
+
+**Método:** `GET` | **Endpoint:** `{{base}}/openapi.json`
 
 Retorna o contrato completo da API no formato OpenAPI (Swagger), contendo a especificação técnica de todos os endpoints disponíveis.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/openapi.json`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/openapi.json'
+```
 
 ---
 ### Sub-categoria: Configurar Emitente
 
-### Configurar emitente
-**Método:** `POST`  
-**URL:** `{{base}}{/config/emitente`
+### Configurar Emitente
 
-## Configurar Emitente
+**Método:** `POST` | **Endpoint:** `{{base}}/config/emitente`
 
 Cadastra ou atualiza os dados da empresa emitente (CNPJ, Inscrição Estadual, Endereço, etc) associada ao token de acesso.
 
-### Endpoint
-
-`POST {{base}}/config/emitente`
-
 Os dados fiscais e de endereço devem ser precisos, pois serão validados pela SEFAZ.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 {
   "emitente": {
@@ -149,37 +127,62 @@ Os dados fiscais e de endereço devem ser precisos, pois serão validados pela S
 }
 ```
 
----
-### Consultar configuração emitente
-**Método:** `GET`  
-**URL:** `{{base}}/config/emitente`
+### Exemplo cURL
 
-## Consultar Configuração do Emitente
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "emitente": {
+    "CEP": "03679000",
+    "CNPJ": "29720473000145",
+    "CRT": "1",
+    "IE": "128237060114",
+    "UF": "SP",
+    "cMun": "3550308",
+    "cPais": "1058",
+    "cUF": "35",
+    "fone": "",
+    "nro": "871",
+    "xBairro": "VILA SAO FRANCISCO (ZONA LESTE)",
+    "xCpl": "",
+    "xFant": "29.720.473 FERNANDA SERAFIM ABRANTES",
+    "xLgr": "RUA JOAO JOSE DE QUEIROZ",
+    "xMun": "SAO PAULO",
+    "xNome": "29.720.473 FERNANDA SERAFIM ABRANTES",
+    "xPais": "Brasil"
+  },
+  "status": "ok"
+}'
+```
+
+---
+### Consultar Configuração do Emitente
+
+**Método:** `GET` | **Endpoint:** `{{base}}/config/emitente`
 
 Retorna os dados cadastrais da empresa emitente atual vinculada ao token.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/config/emitente`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
 ### Sub-categoria: Webhook 
 
-### Configurar webhook 
-**Método:** `POST`  
-**URL:** `{{base}}/webhook`
+### Configurar Webhook
 
-## Configurar Webhook
+**Método:** `POST` | **Endpoint:** `{{base}}/webhook`
 
 Define a URL de Webhook para recebimento de notificações assíncronas do SmartDFe Hub, como retornos da Sefaz (autorização, rejeição, etc).
 
-### Endpoint
-
-`POST {{base}}/webhook`
-
 Você deve enviar no body (JSON) a URL que receberá os POSTs de notificação.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 {
     "Agent version": "01.03.48",
@@ -192,52 +195,65 @@ Você deve enviar no body (JSON) a URL que receberá os POSTs de notificação.
 }
 ```
 
----
-### Consultar configuração
-**Método:** `GET`  
-**URL:** `{{base}}/webhook`
+### Exemplo cURL
 
-## Consultar Configuração de Webhook
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+    "Agent version": "01.03.48",
+    "ativo": true,
+    "command": "",
+    "retryMax": 3,
+    "secret": "",
+    "timeoutMs": 5000,
+    "url": "http://127.0.0.1:8780/api/v1/webhook/inbound/"
+}'
+```
+
+---
+### Consultar Configuração de Webhook
+
+**Método:** `GET` | **Endpoint:** `{{base}}/webhook`
 
 Retorna a URL do Webhook atualmente configurada no sistema para o token ativo.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/webhook`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
 ### Sub-categoria: SMTP (OPCIONAL)
 
-### Consultar configuração SMTP (OPCIONAL)
-**Método:** `GET`  
-**URL:** `{{base}}/smtp`
+### Consultar Configuração SMTP
 
-## Consultar Configuração SMTP
+**Método:** `GET` | **Endpoint:** `{{base}}/smtp`
 
 Retorna as configurações atuais do servidor SMTP utilizado para envio automático de e-mails de notas autorizadas.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/smtp`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
-### Configurar SMTP (OPCIONAL)
-**Método:** `POST`  
-**URL:** `{{base}}/smtp`
+### Configurar SMTP
 
-## Configurar SMTP
+**Método:** `POST` | **Endpoint:** `{{base}}/smtp`
 
 Configura as credenciais e parâmetros do servidor SMTP (como Host, Porta, Usuário e Senha) para o envio de e-mails com XML e PDF para os clientes.
 
-### Endpoint
-
-`POST {{base}}/smtp`
-
-### Body
+#### Body
 
 O body em formato JSON deve conter os parâmetros de envio de email conforme o exemplo fornecido.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 {
   "smtp_host":       "smtp.gmail.com",                  // Endereço do servidor SMTP
@@ -252,18 +268,33 @@ O body em formato JSON deve conter os parâmetros de envio de email conforme o e
 }
 ```
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "smtp_host":       "smtp.gmail.com",
+  "smtp_porta":      465,
+  "smtp_usuario":    "botautomacaopedidos@gmail.com",
+  "smtp_senha":      "****",
+  "smtp_tls":        false,
+  "remetente_email": "botautomacaopedidos@gmail.com",
+  "remetente_nome":  "Empresa Fiscal",
+  "assunto":         "Sua NFC-e nº {nNF}",
+  "ativo":           true
+}'
+```
+
 ---
 ## Categoria: 2. NFC-e (mod 65)
 
 ### Emitir NFC-e
-**Método:** `POST`  
-**URL:** `{{base}}/nfce`
 
-## Emitir NFC-e
+**Método:** `POST` | **Endpoint:** `{{base}}/nfce`
 
 Emite uma **Nota Fiscal de Consumidor Eletrônica (NFC-e)** através da API SmartDFe Hub.
-
-**Endpoint:** `POST {{base}}/nfce`
 
 ---
 
@@ -275,7 +306,7 @@ Emite uma **Nota Fiscal de Consumidor Eletrônica (NFC-e)** através da API Smar
 
 ---
 
-### Request Body
+### Exemplo de Body
 
 O corpo da requisição deve ser enviado em JSON com os seguintes campos:
 
@@ -382,7 +413,7 @@ Após a resposta, o script de testes executa automaticamente:
     
 - Valida que o campo `status` da resposta é igual a `"autorizado"`.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 {
   "ref": "NFE-{{$timestamp}}",
@@ -437,6 +468,44 @@ Após a resposta, o script de testes executa automaticamente:
 }
 ```
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "ref": "NFE-123456789",
+  "ambiente": "homologacao",
+  "itens": [
+    {
+      "descricao": "Bolo de Limão",
+      "quantidade": 2.0,
+      "valor_unitario": 2.86,
+      "ncm": "22030000",
+      "cfop": "5102",
+      "gtin": "SEM GTIN",
+      "tributacao": {
+        "origem": 0,
+        "icms": { "csosn": "400", "modalidade_base": 0 },
+        "pis": { "cst": "99", "aliquota": 1.65 },
+        "cofins": { "cst": "01", "aliquota": 7.6 }
+      }
+    }
+  ],
+  "pagamentos": [
+    {
+      "forma": "debito",
+      "valor": 5.72,
+      "bandeira": "01",
+      "cnpj_credenciadora": "45984642000100",
+      "autorizacao": "123456",
+      "integrado": true
+    }
+  ]
+}'
+```
+
 ---
 ### Cancelar NFC-e
 **Método:** `POST`  
@@ -444,7 +513,7 @@ Após a resposta, o script de testes executa automaticamente:
 
 Cancela uma **NFC-e (Nota Fiscal de Consumidor Eletrônica – mod. 65)** previamente autorizada pela SEFAZ.
 
-## Pré-requisitos
+#### Pré-requisitos
 
 - A NFC-e deve estar com status **autorizado**.
     
@@ -453,11 +522,11 @@ Cancela uma **NFC-e (Nota Fiscal de Consumidor Eletrônica – mod. 65)** previa
 - A variável `{{chave}}` deve conter a chave de acesso (44 dígitos) da NFC-e a ser cancelada. Ela é preenchida automaticamente pelo script de teste da requisição **Emitir NFC-e**.
     
 
-## Autenticação
+#### Autenticação
 
 Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{token}}` está configurada no ambiente ativo.
 
-## URL
+#### URL
 
 `POST {{base}}/nfce/{{chave}}/cancelamento`
 
@@ -466,7 +535,7 @@ Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{t
 | `{{base}}` | URL base da API (ex.: `http://127.0.0.1:8780/api/v1`) |
 | `{{chave}}` | Chave de acesso de 44 dígitos da NFC-e |
 
-## Body (JSON)
+#### Body (JSON)
 
 ``` json
 {
@@ -479,7 +548,7 @@ Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{t
 | --- | --- | --- | --- |
 | `justificativa` | string | Sim | Motivo do cancelamento. Mínimo de 15 caracteres conforme exigência da SEFAZ. |
 
-## Respostas esperadas
+#### Respostas esperadas
 
 | Status | Descrição |
 | --- | --- |
@@ -515,7 +584,7 @@ Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{t
 > **Sugestão de tratamento:** Capture os campos `sefaz.codigo`, `sefaz.mensagem` e `status` para validar se o cancelamento foi concluído com sucesso ou para identificar possíveis falhas no processamento. 
   
 
-## Observações
+#### Observações
 
 - Após o cancelamento, a NFC-e não pode ser reativada.
     
@@ -523,23 +592,32 @@ Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{t
     
 - Para cancelar uma **NF-e (mod. 55)**, utilize a requisição **Cancelar NF-e** (`POST {{base}}/nfe/{{chave}}/cancelamento`).
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 { "justificativa": "cancelamento de teste via colecao postman" }
 ```
 
----
-### Inutilizar faixa
-**Método:** `POST`  
-**URL:** `{{base}}/nfce/inutilizacao`
+### Exemplo cURL
 
-## Inutilizar Faixa de Numeração NFC-e
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/cancelamento' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "justificativa": "cancelamento de teste via colecao postman"
+}'
+```
+
+---
+### Inutilizar Faixa de Numeração NFC-e
+
+**Método:** `POST` | **Endpoint:** `{{base}}/nfce/inutilizacao`
 
 Este endpoint realiza a **inutilização de uma faixa de números de série de NFC-e** junto à SEFAZ. Utilize-o quando determinados números de uma série não forem utilizados e precisarem ser inutilizados para manter a sequência fiscal correta.
 
 ---
 
-### Método e URL
+#### Método e URL
 
 ```
 POST {{base}}/nfce/inutilizacao
@@ -547,7 +625,7 @@ POST {{base}}/nfce/inutilizacao
 
 ---
 
-### Cabeçalhos
+#### Cabeçalhos
 
 | Chave          | Valor            |
 |----------------|------------------|
@@ -555,7 +633,7 @@ POST {{base}}/nfce/inutilizacao
 
 ---
 
-### Corpo da Requisição (JSON)
+#### Corpo da Requisição (JSON)
 
 ```json
 {
@@ -577,32 +655,44 @@ POST {{base}}/nfce/inutilizacao
 
 ---
 
-### Caso de Uso
+#### Caso de Uso
 
 Utilize este endpoint quando houver números de NFC-e que não foram emitidos e não serão mais utilizados — por exemplo, após falhas no sistema, cancelamentos de contingência ou reorganização de séries. A inutilização é obrigatória para evitar inconsistências na numeração fiscal perante a SEFAZ.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 { "serie": 1, "inicial": 900, "final": 902, "justificativa": "inutilizacao de teste via colecao postman" }
 ```
 
----
-### Consultar NFC-e Sefaz
-**Método:** `GET`  
-**URL:** `{{base}}/nfce/{{chave}}/situacao`
+### Exemplo cURL
 
-## Consultar Situação de NFC-e na Sefaz
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/inutilizacao' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "serie": 1,
+  "inicial": 900,
+  "final": 902,
+  "justificativa": "inutilizacao de teste via colecao postman"
+}'
+```
+
+---
+### Consultar Situação de NFC-e na Sefaz
+
+**Método:** `GET` | **Endpoint:** `{{base}}/nfce/{{chave}}/situacao`
 
 Consulta a situação de uma **NFC-e (Nota Fiscal de Consumidor Eletrônica)** diretamente na Sefaz, retornando o status atual do documento fiscal na base de dados do fisco.
 
-### Endpoint
+#### Endpoint
 
 ```
 GET {{base}}/nfce/{{chave}}/situacao
 
  ```
 
-### Variáveis utilizadas
+#### Variáveis utilizadas
 
 | Variável | Descrição |
 | --- | --- |
@@ -610,7 +700,7 @@ GET {{base}}/nfce/{{chave}}/situacao
 | `{{chave}}` | Chave de acesso da NFC-e (44 dígitos) |
 | `{{token}}` | Token de autenticação (utilizado nos headers de autenticação) |
 
-### Resposta de exemplo
+#### Resposta de exemplo
 
 ``` json
 {
@@ -626,7 +716,7 @@ GET {{base}}/nfce/{{chave}}/situacao
 
  ```
 
-### Campos da resposta
+#### Campos da resposta
 
 | Campo | Tipo | Descrição |
 | --- | --- | --- |
@@ -636,6 +726,13 @@ GET {{base}}/nfce/{{chave}}/situacao
 | `situacao` | string | Situação atual do documento (ex: `autorizado`, `cancelado`, `desconhecido`) |
 | `tipo` | string | Tipo do documento fiscal (`nfce`) |
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/situacao' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
 ---
 ### Consultar NFC-e-Ref/uuid
 **Método:** `GET`  
@@ -643,37 +740,42 @@ GET {{base}}/nfce/{{chave}}/situacao
 
 Consulta os dados de uma **NFC-e (Nota Fiscal de Consumidor Eletrônica, modelo 65)** localmente no emissor, identificada pela sua chave de acesso ou UUID interno.
 
-## Endpoint
+#### Endpoint
 
 `GET {{base}}/nfce/{{chave}}`
 
-## Variáveis de ambiente
+#### Variáveis de ambiente
 
 | Variável | Descrição |
 | --- | --- |
 | `{{base}}` | URL base da API (ex.: `http://127.0.0.1:8780/api/v1`) |
 | `{{chave}}` | Chave de acesso (44 dígitos) ou UUID interno da NFC-e. Preenchida automaticamente pelo script de teste da requisição **Emitir NFC-e**. |
 
-## Autenticação
+#### Autenticação
 
 Bearer token via variável `{{token}}` (configurado na coleção).
 
-## Resposta
+#### Resposta
 
 Retorna os dados completos da NFC-e consultada, incluindo status de autorização, XML e informações do documento.
 
-## Observações
+#### Observações
 
 - A variável `{{chave}}` é populada automaticamente após a emissão de uma NFC-e pelo endpoint **Emitir NFC-e**, por meio do test script daquela requisição.
     
 - Certifique-se de que o ambiente correto está selecionado com as variáveis `base` preenchidas antes de executar esta requisição.
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
 ---
 ### XML autorizado
-**Método:** `GET`  
-**URL:** `{{base}}/nfce/{{chave}}/xml`
 
-## XML autorizado
+**Método:** `GET` | **Endpoint:** `{{base}}/nfce/{{chave}}/xml`
 
 Retorna o arquivo XML da NFC-e (Nota Fiscal de Consumidor Eletrônica, modelo 65) **autorizada** pela SEFAZ, identificada pela chave de acesso informada.
 
@@ -681,7 +783,7 @@ Este endpoint é utilizado para obter o XML oficial da nota após a autorizaçã
 
 ---
 
-### Variáveis utilizadas
+#### Variáveis utilizadas
 
 | Variável | Descrição |
 | --- | --- |
@@ -714,48 +816,51 @@ Utiliza **Bearer Token** herdado da coleção (`{{token}}`).
     
 - O XML retornado é o documento fiscal oficial assinado digitalmente pela SEFAZ.
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/xml' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
 ---
 ### DANFE (PDF)
-**Método:** `GET`  
-**URL:** `{{base}}/nfce/{{chave}}/pdf`
 
-## DANFE (PDF)
+**Método:** `GET` | **Endpoint:** `{{base}}/{nfe_ou_nfce}/{{chave}}/pdf`
 
 Gera e retorna o arquivo PDF do Documento Auxiliar da Nota Fiscal (DANFE) correspondente à nota informada.
 
-### Endpoint
-
-`GET {{base}}/{nfe_ou_nfce}/{{chave}}/pdf`
-
 É necessário que a nota esteja autorizada ou em contingência.
 
----
-### Escpos
-**Método:** `GET`  
-**URL:** `{{base fiscalbox}}/nfce/{{chave}}/escpos`
+### Exemplo cURL
 
-## Escpos (Impressão Térmica)
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/pdf' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+### Escpos (Impressão Térmica)
+
+**Método:** `GET` | **Endpoint:** `{{base fiscalbox}}/nfce/{{chave}}/escpos`
 
 Retorna os comandos Esc/POS para impressão direta em impressoras térmicas não-fiscais.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base fiscalbox}}/nfce/{{chave}}/escpos`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/escpos' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
 ## Categoria: 3. NF-e (mod 55)
 
-### Emitir NF-e
-**Método:** `POST`  
-**URL:** `{{base}}/nfe`
+### Emitir NF-e (mod 55)
 
-## Emitir NF-e (mod 55)
+**Método:** `POST` | **Endpoint:** `{{base}}/nfe`
 
 Emite uma **Nota Fiscal Eletrônica (NF-e)** de modelo 55. Diferente da NFC-e, a NF-e normalmente requer dados completos do destinatário e transporte.
-
-### Endpoint
-
-`POST {{base}}/nfe`
 
 ### Observações
 
@@ -765,7 +870,7 @@ Emite uma **Nota Fiscal Eletrônica (NF-e)** de modelo 55. Diferente da NFC-e, a
     
 - Para emissão em produção, altere o campo `ambiente` de `homologacao` para `producao`.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 {
   "ref": "NFE-NORMAL-{{$timestamp}}",
@@ -865,118 +970,190 @@ Emite uma **Nota Fiscal Eletrônica (NF-e)** de modelo 55. Diferente da NFC-e, a
 }
 ```
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "ref": "NFE-NORMAL-123456789",
+  "ambiente": "homologacao",
+  "natureza_operacao": "venda",
+  "finalidade": "normal",
+  "presenca": "presencial",
+  "destinatario": {
+    "documento": "45762835880",
+    "nome": "NF-E EMITIDA EM HOMOLOGACAO",
+    "indicador_ie": "nao_contribuinte",
+    "endereco": {
+      "logradouro": "Rua das Flores",
+      "numero": "123",
+      "bairro": "Centro",
+      "codigo_municipio": "3550308",
+      "municipio": "São Paulo",
+      "uf": "SP",
+      "cep": "01001000"
+    }
+  },
+  "itens": [
+    {
+      "codigo": "123",
+      "descricao": "Item de Teste",
+      "quantidade": 1,
+      "valor_unitario": 1.00,
+      "unidade": "UN",
+      "gtin": "SEM GTIN",
+      "ncm": "22030000",
+      "cfop": "5102",
+      "cest": "0302100",
+      "tributacao": {
+        "origem": "0",
+        "icms": { "csosn": "102" },
+        "pis": { "cst": "99", "aliquota": 1.65 },
+        "cofins": { "cst": "01", "aliquota": 7.60 }
+      }
+    }
+  ],
+  "pagamentos": [
+    {
+      "forma": "dinheiro",
+      "valor": 1.00
+    }
+  ],
+  "transporte": {
+    "modFrete": "9"
+  }
+}'
+```
+
 ---
 ### Cancelar NF-e
-**Método:** `POST`  
-**URL:** `{{base}}/nfe/{{chave}}/cancelamento`
 
-## Cancelar NF-e
+**Método:** `POST` | **Endpoint:** `{{base}}/nfe/{{chave}}/cancelamento`
 
 Cancela uma **NF-e (Nota Fiscal Eletrônica – mod. 55)** previamente autorizada pela SEFAZ.
 
-### Endpoint
-
-`POST {{base}}/nfe/{{chave}}/cancelamento`
-
-### Body
+#### Body
 Envie um JSON com a `justificativa` (mínimo de 15 caracteres) explicando o motivo do cancelamento.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 { "justificativa": "cancelamento de teste da nf-e em homologacao via colecao" }
 ```
 
----
-### Consultar NF-e Sefaz
-**Método:** `GET`  
-**URL:** `{{base}}/nfe/{{chave}}/situacao`
+### Exemplo cURL
 
-## Consultar Situação da NF-e na Sefaz
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/cancelamento' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "justificativa": "cancelamento de teste da nf-e em homologacao via colecao"
+}'
+```
+
+---
+### Consultar Situação da NF-e na Sefaz
+
+**Método:** `GET` | **Endpoint:** `{{base}}/nfe/{{chave}}/situacao`
 
 Consulta o status oficial da NF-e (mod 55) na Sefaz.
 
-### Endpoint
-
-`GET {{base}}/nfe/{{chave}}/situacao`
-
 Retorna se a nota está autorizada, cancelada ou rejeitada.
 
----
-### Consultar NF-e -Ref/uuid
-**Método:** `GET`  
-**URL:** `{{base}}/nfe/{{chave}}`
+### Exemplo cURL
 
-## Consultar NF-e Local
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/situacao' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+### Consultar NF-e Local
+
+**Método:** `GET` | **Endpoint:** `{{base}}/nfe/{{chave}}`
 
 Consulta os dados completos de uma NF-e localmente no hub da API, sem bater na SEFAZ.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/nfe/{{chave}}`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
-### XML autorizado
-**Método:** `GET`  
-**URL:** `{{base}}/nfe/{{chave}}/xml`
+### XML Autorizado
 
-## XML Autorizado
+**Método:** `GET` | **Endpoint:** `{{base}}/{nfe_ou_nfce}/{{chave}}/xml`
 
 Retorna o arquivo XML oficial da nota, devidamente assinado e com o protocolo de autorização da Sefaz anexado.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/{nfe_ou_nfce}/{{chave}}/xml`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/xml' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
 ### DANFE (PDF)
-**Método:** `GET`  
-**URL:** `{{base}}/nfe/{{chave}}/pdf`
 
-## DANFE (PDF)
+**Método:** `GET` | **Endpoint:** `{{base}}/{nfe_ou_nfce}/{{chave}}/pdf`
 
 Gera e retorna o arquivo PDF do Documento Auxiliar da Nota Fiscal (DANFE) correspondente à nota informada.
 
-### Endpoint
-
-`GET {{base}}/{nfe_ou_nfce}/{{chave}}/pdf`
-
 É necessário que a nota esteja autorizada.
 
----
-### Evento - Carta de Correcao
-**Método:** `POST`  
-**URL:** `{{base}}/nfe/{{chave}}/eventos`
+### Exemplo cURL
 
-## Carta de Correção (CC-e)
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/pdf' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
+
+---
+### Carta de Correção (CC-e)
+
+**Método:** `POST` | **Endpoint:** `{{base}}/nfe/{{chave}}/eventos`
 
 Registra um evento de Carta de Correção para retificar erros em campos específicos da NF-e que não invalidam o documento.
 
-### Endpoint
-
-`POST {{base}}/nfe/{{chave}}/eventos`
-
-### Body
+#### Body
 O campo `evento` deve ser `"carta_correcao"` e o campo `correcao` deve conter o texto detalhando o que está sendo ajustado.
 
-**Exemplo de Payload (Body):**
+### Exemplo de Body
 ```json
 { "evento": "carta_correcao", "correcao": "correcao de dados nao fiscais do documento em homologacao" }
 ```
 
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/eventos' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI' \
+--data '{
+  "evento": "carta_correcao",
+  "correcao": "correcao de dados nao fiscais do documento em homologacao"
+}'
+```
 
 ---
 ## Categoria: 4. Extras
 
 ### Consultar IE por CNPJ
-**Método:** `GET`  
-**URL:** `{{base}}/util/ie/29720473000145/?uf=sp`
 
-## Consultar IE por CNPJ
+**Método:** `GET` | **Endpoint:** `{{base}}/util/ie/{cnpj}/?uf={uf}`
 
 Consulta a Inscrição Estadual e o status cadastral de uma empresa na Sefaz a partir do seu CNPJ.
 
-### Endpoint
+### Exemplo cURL
 
-`GET {{base}}/util/ie/{cnpj}/?uf={uf}`
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/util/ie/29720473000145/?uf=sp' \
+--header 'Authorization: Bearer SEU_TOKEN_AQUI'
+```
 
 ---
