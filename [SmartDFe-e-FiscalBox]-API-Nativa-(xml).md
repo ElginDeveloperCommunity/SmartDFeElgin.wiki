@@ -66,7 +66,6 @@ Para realizar a emissão através deste endpoint, é obrigatório enviar os dois
 
 `POST {{URL Base}}/api/v1/nfce/xml/{{$guid}}`
 
-O `{{$guid}}` na URL é substituído automaticamente por um UUID gerado pelo Postman a cada execução.
 
 ##### Autenticação
 
