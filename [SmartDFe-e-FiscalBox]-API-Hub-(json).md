@@ -1,8 +1,8 @@
 # Documentação e Integração: SmartDFe API Hub - json
 
-Ao realizar a instalação do Elgin SmartDFe será ativado a API na porta 8780, voce utilizará o Client ID como token para autenticação.
+Após a instalação do Elgin SmartDFe, a API será automaticamente ativada na porta 8780. Para se autenticar nas requisições, você deverá utilizar o seu Client ID como token.
 
-Colecao completa da API nativa do SmartDFe Hub (porta 8780). NFC-e (mod 65) e NF-e (mod 55): emitir, consultar, XML, DANFE, cancelar, inutilizar e eventos.
+Esta documentação apresenta a coleção completa de endpoints da API do SmartDFe Hub. Através dela, é possível realizar o gerenciamento completo de NFC-e (modelo 65) e NF-e (modelo 55), incluindo operações como: emissão, consulta, obtenção de XML e DANFE, cancelamento, inutilização e registro de eventos.
 
 # Visão Geral
 
