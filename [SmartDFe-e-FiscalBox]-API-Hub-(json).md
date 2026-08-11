@@ -1,6 +1,6 @@
 # Documentação e Integração: SmartDFe API Hub - json
 
-Após a instalação do Elgin SmartDFe, a API será automaticamente ativada na porta 8780. Para se autenticar nas requisições, você deverá utilizar o seu Client ID como token.
+Após a instalação do Elgin SmartDFe, a API será automaticamente ativada na porta 8780. Esta API não requer autenticação por token.
 
 Esta documentação apresenta a coleção completa de endpoints da API do SmartDFe Hub. Através dela, é possível realizar o gerenciamento completo de NFC-e (modelo 65) e NF-e (modelo 55), incluindo operações como: emissão, consulta, obtenção de XML e DANFE, cancelamento, inutilização e registro de eventos.
 
@@ -26,15 +26,6 @@ http://192.168.0.19:8780 - > Substitua `IP_FISCALBOX` pelo endereço IP configur
 
 Esta API foi projetada para receber requisições utilizando exclusivamente o formato **JSON**. 
 Os dados de emissão devem ser enviados diretamente no corpo da requisição (`body`) em formato bruto (`raw`), utilizando o cabeçalho `Content-Type: application/json`.
-
-
-Variaveis de ambiente:
-
-- base = [http://127.0.0.1:8780/api/v1](http://127.0.0.1:8780/api/v1)
-    
-- token = seu token (Utilize o client ID fornecido pela Elgin), pode se utilizar tipo Bearer Token. 
-    
-- chave = preenchida automaticamente pelo 'emitir' (via test script)
     
 
 Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
@@ -58,6 +49,12 @@ Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
 Cadastra ou atualiza os dados da empresa emitente (CNPJ, Inscrição Estadual, Endereço, etc) associada ao token de acesso.
 
 Os dados fiscais e de endereço devem ser precisos, pois serão validados pela SEFAZ.
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
 
 ### Exemplo de Body
 ```json
@@ -90,7 +87,6 @@ Os dados fiscais e de endereço devem ser precisos, pois serão validados pela S
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "emitente": {
     "CEP": "03679000",
@@ -126,7 +122,6 @@ Retorna os dados cadastrais da empresa emitente atual vinculada ao token.
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -141,13 +136,15 @@ Emite uma **Nota Fiscal de Consumidor Eletrônica (NFC-e)** através da API Smar
 
 ---
 
-### Headers
 
-| Header | Value |
-| --- | --- |
-| `Content-Type` | `application/json` |
 
 ---
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
 
 ### Exemplo de Body
 
@@ -180,6 +177,12 @@ O corpo da requisição deve ser enviado em JSON com os seguintes campos:
 | `valor` | number | Valor pago nesta forma de pagamento. |
 
 ---
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
 
 ### Exemplo de Body
 
@@ -272,6 +275,8 @@ Quando a NFC-e é autorizada, a resposta contém o campo `status` com o valor `"
 
  ```
 
+> 💡 **Dica de Integração:** Para entender em detalhes como lidar com os códigos de aprovação, rejeição ou contingência (`sefaz.codigo`), consulte o nosso [Guia de Tratamento de Retorno](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-(json)).
+
 ---
 
 
@@ -280,7 +285,6 @@ Quando a NFC-e é autorizada, a resposta contém o campo `status` com o valor `"
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "ref": "NFE-123456789",
   "ambiente": "homologacao",
@@ -328,10 +332,6 @@ Cancela uma **NFC-e (Nota Fiscal de Consumidor Eletrônica – mod. 65)** previa
     
 - A variável `{{chave}}` deve conter a chave de acesso (44 dígitos) da NFC-e a ser cancelada. Ela é preenchida automaticamente pelo script de teste da requisição **Emitir NFC-e**.
     
-
-#### Autenticação
-
-Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{token}}` está configurada no ambiente ativo.
 
 #### URL
 
@@ -399,6 +399,12 @@ Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{t
     
 - Para cancelar uma **NF-e (mod. 55)**, utilize a requisição **Cancelar NF-e** (`POST {{base}}/nfe/{{chave}}/cancelamento`).
 
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
+
 ### Exemplo de Body
 ```json
 { "justificativa": "cancelamento de teste via colecao postman" }
@@ -409,7 +415,6 @@ Utiliza Bearer Token herdado da coleção. Certifique-se de que a variável `{{t
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/cancelamento' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "justificativa": "cancelamento de teste via colecao postman"
 }'
@@ -466,6 +471,12 @@ POST {{base}}/nfce/inutilizacao
 
 Utilize este endpoint quando houver números de NFC-e que não foram emitidos e não serão mais utilizados — por exemplo, após falhas no sistema, cancelamentos de contingência ou reorganização de séries. A inutilização é obrigatória para evitar inconsistências na numeração fiscal perante a SEFAZ.
 
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
+
 ### Exemplo de Body
 ```json
 { "serie": 1, "inicial": 900, "final": 902, "justificativa": "inutilizacao de teste via colecao postman" }
@@ -476,7 +487,6 @@ Utilize este endpoint quando houver números de NFC-e que não foram emitidos e 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/inutilizacao' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "serie": 1,
   "inicial": 900,
@@ -506,7 +516,6 @@ GET {{base}}/nfce/{{chave}}/situacao
 | --- | --- |
 | `{{base}}` | URL base da API SmartDFe Hub |
 | `{{chave}}` | Chave de acesso da NFC-e (44 dígitos) |
-| `{{token}}` | Token de autenticação (utilizado nos headers de autenticação) |
 
 #### Resposta de exemplo
 
@@ -538,7 +547,6 @@ GET {{base}}/nfce/{{chave}}/situacao
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/situacao' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -559,10 +567,6 @@ Consulta os dados de uma **NFC-e (Nota Fiscal de Consumidor Eletrônica, modelo 
 | `{{base}}` | URL base da API (ex.: `http://127.0.0.1:8780/api/v1`) |
 | `{{chave}}` | Chave de acesso (44 dígitos) ou UUID interno da NFC-e. Preenchida automaticamente pelo script de teste da requisição **Emitir NFC-e**. |
 
-#### Autenticação
-
-Bearer token via variável `{{token}}` (configurado na coleção).
-
 #### Resposta
 
 Retorna os dados completos da NFC-e consultada, incluindo status de autorização, XML e informações do documento.
@@ -577,7 +581,6 @@ Retorna os dados completos da NFC-e consultada, incluindo status de autorizaçã
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -597,15 +600,10 @@ Este endpoint é utilizado para obter o XML oficial da nota após a autorizaçã
 | --- | --- |
 | `{{base}}` | URL base da API SmartDFe Hub. Exemplo: `http://127.0.0.1:8780/api/v1` |
 | `{{chave}}` | Chave de acesso da NFC-e (44 dígitos) ou UUID interno. Preenchida automaticamente pelo endpoint de emissão via script de teste. |
-| `{{token}}` | Token de autenticação multi-empresa (Bearer). Herdado da autenticação da coleção. |
 
 ---
 
-### Autenticação
 
-Utiliza **Bearer Token** herdado da coleção (`{{token}}`).
-
----
 
 ### Resposta esperada
 
@@ -628,7 +626,6 @@ Utiliza **Bearer Token** herdado da coleção (`{{token}}`).
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/xml' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -644,7 +641,6 @@ Gera e retorna o arquivo PDF do Documento Auxiliar da Nota Fiscal (DANFE) corres
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/pdf' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -658,7 +654,6 @@ Retorna os comandos Esc/POS para impressão direta em impressoras térmicas não
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/escpos' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -678,6 +673,12 @@ Emite uma **Nota Fiscal Eletrônica (NF-e)** de modelo 55. Diferente da NFC-e, a
 - A tributação deve ser detalhada por item (CST/CSOSN + alíquotas).
     
 - Para emissão em produção, altere o campo `ambiente` de `homologacao` para `producao`.
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
 
 ### Exemplo de Body
 ```json
@@ -784,7 +785,6 @@ Emite uma **Nota Fiscal Eletrônica (NF-e)** de modelo 55. Diferente da NFC-e, a
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "ref": "NFE-NORMAL-123456789",
   "ambiente": "homologacao",
@@ -846,6 +846,12 @@ Cancela uma **NF-e (Nota Fiscal Eletrônica – mod. 55)** previamente autorizad
 #### Body
 Envie um JSON com a `justificativa` (mínimo de 15 caracteres) explicando o motivo do cancelamento.
 
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
+
 ### Exemplo de Body
 ```json
 { "justificativa": "cancelamento de teste da nf-e em homologacao via colecao" }
@@ -856,7 +862,6 @@ Envie um JSON com a `justificativa` (mínimo de 15 caracteres) explicando o moti
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/cancelamento' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "justificativa": "cancelamento de teste da nf-e em homologacao via colecao"
 }'
@@ -875,7 +880,6 @@ Retorna se a nota está autorizada, cancelada ou rejeitada.
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/situacao' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -889,7 +893,6 @@ Consulta os dados completos de uma NF-e localmente no hub da API, sem bater na S
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -903,7 +906,6 @@ Retorna o arquivo XML oficial da nota, devidamente assinado e com o protocolo de
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/xml' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -919,7 +921,6 @@ Gera e retorna o arquivo PDF do Documento Auxiliar da Nota Fiscal (DANFE) corres
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/pdf' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -932,6 +933,12 @@ Registra um evento de Carta de Correção para retificar erros em campos especí
 #### Body
 O campo `evento` deve ser `"carta_correcao"` e o campo `correcao` deve conter o texto detalhando o que está sendo ajustado.
 
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
+
 ### Exemplo de Body
 ```json
 { "evento": "carta_correcao", "correcao": "correcao de dados nao fiscais do documento em homologacao" }
@@ -942,7 +949,6 @@ O campo `evento` deve ser `"carta_correcao"` e o campo `correcao` deve conter o 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/eventos' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "evento": "carta_correcao",
   "correcao": "correcao de dados nao fiscais do documento em homologacao"
@@ -960,6 +966,12 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/eventos' \
 Define a URL de Webhook para recebimento de notificações assíncronas do SmartDFe Hub, como retornos da Sefaz (autorização, rejeição, etc).
 
 Você deve enviar no body (JSON) a URL que receberá os POSTs de notificação.
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
 
 ### Exemplo de Body
 ```json
@@ -979,7 +991,6 @@ Você deve enviar no body (JSON) a URL que receberá os POSTs de notificação.
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
     "Agent version": "01.03.48",
     "ativo": true,
@@ -1002,7 +1013,6 @@ Retorna a URL do Webhook atualmente configurada no sistema para o token ativo.
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/webhook' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -1017,7 +1027,6 @@ Retorna as configurações atuais do servidor SMTP utilizado para envio automát
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -1030,6 +1039,12 @@ Configura as credenciais e parâmetros do servidor SMTP (como Host, Porta, Usuá
 #### Body
 
 O body em formato JSON deve conter os parâmetros de envio de email conforme o exemplo fornecido.
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
 
 ### Exemplo de Body
 ```json
@@ -1051,7 +1066,6 @@ O body em formato JSON deve conter os parâmetros de envio de email conforme o e
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/smtp' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI' \
 --data '{
   "smtp_host":       "smtp.gmail.com",
   "smtp_porta":      465,
@@ -1076,7 +1090,6 @@ Consulta a Inscrição Estadual e o status cadastral de uma empresa na Sefaz a p
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/util/ie/29720473000145/?uf=sp' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
@@ -1091,7 +1104,6 @@ Retorna os recursos e capacidades suportados pelo SmartDFe Hub, como status de s
 
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/capacidades' \
---header 'Authorization: Bearer SEU_TOKEN_AQUI'
 ```
 
 ---
