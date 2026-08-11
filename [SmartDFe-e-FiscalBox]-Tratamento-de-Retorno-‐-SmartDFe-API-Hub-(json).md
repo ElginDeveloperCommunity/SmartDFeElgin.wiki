@@ -82,91 +82,7 @@ Qualquer código diferente dos apresentados deve ser tratado como:
 
 ---
 
-## 3. Configuração e Administração
-
-### 3.1 Status da API (Health Check)
-**Endpoint:** `GET` `{{base}}/health`
-**Descrição:** Retorna informações sobre o funcionamento do motor SmartDFe (Status, Certificado, Contingência, etc).
-
-```json
-{
-    "certificado": { "dias_para_vencer": 162 },
-    "contingencia": { "pendentes": 0 },
-    "motor": { "online": true, "url": "http://localhost:3001" },
-    "status": "ok",
-    "versao": "01.04.23"
-}
-```
-
-### 3.2 Webhook
-**Endpoint:** `POST` / `GET` `{{base}}/config/webhook`
-**Descrição:** Configura ou consulta o webhook utilizado para notificações automáticas.
-
-```json
-{
-    "Agent version": "01.03.50",
-    "ativo": true,
-    "command": "",
-    "retryMax": 3,
-    "secret": "",
-    "timeoutMs": 5000,
-    "url": "http://127.0.0.1:8780/api/v1/webhook/inbound/"
-}
-```
-
-### 3.3 SMTP
-**Endpoint:** `POST` / `GET` `{{base}}/config/smtp`
-**Descrição:** Configuração de envio de e-mail de documentos fiscais.
-
-```json
-{
-    "Agent version": "01.03.50",
-    "assunto": "Sua NFC-e nº {nNF}",
-    "ativo": true,
-    "command": "",
-    "enviar_xml": true,
-    "remetente_email": "botautomacaopedidos@gmail.com",
-    "remetente_nome": "Empresa Fiscal",
-    "smtp_host": "smtp.gmail.com",
-    "smtp_porta": 465,
-    "smtp_senha": "****",
-    "smtp_tls": false,
-    "smtp_usuario": "botautomacaopedidos@gmail.com"
-}
-```
-
-### 3.4 Emitente
-**Endpoint:** `POST` / `GET` `{{base}}/config/emitente`
-**Descrição:** Consulta e configuração dos dados do emitente.
-
-```json
-{
-    "emitente": {
-        "CEP": "03679000",
-        "CNPJ": "29720473000145",
-        "CRT": "1",
-        "IE": "128237060114",
-        "UF": "SP",
-        "cMun": "3550308",
-        "cPais": "1058",
-        "cUF": "35",
-        "fone": "",
-        "nro": "871",
-        "xBairro": "VILA SAO FRANCISCO (ZONA LESTE)",
-        "xCpl": "",
-        "xFant": "Elgin Homologação",
-        "xLgr": "RUA JOAO JOSE DE QUEIROZ",
-        "xMun": "SAO PAULO",
-        "xNome": "Elgin Homologação",
-        "xPais": "Brasil"
-    },
-    "status": "ok"
-}
-```
-
----
-
-## 4. Emissão de NFC-e / NF-e
+## 3. Emissão de NFC-e / NF-e
 **Endpoint:** `POST` `{{base}}/nfce` (ou `/nfe`)
 
 ```json
@@ -217,8 +133,8 @@ Além disso, a aplicação deve capturar e salvar os seguintes dados de retorno:
 
 ---
 
-## 5. Cancelamento
-**Endpoint:** `POST` `{{base}}/nfce/{chave}/cancelar` (ou `DELETE` `{{base}}/nfce/{chave}`)
+## 4. Cancelamento
+**Endpoint:** `POST` `{{base}}/nfce/{{chave}}/cancelamento` (ou `DELETE` `{{base}}/nfce/{{chave}}`)
 
 ```json
 {
@@ -240,8 +156,8 @@ Validar `sefaz.codigo` e utilizar `status` para identificar a situação atual (
 
 ---
 
-## 6. Inutilização
-**Endpoint:** `POST` `{{base}}/nfce/inutilizar`
+## 5. Inutilização
+**Endpoint:** `POST` `{{base}}/nfce/inutilizacao`
 
 ```json
 {
@@ -263,8 +179,8 @@ Validar `sefaz.codigo` e utilizar `status` para identificar a situação (Ex: `"
 
 ---
 
-## 7. Consulta na SEFAZ
-**Endpoint:** `GET` `{{base}}/nfce/{chave}/status`
+## 6. Consulta na SEFAZ
+**Endpoint:** `GET` `{{base}}/nfce/{{chave}}/situacao`
 
 A consulta retorna a situação atual do documento fiscal.
 
@@ -279,26 +195,26 @@ Validar `sefaz.codigo` e utilizar o campo `situacao` para o estado atual (Ex: `"
 
 ---
 
-## 8. Download de arquivos
-- **XML Autorizado:** `GET` `{{base}}/nfce/{chave}/xml` - Retorna o XML autorizado pela SEFAZ.
-- **DANFE PDF:** `GET` `{{base}}/nfce/{chave}/pdf` - Retorna o DANFE em PDF.
-- **ESC/POS:** `GET` `{{base}}/nfce/{chave}/escpos` - Retorna o código ESC/POS para impressão térmica.
+## 7. Download de arquivos
+- **XML Autorizado:** `GET` `{{base}}/nfce/{{chave}}/xml` - Retorna o XML autorizado pela SEFAZ.
+- **DANFE PDF:** `GET` `{{base}}/nfce/{{chave}}/pdf` - Retorna o DANFE em PDF.
+- **ESC/POS:** `GET` `{{base}}/nfce/{{chave}}/escpos` - Retorna o código ESC/POS para impressão térmica.
 
 ---
 
-## 9. Outros pontos relevantes
+## 8. Outros pontos relevantes
 
 Ao consumir a API, considere as seguintes diretrizes:
 
-### 9.1. Validação do Código HTTP (Status Code)
+### 8.1. Validação do Código HTTP (Status Code)
 Antes de verificar o payload (`sefaz.codigo`, etc), valide o HTTP Status Code retornado pela requisição.
 - `200 OK` / `201 Created` / `202 Accepted`: A requisição foi processada com sucesso pelo SmartDFe. Em seguida, valide as regras de negócio pelo `sefaz.codigo`.
 - `400 Bad Request`: Erro de validação de estrutura do JSON enviado ou dados faltantes.
-- `401 Unauthorized` / `403 Forbidden`: Problemas de autenticação ou token/licença inválida.
+- `401 Unauthorized` / `403 Forbidden`: Problemas de autenticação ou licença inválida.
 - `500 Internal Server Error`: Erro inesperado na API do SmartDFe.
 
 
-### 9.2. Extração e Uso do Objeto `links`
+### 8.2. Extração e Uso do Objeto `links`
 O retorno da emissão já fornece o nó `links`:
 ```json
 "links": {
@@ -307,5 +223,3 @@ O retorno da emissão já fornece o nó `links`:
 }
 ```
 Você pode configurar testes na collection para extrair essas URLs parciais e realizar o download automático.
-
-
