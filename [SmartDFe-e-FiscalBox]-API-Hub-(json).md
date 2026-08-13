@@ -1,5 +1,7 @@
 # Documentação e Integração: SmartDFe API Hub - json
 
+Antes de iniciar a integração, deve ser instalado o software no seu computador de desenvolvimento seguindo o procedimento do link: [Guia de Instalação do Elgin SmartDFe](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe).
+
 Após a instalação do Elgin SmartDFe, a API será automaticamente ativada na porta 8780. Esta API não requer autenticação por token.
 
 Esta documentação apresenta a coleção completa de endpoints da API do SmartDFe Hub. Através dela, é possível realizar o gerenciamento completo de NFC-e (modelo 65) e NF-e (modelo 55), incluindo operações como: emissão, consulta, obtenção de XML e DANFE, cancelamento, inutilização e registro de eventos.
@@ -1135,3 +1137,7 @@ curl --location 'http://127.0.0.1:8780/api/v1/openapi.json'
 ```
 
 ---
+
+## Suporte
+Em caso de dúvidas durante o processo de integração ou homologação, entre em contato com a equipe de especialistas Elgin:
+📱 +55 11 99851-9559 — opção 2
