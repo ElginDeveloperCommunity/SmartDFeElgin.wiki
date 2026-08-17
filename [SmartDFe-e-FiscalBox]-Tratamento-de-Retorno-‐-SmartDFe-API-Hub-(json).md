@@ -207,14 +207,26 @@ Validar `sefaz.codigo` e utilizar o campo `situacao` para o estado atual (Ex: `"
 Ao consumir a API, considere as seguintes diretrizes:
 
 ### 8.1. Validação do Código HTTP (Status Code)
-Antes de verificar o payload (`sefaz.codigo`, etc), valide o HTTP Status Code retornado pela requisição.
-- `200 OK` / `201 Created` / `202 Accepted`: A requisição foi processada com sucesso pelo SmartDFe. Em seguida, valide as regras de negócio pelo `sefaz.codigo`.
-- `400 Bad Request`: Erro de validação de estrutura do JSON enviado ou dados faltantes.
-- `401 Unauthorized` / `403 Forbidden`: Problemas de autenticação ou licença inválida.
-- `500 Internal Server Error`: Erro inesperado na API do SmartDFe.
+
+Antes de validar o conteúdo do payload (`sefaz.codigo`, `status`, etc.), verifique o **HTTP Status Code** retornado pela API.
+
+* **`200 OK` / `201 Created` / `202 Accepted`** → A requisição foi processada com sucesso pela API. Em seguida, valide o resultado da operação por meio das regras de negócio, principalmente pelo `sefaz.codigo`.
+* **`400 Bad Request`** → Erro na estrutura ou nos dados enviados na requisição, como JSON inválido, campos obrigatórios ausentes ou parâmetros incorretos.
+* **`401 Unauthorized` / `403 Forbidden`** → Problemas de autenticação, autorização ou licença.
+* **`422 Unprocessable Entity`** → A requisição possui uma estrutura válida, porém foi rejeitada durante a validação das regras de negócio, podendo indicar uma **rejeição da SEFAZ**.
+* **`500 Internal Server Error`** → Erro inesperado ou interno na API do SmartDFe.
+
+### 8.2. Validação do Retorno da SEFAZ
+
+Após confirmar que o HTTP Status Code indica processamento da requisição, valide os campos de retorno da SEFAZ:
+
+* **`sefaz.codigo = 100`** → Documento autorizado pela SEFAZ.
+* **`status = autorizado`** → Documento encontra-se autorizado no SmartDFe.
+
+> **Importante:** O HTTP `200` indica que a requisição foi processada com sucesso pela API. Ele **não significa, necessariamente, que o documento fiscal foi autorizado pela SEFAZ**. A autorização deve ser confirmada pelo retorno `sefaz.codigo = 100` e pelo `status = autorizado`.
 
 
-### 8.2. Extração e Uso do Objeto `links`
+### 8.3. Extração e Uso do Objeto `links`
 O retorno da emissão já fornece o nó `links`:
 ```json
 "links": {
