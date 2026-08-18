@@ -136,9 +136,6 @@ curl --location 'http://127.0.0.1:8780/api/v1/config/emitente' \
 
 Emite uma **Nota Fiscal de Consumidor Eletrônica (NFC-e)** através da API SmartDFe Hub.
 
----
-
-
 
 ---
 
