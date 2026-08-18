@@ -434,7 +434,6 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/cancelamento' 
 
 Este endpoint realiza a **inutilização de uma faixa de números de série de NFC-e** junto à SEFAZ. Utilize-o quando determinados números de uma série não forem utilizados e precisarem ser inutilizados para manter a sequência fiscal correta.
 
----
 
 #### Método e URL
 
