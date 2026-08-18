@@ -1,4 +1,4 @@
-# Documentação e Integração: SmartDFe API Hub - json
+# Documentação do SmartDFe API Hub (json)
 
 Antes de iniciar a integração, deve ser instalado o software no seu computador de desenvolvimento seguindo o procedimento do link: [Guia de Instalação do Elgin SmartDFe](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe).
 
