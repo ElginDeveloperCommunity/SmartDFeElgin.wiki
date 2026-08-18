@@ -442,8 +442,6 @@ Este endpoint realiza a **inutilização de uma faixa de números de série de N
 POST {{base}}/nfce/inutilizacao
 ```
 
----
-
 #### Cabeçalhos
 
 | Chave          | Valor            |
