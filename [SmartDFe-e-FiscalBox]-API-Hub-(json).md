@@ -284,7 +284,6 @@ Quando a NFC-e é autorizada, a resposta contém o campo `status` com o valor `"
 > * **HTTP 200** → A requisição foi processada com sucesso pela API. Isso **não significa necessariamente que o documento foi autorizado pela SEFAZ**. Para confirmar a autorização, valide o campo `sefaz.codigo`.
 > * **HTTP 422** → A requisição foi recebida, porém não pôde ser processada devido a uma rejeição ou erro de regra de negócio. Nesse caso, consulte os dados retornados pela API para identificar o motivo da rejeição.
 >
-> **Dica de Integração:** Para entender em detalhes como lidar com os códigos de aprovação, rejeição ou contingência (`sefaz.codigo`), consulte o nosso [Guia de Tratamento de Retorno](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-%28json%29).
 
 > 💡 **Dica de Integração:** Para entender em detalhes como lidar com os códigos de aprovação, rejeição ou contingência (`sefaz.codigo`), consulte o nosso [Guia de Tratamento de Retorno](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno-%E2%80%90-SmartDFe-API-Hub-(json)).
 
