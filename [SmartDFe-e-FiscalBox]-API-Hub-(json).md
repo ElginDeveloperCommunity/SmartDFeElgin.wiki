@@ -434,11 +434,11 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfce/SUA_CHAVE_AQUI/cancelamento' 
 
 Este endpoint realiza a **inutilização de uma faixa de números de série de NFC-e** junto à SEFAZ. Utilize-o quando determinados números de uma série não forem utilizados e precisarem ser inutilizados para manter a sequência fiscal correta.
 
----
+]]]-
 
 #### Método e URL
 
-```
+
 POST {{base}}/nfce/inutilizacao
 ```
 
@@ -449,8 +449,6 @@ POST {{base}}/nfce/inutilizacao
 | Chave          | Valor            |
 |----------------|------------------|
 | Content-Type   | application/json |
-
----
 
 #### Corpo da Requisição (JSON)
 
@@ -471,8 +469,6 @@ POST {{base}}/nfce/inutilizacao
 | `inicial`      | inteiro | Número inicial da faixa de numeração a ser inutilizada.                   |
 | `final`        | inteiro | Número final da faixa de numeração a ser inutilizada.                     |
 | `justificativa`| string  | Texto com a justificativa da inutilização (mínimo de 15 caracteres).      |
-
----
 
 #### Caso de Uso
 
@@ -599,18 +595,12 @@ Retorna o arquivo XML da NFC-e (Nota Fiscal de Consumidor Eletrônica, modelo 65
 
 Este endpoint é utilizado para obter o XML oficial da nota após a autorização fiscal, podendo ser usado para armazenamento, reenvio ao consumidor ou integração com outros sistemas.
 
----
-
 #### Variáveis utilizadas
 
 | Variável | Descrição |
 | --- | --- |
 | `{{base}}` | URL base da API SmartDFe Hub. Exemplo: `http://127.0.0.1:8780/api/v1` |
 | `{{chave}}` | Chave de acesso da NFC-e (44 dígitos) ou UUID interno. Preenchida automaticamente pelo endpoint de emissão via script de teste. |
-
----
-
-
 
 ### Resposta esperada
 
