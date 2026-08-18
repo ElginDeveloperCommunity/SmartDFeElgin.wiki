@@ -1140,7 +1140,6 @@ Retorna o contrato completo da API no formato OpenAPI (Swagger), contendo a espe
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/openapi.json'
 ```
----
 
 ---
 
