@@ -1140,6 +1140,14 @@ Retorna o contrato completo da API no formato OpenAPI (Swagger), contendo a espe
 ```bash
 curl --location 'http://127.0.0.1:8780/api/v1/openapi.json'
 ```
+---
+
+---
+
+## Finalização e Homologação
+Após concluir a integração de todas as etapas críticas e realizar os testes no ambiente de homologação, é necessário preencher o formulário de homologação.
+Para enviar suas evidências e validar sua integração junto à Elgin, acesse o link abaixo:
+🔗 [Acessar Formulário de Homologação](https://forms.cloud.microsoft/r/zAVEtYCceC)
 
 ---
 
