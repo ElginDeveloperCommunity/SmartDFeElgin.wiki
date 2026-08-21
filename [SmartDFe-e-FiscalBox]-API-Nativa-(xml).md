@@ -37,7 +37,9 @@ Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
 O que facilita a integração nesta API é que, se o seu software já gera o arquivo XML da nota, você só precisa enviá-lo.
 
 **1. Primeiro Passo:** Baixe os exemplos de XML no repositório do GitHub para comparar e entender exatamente a estrutura esperada pela API.
+
 **2. Fluxo Principal:** Siga diretamente para a emissão de notas enviando seu XML para o endpoint de emissão (`/api/v1/nfce/xml/`).
+
 **3. Funcionalidades Opcionais:** Endpoints referentes a **SMTP** e **Webhook** são complementares e opcionais.
 
 ---
