@@ -37,9 +37,7 @@ Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
 O que facilita a integração nesta API é que, se o seu software já gera o arquivo XML da nota, você só precisa enviá-lo.
 
 **1. Primeiro Passo:** Baixe os exemplos de XML no repositório do GitHub para comparar e entender exatamente a estrutura esperada pela API.
-
 **2. Fluxo Principal:** Siga diretamente para a emissão de notas enviando seu XML para o endpoint de emissão (`/api/v1/nfce/xml/`).
-
 **3. Funcionalidades Opcionais:** Endpoints referentes a **SMTP** e **Webhook** são complementares e opcionais.
 
 ---
@@ -69,6 +67,8 @@ Para realizar a emissão através deste endpoint, é obrigatório enviar os dois
 > ⚠️ **Atenção — Status HTTP x Código SEFAZ**
 >
 > **Status HTTP = 200** indica apenas que a comunicação entre o software e a API foi realizada com sucesso. Para determinar se a operação foi efetivamente processada, deve-se analisar o valor do campo **`cStat`**, que contém o resultado da operação e deve ser utilizado para o tratamento de erros e validações de negócio.
+> 
+> 💡 **Dica de Integração:** Consulte o nosso [Guia de Tratamento de Retorno](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno) para entender em detalhes como lidar com os códigos.
 
 ### Body
 
@@ -593,3 +593,20 @@ curl --location 'http://127.0.0.1:8781/api/v1/nfe/danfe_preview' \
 ```
 
 ---
+
+## Tratamento de Retorno
+Para entender em detalhes como lidar com os códigos de aprovação, rejeição ou contingência (`cStat`), consulte o nosso guia completo de tratamento de retorno:
+🔗 [Guia de Tratamento de Retorno](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-Tratamento-de-Retorno)
+
+---
+
+## Finalização e Homologação
+Após concluir a integração de todas as etapas críticas e realizar os testes no ambiente de homologação, é necessário preencher o formulário de homologação.
+Para enviar suas evidências e validar sua integração junto à Elgin, acesse o link abaixo:
+🔗 [Acessar Formulário de Homologação](https://forms.cloud.microsoft/r/zAVEtYCceC)
+
+---
+
+## Suporte
+Em caso de dúvidas durante o processo de integração ou homologação, entre em contato com a equipe de especialistas Elgin:
+📱 +55 11 99851-9559 — opção 2
