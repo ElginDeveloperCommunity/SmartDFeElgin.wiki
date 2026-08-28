@@ -29,7 +29,7 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 4. Na tela seguinte, serão exibidas três opções de instalação. Selecione **Emissor + Contingência** e clique em **Avançar**.
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/e80be3b2-3f8b-43bf-aa46-eb5bdf03dc5d" />
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/3969fdf4-1471-4504-bab6-28cee6527032" />
 
 5. Na etapa de configuração:
    - Insira o **Client ID** fornecido pela Elgin para sua empresa.
