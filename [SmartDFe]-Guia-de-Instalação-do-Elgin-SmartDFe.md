@@ -37,9 +37,13 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/e006cb93-b78b-4fd4-b035-6c99c4963a90" />
 
-6. Aguarde a conclusão da instalação. Ao finalizar, clique em **Concluir**.
+6. Confirme novamente o **Client ID** quando aparecer a tela e clique em **Vincular dispositivo**.
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/3d2d2451-e8a3-4476-a52a-64c5cdf0d974" />
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
+7. Ao gerar o código, um pedido de autorização irá para o portal Veraciti. Você deve seguir o próximo passo para autorizar e configurar.
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/d9e0f445-0188-4605-aab1-c629e62497d8" />
+
 
 > ✅ A instalação no PDV está concluída. Prossiga para a etapa de autorização e configuração via portal **Veraciti**.
 
@@ -105,8 +109,20 @@ Quando o status estiver como "Sucesso" o software estará pronto para uso.
 *Documentação baseada no guia interno de instalação do Elgin SmartDFe.*
 
 
+
+**PDV**: A tela do PDV receberá uma confirmação de configuração concluída. Nessa parte, você deve clicar para confirmar e concluir conforme as imagens abaixo.
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/3ccc7f20-05ac-40d7-87c2-2cbd42aa1ae7" />
+
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
  
 ### Vídeo tutorial de instalação
 
 https://github.com/user-attachments/assets/2468f58c-91da-45b9-8709-0d522ec3494d
 
+
+Suporte
+Em caso de dúvidas durante o processo de instalação, entre em contato com a equipe de especialistas Elgin:
+
+📱 +55 11 99851-9559 — opção 1 
