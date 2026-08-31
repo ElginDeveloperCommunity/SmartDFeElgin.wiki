@@ -19,13 +19,13 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 1. Após baixar o instalador do **SmartDFe** no repositório do [GitHub da Elgin]
 
-
 (https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Instaladores), localize o arquivo no computador.
-
 
 2. Clique com o botão direito do mouse sobre o instalador e selecione **"Executar como administrador"**.
 
+
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/044f4ee4-4d32-4e4a-8ebf-20fbf74507d0" />
+
 
 3. A tela de instalação será exibida. Leia os termos de uso, aceite-os e clique em **Avançar**.
 
