@@ -25,9 +25,8 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/044f4ee4-4d32-4e4a-8ebf-20fbf74507d0" /> 
-\n
-\n
-\n
+<br>
+<br>
 
 3. A tela de instalação será exibida. Leia os termos de uso, aceite-os e clique em **Avançar**.
 
