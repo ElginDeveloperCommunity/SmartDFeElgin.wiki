@@ -31,23 +31,33 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 3. A tela de instalação será exibida. Leia os termos de uso, aceite-os e clique em **Avançar**.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/431c78e7-4a5e-4d05-945f-d19ee3ed5569" />
+<br>
+<br>
 
 4. Na tela seguinte, serão exibidas três opções de instalação. Selecione **Emissor + Contingência** e clique em **Avançar**.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/3969fdf4-1471-4504-bab6-28cee6527032" />
+<br>
+<br>
 
 5. Na etapa de configuração:
    - Insira o **Client ID** fornecido pela Elgin para sua empresa.
    - Clique em **Salvar**.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/e006cb93-b78b-4fd4-b035-6c99c4963a90" />
+<br>
+<br>
 
 6. Confirme novamente o **Client ID** quando aparecer a tela e clique em **Vincular dispositivo**.
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/3d2d2451-e8a3-4476-a52a-64c5cdf0d974" />
+<br>
+<br>
 
 7. Ao gerar o código, um pedido de autorização irá para o portal Veraciti. Você deve seguir o próximo passo para autorizar e configurar.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/d9e0f445-0188-4605-aab1-c629e62497d8" />
+<br>
+<br>
 
 
 > ✅ A instalação no PDV está concluída. Prossiga para a etapa de autorização e configuração via portal **Veraciti**.
@@ -65,6 +75,8 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 3. Clique em **Autorizar** no dispositivo desejado.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/c4e6a45d-173f-433e-9a0f-1b1ecf05ff36" />
+<br>
+<br>
 
 4. Selecione se é uma **empresa existente** ou uma **nova empresa**. Em seguida:
    - Faça o upload do **certificado digital**.
@@ -72,6 +84,8 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
    - Clique em **Próximo**.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/b8f1a21d-286e-49f7-a344-7942bbac32f6" />
+<br>
+<br>
 
 5. Informe o número de série que será utilizado para emissão:
    - Para manter uma série já em uso, insira o **último número emitido** de NF-e ou NFC-e.
@@ -79,12 +93,16 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
    - Clique em **Próximo**.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/50da8b81-9345-430b-9658-e2153b407f10" />
+<br>
+<br>
 
 6. Escolha o **ambiente de emissão**:
    - **Produção** — para uso em ambiente do cliente (emissão real).
    - **Homologação** — para testes e desenvolvimento.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/4239ffd7-d022-4fb0-8e47-648d0dfdaa44" />
+<br>
+<br>
 
 7. O comando de configuração será enviado ao dispositivo.
 
@@ -108,6 +126,8 @@ Para verificar o resultado da configuração:
 Quando o status estiver como "Sucesso" o software estará pronto para uso.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/f31af131-deb6-4a8e-8b58-444df5c5ea5a" />
+<br>
+<br>
 
 ---
 
@@ -118,9 +138,13 @@ Quando o status estiver como "Sucesso" o software estará pronto para uso.
 **PDV**: A tela do PDV receberá uma confirmação de configuração concluída. Nessa parte, você deve clicar para confirmar e concluir conforme as imagens abaixo.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/3ccc7f20-05ac-40d7-87c2-2cbd42aa1ae7" />
+<br>
+<br>
 
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
+<br>
+<br>
  
 ### Vídeo tutorial de instalação
 
