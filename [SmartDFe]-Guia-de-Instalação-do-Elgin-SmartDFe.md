@@ -145,11 +145,15 @@ Quando o status estiver como "Sucesso" o software estará pronto para uso.
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/504826df-a07a-4f6c-859b-9e22bd637665" />
 <br>
 <br>
- 
+
+Pronto, agora seu SmartDFe está instalado e configurado. Você pode realizar a emissão de documentos fiscais.
+
+
 ### Vídeo tutorial de instalação
 
 https://github.com/user-attachments/assets/2468f58c-91da-45b9-8709-0d522ec3494d
 
+---
 
 Suporte
 Em caso de dúvidas durante o processo de instalação, entre em contato com a equipe de especialistas Elgin:
