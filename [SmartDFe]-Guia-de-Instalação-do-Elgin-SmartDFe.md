@@ -82,6 +82,8 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
    - Faça o upload do **certificado digital**.
    - Preencha a **senha** do certificado.
    - Clique em **Próximo**.
+   - Nessa etapa, se for uma nova empresa, irá solicitar também a Inscrição Estadual e o Regime Tributário.
+
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/b8f1a21d-286e-49f7-a344-7942bbac32f6" />
 <br>
