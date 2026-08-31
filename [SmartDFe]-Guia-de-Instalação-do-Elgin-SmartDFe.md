@@ -40,9 +40,9 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 <br>
 <br>
 
-5. Na etapa de configuração:
+5. Nessa etapa:
    - Insira o **Client ID** fornecido pela Elgin para sua empresa.
-   - Clique em **Salvar**.
+   - Clique em **Avançar**. E espere a barra de progresso carregar até o final.
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/e006cb93-b78b-4fd4-b035-6c99c4963a90" />
 <br>
