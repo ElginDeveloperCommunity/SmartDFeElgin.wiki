@@ -949,6 +949,42 @@ curl --location 'http://127.0.0.1:8780/api/v1/nfe/SUA_CHAVE_AQUI/eventos' \
 ```
 
 ---
+### 🟢 [POST] Inutilizar Faixa de Numeração NF-e
+
+**Método:** `POST` | **Endpoint:** `{{base}}/nfe/inutilizacao`
+
+Inutiliza uma faixa de numeração de NF-e que não foi utilizada e que precisa ser inutilizada junto à SEFAZ para evitar furos na sequência numérica.
+
+### Headers
+
+| Header | Valor |
+| --- | --- |
+| `Content-Type` | `application/json` |
+
+### Exemplo de Body
+```json
+{
+  "serie": 78,
+  "inicial": 16,
+  "final": 16,
+  "justificativa": "inutilizacao de teste homologação"
+}
+```
+
+### Exemplo cURL
+
+```bash
+curl --location 'http://127.0.0.1:8780/api/v1/nfe/inutilizacao' \
+--header 'Content-Type: application/json' \
+--data '{
+  "serie": 78,
+  "inicial": 16,
+  "final": 16,
+  "justificativa": "inutilizacao de teste via colecao postman"
+}'
+```
+
+---
 ## Categoria: 4. Serviços Complementares e Integração Avançada
 
 
