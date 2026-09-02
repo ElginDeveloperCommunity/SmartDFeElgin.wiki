@@ -378,7 +378,8 @@ Inutiliza uma faixa de números de NFC-e que nunca serão utilizados, registrand
   "numeroFinal": 28,
   "serie": 506,
   "tpAmb": 2,
-  "uf": "35"
+  "uf": "35",
+  "mod": "55"
 }
 ```
 
@@ -392,6 +393,7 @@ Inutiliza uma faixa de números de NFC-e que nunca serão utilizados, registrand
 | `serie` | integer | Número de série do documento. |
 | `tpAmb` | integer | Tipo de ambiente: `1` = Produção, `2` = Homologação (testes). |
 | `uf` | string | Código IBGE do estado (UF) onde os documentos foram emitidos (ex.: `"35"` para São Paulo). |
+| `mod` | string | Modelo do documento fiscal (ex.: `"55"` para NF-e, `"65"` para NFC-e). |
 
 ### Exemplo cURL
 
@@ -408,7 +410,8 @@ curl --location 'http://127.0.0.1:8781/api/v1/nfce/discard' \
   "numeroFinal": 28,
   "serie": 506,
   "tpAmb": 2,
-  "uf": "35"
+  "uf": "35",
+  "mod": "55"
 }'
 ```
 
