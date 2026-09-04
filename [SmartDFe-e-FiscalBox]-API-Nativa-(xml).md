@@ -30,6 +30,10 @@ Esta API aceita somente XML para realizar as emissões. Pode ser enviado de duas
 - Como arquivo XML (`multipart/form-data`);
 - Diretamente no corpo (`body`) da requisição em texto puro (`application/xml`).
 
+> [!IMPORTANT]
+> **Reenvio de Notas e Unicidade (UUID)**
+> Ao emitir uma nota, o UUID enviado na URL deve ser **único por requisição**. Em caso de rejeição da nota, se desejar reenviá-la, é **obrigatório alterar o UUID**. Se você enviar uma requisição com um UUID já utilizado anteriormente, a API não processará o novo envio e retornará exatamente a mesma resposta original da primeira tentativa.
+
 Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
 
 ## Guia de Integração Rápida
@@ -65,6 +69,10 @@ Para realizar a emissão através deste endpoint, é obrigatório enviar os dois
 | :--- | :--- | :---: | :--- |
 | **UUID** | Path (URL) | **Sim** | Identificador único (GUID/UUID) gerado dinamicamente, passado diretamente na URL da requisição. Garante a unicidade da operação e evita duplicidade. |
 | **XML** | Body | **Sim** | O conteúdo ou arquivo do XML da nota fiscal a ser emitida. |
+
+> [!WARNING]
+> **Reenvio e Unicidade do UUID**
+> Em caso de rejeição, para reenviar a mesma nota é **obrigatório alterar o UUID** na URL, pois ele deve ser único por requisição. Caso o mesmo UUID seja enviado novamente, a API retornará a resposta original gerada na primeira requisição, não reprocessando a nota.
 
 > ⚠️ **Atenção — Status HTTP x Código SEFAZ**
 >
