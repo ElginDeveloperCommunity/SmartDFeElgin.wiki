@@ -28,6 +28,10 @@ http://192.168.0.19:8780 - > Substitua `IP_FISCALBOX` pelo endereço IP configur
 
 Esta API foi projetada para receber requisições utilizando exclusivamente o formato **JSON**. 
 Os dados de emissão devem ser enviados diretamente no corpo da requisição (`body`) em formato bruto (`raw`), utilizando o cabeçalho `Content-Type: application/json`.
+
+> [!IMPORTANT]
+> **Reenvio de Notas e Unicidade (UUID / `ref`)**
+> Ao emitir uma nota, o campo `ref` (UUID) deve ser **único por requisição**. Em caso de rejeição da nota, se desejar reenviá-la, é **obrigatório alterar o UUID**. Se você enviar uma requisição com um UUID já utilizado anteriormente, a API não processará o novo envio e retornará exatamente a mesma resposta original da primeira tentativa.
     
 
 Contrato: {{base}}/openapi.json | Docs: {{base}}/docs
@@ -155,6 +159,10 @@ O corpo da requisição deve ser enviado em JSON com os seguintes campos:
 | `ambiente` | string | Ambiente de emissão. Use `homologacao` para testes ou `producao` para emissão real. |
 | `itens` | array | Lista de itens da nota fiscal. |
 | `pagamentos` | array | Lista de formas de pagamento. |
+
+> [!WARNING]
+> **Reenvio e Unicidade do UUID (`ref`)**
+> Em caso de rejeição, para reenviar a mesma nota é **obrigatório alterar o UUID/ref**, pois ele deve ser único por requisição. Caso o mesmo UUID seja enviado novamente, a API retornará a resposta original gerada na primeira requisição, não reprocessando a nota.
 
 #### Objeto `itens[]`
 
@@ -666,6 +674,10 @@ Emite uma **Nota Fiscal Eletrônica (NF-e)** de modelo 55. Diferente da NFC-e, a
 - A tributação deve ser detalhada por item (CST/CSOSN + alíquotas).
     
 - Para emissão em produção, altere o campo `ambiente` de `homologacao` para `producao`.
+
+> [!WARNING]
+> **Reenvio e Unicidade do UUID (`ref`)**
+> Em caso de rejeição, para reenviar a mesma nota é **obrigatório alterar o UUID/ref**, pois ele deve ser único por requisição. Caso o mesmo UUID seja enviado novamente, a API retornará a resposta original gerada na primeira requisição, não reprocessando a nota.
 
 ### Headers
 
