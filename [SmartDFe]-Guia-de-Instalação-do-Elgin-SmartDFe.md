@@ -91,7 +91,8 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 3. Clique em **Autorizar** no dispositivo desejado.
 
-<img src="/knowledge/imagens/6ab17a866b38beb9d9bab09a" width="600">
+<img width="600" alt="7" src="https://github.com/user-attachments/assets/ce81498f-176b-4abc-ad7c-8f256c780175" />
+
 
 
 4. Selecione se é uma **empresa existente** ou uma **nova empresa**. Em seguida:
