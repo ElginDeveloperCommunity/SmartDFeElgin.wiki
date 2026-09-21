@@ -6,9 +6,26 @@ Este guia descreve o processo completo de instalação do **Elgin SmartDFe** no 
 
 ## ⚠️ Pré-requisitos
 
+### 1. Computador com internet (obrigatório)
+
+É necessário um computador com acesso à internet para instalar e utilizar o **SmartDFe**.
+
+### 2. Hardware recomendável e Sistema Operacional
+
+**Hardware recomendável:**
+- Processador: Intel Core i3 ou equivalente, 2 núcleos, 2.0 GHz ou superior
+- Memória RAM: **4 GB mínimo** (8 GB recomendado)
+- Armazenamento: **10 GB livres em disco**
+
+**Sistema Operacional:**
+- Recomendado: **Windows 10 ou superior (64 bits)**
+- Funciona também no Windows 7 e 8/8.1, desde que atualizados e com o C++ Redistribuível compatível instalado
+
+### 3. Dados fiscais
+
 Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
-- Certificado digital do cliente
+- Certificado digital do cliente (modelo A1)
 - Inscrição Estadual (IE)
 - Regime Tributário
 - Credenciamento ativo para emissão de **NFC-e** na **SEFAZ** do seu estado
@@ -74,9 +91,8 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 
 3. Clique em **Autorizar** no dispositivo desejado.
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/c4e6a45d-173f-433e-9a0f-1b1ecf05ff36" />
-<br>
-<br>
+<img src="/knowledge/imagens/6ab17a866b38beb9d9bab09a" width="600">
+
 
 4. Selecione se é uma **empresa existente** ou uma **nova empresa**. Em seguida:
    - Faça o upload do **certificado digital**.
@@ -106,7 +122,7 @@ Antes de iniciar, certifique-se de ter em mãos os seguintes itens:
 <br>
 <br>
 
-7. O comando de configuração será enviado ao dispositivo.
+7. Clique em **Ativar e Vincular** para concluir. O comando de configuração será enviado ao dispositivo.
 
 ---
 
@@ -132,10 +148,6 @@ Quando o status estiver como "Sucesso" o software estará pronto para uso.
 <br>
 
 ---
-
-*Documentação baseada no guia interno de instalação do Elgin SmartDFe.*
-
-
 
 **PDV**: A tela do PDV receberá uma confirmação de configuração concluída. Nessa parte, você deve clicar para confirmar e concluir conforme as imagens abaixo.
 
