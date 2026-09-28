@@ -183,6 +183,9 @@ O corpo da requisição deve ser enviado em JSON com os seguintes campos:
 | `forma` | string | Forma de pagamento (ex: `dinheiro`, `cartao_credito`, `cartao_debito`, `pix`). |
 | `valor` | number | Valor pago nesta forma de pagamento. |
 
+
+🔗 [referencia_campos_nota_json.json](https://github.com/user-attachments/files/32749269/referencia_campos_nota_json.json)
+
 ---
 
 ### Headers
