@@ -133,6 +133,7 @@ O processo de configuração do ambiente varia conforme a arquitetura escolhida 
 
 #### Para Arquitetura Híbrida (Local + Cloud)
 Com o **Client ID** em mãos, faça o download do instalador:
+
 🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Instaladores)
 
 Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
