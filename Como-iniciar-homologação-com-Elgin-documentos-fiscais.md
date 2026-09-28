@@ -199,7 +199,7 @@ Após escolher o tipo de integração e baixar todo o material de apoio, insira 
 #### Roteiro de Testes e Integração
 Durante o processo de homologação, utilize o roteiro de testes para acompanhar a evolução da integração. Ao final, envie o roteiro preenchido ao time Elgin conforme as instruções disponíveis no link abaixo:
 
-🔗 [Roteiro de Homologação (SmartDFe e FiscalBox).xlsx](https://github.com/user-attachments/files/27258765/Roteiro_Homologacao_SmartDFe.e.FiscalBox.xlsx)
+🔗 [Roteiro de Homologação (SmartDFe e FiscalBox).xlsx](https://github.com/user-attachments/files/32749099/Roteiro_Homologacao_SmartDFe.e.FiscalBox_v4_.xlsx)
 
 Cada forma de integração escolhida terá referenciado em sua documentação o guia de tratamento de retorno.
 
