@@ -137,6 +137,7 @@ Com o **Client ID** em mãos, faça o download do instalador:
 🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Instaladores)
 
 Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
+
 🔗 [Guia de Instalação do Elgin SmartDFe](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe)
 
 #### Para Arquitetura 100% Cloud
@@ -164,15 +165,19 @@ Após a instalação, escolha o tipo de integração mais adequado ao seu softwa
 
 ##### 📌 Biblioteca — DLL
 Oferece suporte completo para emissão, geração de XML, geração de DANFE e impressão.
+
 🔗 [Documentação — Componente DLL](https://elgindevelopercommunity.github.io/group__g11.html)  
+
 🔗 [Download das Bibliotecas](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Bibliotecas)
 
 ##### 📌 API Nativa (XML)
 Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ utilizando arquivos XML. Retorna o XML assinado ou o resultado da requisição.
+
 🔗 [Documentação — API Nativa (XML)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-API-Nativa-(xml))
 
 ##### 📌 API Hub (JSON)
 Oferece suporte completo para emissão, geração de DANFE e impressão via spooler do Windows utilizando comunicação baseada em JSON.
+
 🔗 [Documentação — API Hub (JSON)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-API-Hub-(json))
 
 #### ☁️ Integração para Arquitetura 100% Cloud
@@ -180,10 +185,12 @@ Oferece suporte completo para emissão, geração de DANFE e impressão via spoo
 
 ##### 📌 API Cloud (REST)
 A comunicação é realizada via API de forma totalmente online.
+
 🔗 [Documentação — API Veraciti](https://docs.veraciti.com.br/)
 
 #### 📌 Software Exemplo de Integração
 Exemplos de integração em diversas linguagens de programação estão disponíveis no repositório oficial:
+
 🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Exemplos)
 
 ### 5. Integrando seu Software
@@ -191,9 +198,11 @@ Após escolher o tipo de integração e baixar todo o material de apoio, insira 
 
 #### Roteiro de Testes e Integração
 Durante o processo de homologação, utilize o roteiro de testes para acompanhar a evolução da integração. Ao final, envie o roteiro preenchido ao time Elgin conforme as instruções disponíveis no link abaixo:
+
 🔗 [Roteiro de Homologação (SmartDFe e FiscalBox).xlsx](https://github.com/user-attachments/files/27258765/Roteiro_Homologacao_SmartDFe.e.FiscalBox.xlsx)
 
 Cada forma de integração escolhida terá referenciado em sua documentação o guia de tratamento de retorno.
+
 - 🔗 [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos) — tabela para consultar o cStat da SEFAZ e seus significados.
 
 ---
