@@ -64,7 +64,9 @@ Procedimento **exclusivo** para retirar um CNPJ da base do parceiro e **encerrar
 > [!NOTE]
 > A opção **Excluir** depende do perfil: na prática, apenas **usuário primário (ADM)** com permissão de exclusão em **Empresas**.
 
-<img src="/knowledge/imagens/6af4a4e865a8b37dc620d6eb" alt="image.png" width="800" />
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/add532fe-941f-458f-b926-35ea04ebdc16" />
+
 
 ---
 
