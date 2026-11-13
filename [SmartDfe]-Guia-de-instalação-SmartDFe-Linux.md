@@ -83,7 +83,7 @@ systemctl status smartnfce-emissor smartnfce-contingencia smartdfehub
 2. Navegue até a aba **Dispositivos**.
 3. Clique em **Autorizar** no dispositivo desejado.
 
-<img src="/knowledge/imagens/6ab17a866b38beb9d9bab09a" width="600">
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/40b0ad1f-4a8c-4cad-b681-affc73758814" />
 
 4. Selecione se é uma **empresa existente** ou uma **nova empresa**. Em seguida:
    - Faça o upload do **certificado digital**.
