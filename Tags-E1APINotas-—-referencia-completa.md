@@ -1,7 +1,5 @@
 ## Tags NOVAS — o que o Hub acrescenta ao dialeto
 
-Estes campos **nao constam do leiaute da E1APINotas**. Sao a Reforma Tributaria (NT 2026\.005 e NT 2026\.008) e o ICMS previsto, aceitos pelo Hub *por cima* do dialeto. Mande-os nos caminhos abaixo.
-
 > **Gate de data: 14/12/2026.** Os campos das NT 2026\.005 e 2026\.008 so entram no XML a partir dessa data, mesmo que voce os envie antes — quem decide e o motor, que remonta o XML.
 
 | Tag | Onde enviar | Norma | Observacao |
