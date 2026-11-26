@@ -1,27 +1,117 @@
-## Tags NOVAS — o que o Hub acrescenta ao dialeto
+# Tags da E1 API — Referência Completa
 
-> **Gate de data: 14/12/2026.** Os campos das NT 2026\.005 e 2026\.008 so entram no XML a partir dessa data, mesmo que voce os envie antes — quem decide e o motor, que remonta o XML.
+Documento de referência para integração via dialeto JSON da API E1. Contém as novas tags suportadas pelo Hub (incluindo a Reforma Tributária e alterações recentes) e o catálogo completo de campos mapeados.
 
-| Tag | Onde enviar | Norma | Observacao |
-| --- | --- | --- | --- |
-| `vUnComLiq` | `det[].prod` | NT 2026\.008 | Valor unitario liquido do item |
-| `vProdLiq` | `det[].prod` | NT 2026\.008 | Valor liquido do item |
-| `vProdLiqTot` | `total.ICMSTot` | NT 2026\.008 | Soma dos valores liquidos (gerado pelo Hub) |
-| `cAtivSN` | `det[].prod` | NT 2026\.005 | Codigo de atividade do Simples Nacional, por item. Enum FECHADO {01,02,03,04,90}, com DOIS caracteres: "3" e rejeitado (o Hub completa com zero a esquerda). Tambem aceito na raiz do item e em det\[\].imposto |
-| `tpRegimeIBSCBS` | `emit` | NT 2026\.005 | Regime de apuracao do IBS/CBS do emitente (1..4). CADASTRAL: vai na RAIZ, nao no item |
-| `gTribSN` | `det[].imposto.IBSCBS` | NT 2026\.005 | Grupo do Simples Nacional (contem gIBSSN e gCBSSN) |
-| `gIBSSN` | `det[].imposto.IBSCBS.gTribSN` | NT 2026\.005 | Subgrupo IBS do Simples Nacional |
-| `pIBSSN` | `det[].imposto.IBSCBS.gTribSN.gIBSSN` | NT 2026\.005 | Aliquota de IBS do Simples |
-| `vIBSSN` | `det[].imposto.IBSCBS.gTribSN.gIBSSN` | NT 2026\.005 | Valor de IBS do Simples |
-| `gCBSSN` | `det[].imposto.IBSCBS.gTribSN` | NT 2026\.005 | Subgrupo CBS do Simples Nacional |
-| `pCBSSN` | `det[].imposto.IBSCBS.gTribSN.gCBSSN` | NT 2026\.005 | Aliquota de CBS do Simples |
-| `vCBSSN` | `det[].imposto.IBSCBS.gTribSN.gCBSSN` | NT 2026\.005 | Valor de CBS do Simples |
-| `ICMSPrevistoPagtoAntecip` | `det[].imposto.ICMS` | ICMS previsto | Ramo da xs:choice do ICMS. SUBSTITUI o grupo de CST/CSOSN: o item sai sem orig, sem CST e sem CSOSN |
-| `vICMSPrevisto` | `det[].imposto.ICMS.ICMSPrevistoPagtoAntecip` | ICMS previsto | Valor do ICMS previsto. Zero (0.00) e informavel |
+---
 
-**ICMS previsto:** o grupo `ICMSPrevistoPagtoAntecip` e a ULTIMA alternativa da `xs:choice` do `<ICMS>` e portanto **substitui** o grupo de CST/CSOSN — o item sai sem `orig`, sem `CST` e sem `CSOSN`. ⚠️ Medido em emissao real na SEFAZ SP: em CFOP 5102 de NFC-e isso recebe **rejeicao 966** ("Obrigatorio o preenchimento da origem da mercadoria"), identica nas duas rotas. O grupo e montado corretamente; a SEFAZ exige `orig`, que esse ramo nao possui. Use-o apenas na operacao de fornecimento futuro que o preve.
+## Sumário Rápido
 
-## Lista completa de tags
+- [1. Tags Novas — Extensões da Reforma Tributária e ICMS](#1-tags-novas--extensões-da-reforma-tributária-e-icms)
+  - [Regras de Negócio e Homologação SEFAZ](#regras-de-negócio-e-homologação-sefaz)
+  - [Exemplo de Payload com Tags Novas](#exemplo-de-payload-com-tags-novas)
+- [2. Lista Completa de Tags Disponíveis](#2-lista-completa-de-tags-disponíveis)
+  - [Identificação e Partes (`ide`, `emit`, `dest`, `retirada`, `entrega`, `autXML`, `avulsa`)](#ide)
+  - [Itens e Produtos (`det[].prod`, `det[].infAdProd`, `det[].obsItem`, etc.)](#detprod)
+  - [Tributação dos Itens (`ICMS`, `IPI`, `PIS`, `COFINS`, `ISSQN`, `II`, `ub01_IS`, `ub12_IBSCBS`, etc.)](#detimpostoicms)
+  - [Totais, Cobrança, Transporte e Pagamento (`total`, `cobr`, `pag`, `transp`)](#total)
+  - [Informações Adicionais e Parâmetros (`infAdic`, `infRespTec`, `infIntermed`, `paramsPDF`, `NFCe`)](#infadic)
+
+---
+
+## 1. Tags Novas — Extensões da Reforma Tributária e ICMS
+
+> [!IMPORTANT]
+> **Janela de Ativação (Gate de Data: 14/12/2026):**  
+> Os campos das NTs 2026.005 e 2026.008 só serão inseridos no XML a partir desta data, mesmo que sejam enviados antes na requisição JSON. O controle de montagem e liberação é gerenciado pelo motor fiscal de emissão.
+
+> [!TIP]
+> **Onde informar no JSON:**  
+> Adicione as tags dentro da estrutura padrão da nota (`NFCe.json.infNFe`). A coluna **Onde informar** indica o grupo correspondente (exemplo: `det[].prod` fica dentro dos dados do produto no item).
+
+| Tag | Onde informar | Norma | Descrição e Observações |
+| :--- | :--- | :--- | :--- |
+| `vUnComLiq` | `det[].prod` | NT 2026.008 | Valor unitário líquido do item. |
+| `vProdLiq` | `det[].prod` | NT 2026.008 | Valor líquido total do item. |
+| `vProdLiqTot` | `total.ICMSTot` | NT 2026.008 | Soma dos valores líquidos dos itens (calculado e gerado automaticamente pelo Hub). |
+| `cAtivSN` | `det[].prod` | NT 2026.005 | Código de atividade do Simples Nacional por item. Enum fechado: `{"01", "02", "03", "04", "90"}`. Requer **2 caracteres** numéricos (ex.: `"03"`; valores com 1 dígito são rejeitados, mas o Hub completa com zero à esquerda se necessário). Também aceito na raiz do item (`det[]`) e em `det[].imposto`. |
+| `tpRegimeIBSCBS` | `emit` | NT 2026.005 | Regime de apuração do IBS/CBS do emitente (`1` a `4`). Dado cadastral: enviado no nó do emitente (`emit`), não no item. |
+| `gTribSN` | `det[].imposto.IBSCBS` | NT 2026.005 | Grupo de tributação do Simples Nacional (agrupa `gIBSSN` e `gCBSSN`). |
+| `gIBSSN` | `det[].imposto.IBSCBS.gTribSN` | NT 2026.005 | Subgrupo de IBS do Simples Nacional. |
+| `pIBSSN` | `det[].imposto.IBSCBS.gTribSN.gIBSSN` | NT 2026.005 | Alíquota de IBS do Simples Nacional. |
+| `vIBSSN` | `det[].imposto.IBSCBS.gTribSN.gIBSSN` | NT 2026.005 | Valor monetário de IBS do Simples Nacional. |
+| `gCBSSN` | `det[].imposto.IBSCBS.gTribSN` | NT 2026.005 | Subgrupo de CBS do Simples Nacional. |
+| `pCBSSN` | `det[].imposto.IBSCBS.gTribSN.gCBSSN` | NT 2026.005 | Alíquota de CBS do Simples Nacional. |
+| `vCBSSN` | `det[].imposto.IBSCBS.gTribSN.gCBSSN` | NT 2026.005 | Valor monetário de CBS do Simples Nacional. |
+| `ICMSPrevistoPagtoAntecip` | `det[].imposto.ICMS` | Legislação Estadual / ICMS previsto | Ramo da `xs:choice` do ICMS. **Substitui** o grupo convencional de CST/CSOSN: o item é gerado sem `orig`, sem `CST` e sem `CSOSN`. |
+| `vICMSPrevisto` | `det[].imposto.ICMS.ICMSPrevistoPagtoAntecip` | Legislação Estadual / ICMS previsto | Valor do ICMS previsto (permite informar `0.00`). |
+
+### Regras de Negócio e Homologação SEFAZ
+
+> [!WARNING]
+> **Atenção ao uso de `ICMSPrevistoPagtoAntecip`:**  
+> O grupo `ICMSPrevistoPagtoAntecip` é a última alternativa da regra `xs:choice` do elemento `<ICMS>` no schema da SEFAZ, **substituindo** integralmente os grupos normais de CST/CSOSN (o item não contém `orig`, `CST` nem `CSOSN`).  
+> ⚠️ **Comportamento observado em emissão real na SEFAZ SP (NFC-e com CFOP 5102):**  
+> Retorna **Rejeição 966** (*"Obrigatório o preenchimento da origem da mercadoria"*). Embora o XML seja estruturado estritamente conforme o schema XSD, o validador estadual ainda exige `orig` nesta operação. Utilize este grupo exclusivamente nas operações específicas de fornecimento futuro amparadas pela respectiva regra estadual.
+
+### Exemplo de Payload com Tags Novas
+
+Exemplo ilustrativo de como estruturar um item (`det[]`) com os campos de valores líquidos e tributação do Simples Nacional para IBS/CBS:
+
+```json
+{
+  "NFCe": {
+    "json": {
+      "infNFe": {
+        "emit": {
+          "CNPJ": "00000000000191",
+          "tpRegimeIBSCBS": "1"
+        },
+        "det": [
+          {
+            "nItem": 1,
+            "prod": {
+              "cProd": "PROD001",
+              "xProd": "Exemplo Produto Reforma Tributaria",
+              "CFOP": "5102",
+              "qCom": "1.0000",
+              "vUnCom": "100.00",
+              "vProd": "100.00",
+              "vUnComLiq": "95.00",
+              "vProdLiq": "95.00",
+              "cAtivSN": "01"
+            },
+            "imposto": {
+              "IBSCBS": {
+                "gTribSN": {
+                  "gIBSSN": {
+                    "pIBSSN": "0.10",
+                    "vIBSSN": "0.10"
+                  },
+                  "gCBSSN": {
+                    "pCBSSN": "0.90",
+                    "vCBSSN": "0.90"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+---
+
+## 2. Lista Completa de Tags Disponíveis
+
+Abaixo está o catálogo de todas as tags e propriedades suportadas na árvore JSON da API E1.
+
+> [!NOTE]
+> **Identificadores `ub01_`, `ub12_` (Reforma Tributária):**  
+> Na lista detalhada de impostos, grupos iniciados com `ub` (como `ub01_IS` e `ub12_IBSCBS`) representam os nós correspondentes aos identificadores técnicos da NT 2026.005. O Hub aceita o mapeamento tanto na estrutura simplificada (`det[].imposto.IBSCBS...`) quanto nos identificadores do leiaute da NT.
+
 
 ### `Id`
 
@@ -111,7 +201,7 @@
 | `NFCe.json.infNFe.dest.enderDest.xMun` | texto |
 | `NFCe.json.infNFe.dest.enderDest.xPais` | texto |
 | `NFCe.json.infNFe.dest.idEstrangeiro` | texto |
-| `NFCe.json.infNFe.dest.indIEDest` | numero |
+| `NFCe.json.infNFe.dest.indIEDest` | número |
 | `NFCe.json.infNFe.dest.xNome` | texto |
 
 ### `det[].imposto.COFINS`
@@ -149,8 +239,8 @@
 | Caminho no JSON | Tipo |
 | --- | --- |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.pFCP` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.pICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.vBC` | texto |
@@ -158,13 +248,13 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS00.vICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS02.CST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS02.adRemICMS` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS02.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS02.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS02.qBCMono` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS02.vICMSMono` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.pFCP` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS10.pICMS` | texto |
@@ -182,18 +272,18 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.CST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.adRemICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.adRemICMSReten` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.motRedAdRem` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.motRedAdRem` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.pRedAdRem` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.qBCMono` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.qBCMonoReten` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.vICMSMono` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS15.vICMSMonoReten` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.indDeduzDeson` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.motDesICMS` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.indDeduzDeson` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.motDesICMS` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.pFCP` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.pICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.pRedBC` | texto |
@@ -203,10 +293,10 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.vICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS20.vICMSDeson` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.indDeduzDeson` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.motDesICMS` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.indDeduzDeson` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.motDesICMS` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.pICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.pMVAST` | texto |
@@ -217,13 +307,13 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.vICMSDeson` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS30.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.indDeduzDeson` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.motDesICMS` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.indDeduzDeson` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.motDesICMS` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS40.vICMSDeson` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.pDif` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.pFCP` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.pICMS` | texto |
@@ -236,14 +326,14 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS51.vICMSOp` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.CST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.adRemICMS` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.pDif` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.qBCMono` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.vICMSMono` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.vICMSMonoDif` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS53.vICMSMonoOp` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.pFCPSTRet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.pICMSEfet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.pRedBCEfet` | texto |
@@ -257,15 +347,15 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS60.vICMSSubstituto` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS61.CST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS61.adRemICMSRet` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS61.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS61.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS61.qBCMonoRet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS61.vICMSMonoRet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.indDeduzDeson` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.motDesICMS` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.indDeduzDeson` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.motDesICMS` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.pFCP` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.pICMS` | texto |
@@ -283,11 +373,11 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.vICMSDeson` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS70.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.indDeduzDeson` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.motDesICMS` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.indDeduzDeson` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.motDesICMS` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.pFCP` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.pICMS` | texto |
@@ -306,9 +396,9 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMS90.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.CST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.UFST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.pBCOp` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.pICMS` | texto |
@@ -323,14 +413,14 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.vICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSPart.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN101.CSOSN` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN101.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN101.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN101.pCredSN` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN101.vCredICMSSN` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN102.CSOSN` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN102.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN102.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.CSOSN` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.pCredSN` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.pICMSST` | texto |
@@ -342,8 +432,8 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.vFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN201.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.CSOSN` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.pICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.pMVAST` | texto |
@@ -353,7 +443,7 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.vFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN202.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.CSOSN` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.pFCPSTRet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.pICMSEfet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.pRedBCEfet` | texto |
@@ -366,9 +456,9 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.vICMSSTRet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN500.vICMSSubstituto` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.CSOSN` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.modBC` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.modBCST` | numero |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.modBC` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.modBCST` | número |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.pCredSN` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.pFCPST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.pICMS` | texto |
@@ -384,7 +474,7 @@
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.vICMS` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSSN900.vICMSST` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSST.CST` | texto |
-| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSST.orig` | numero |
+| `NFCe.json.infNFe.det[].imposto.ICMS.ICMSST.orig` | número |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSST.pFCPSTRet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSST.pICMSEfet` | texto |
 | `NFCe.json.infNFe.det[].imposto.ICMS.ICMSST.pRedBCEfet` | texto |
@@ -447,8 +537,8 @@
 | `NFCe.json.infNFe.det[].imposto.ISSQN.cMunFG` | texto |
 | `NFCe.json.infNFe.det[].imposto.ISSQN.cPais` | texto |
 | `NFCe.json.infNFe.det[].imposto.ISSQN.cServico` | texto |
-| `NFCe.json.infNFe.det[].imposto.ISSQN.indISS` | numero |
-| `NFCe.json.infNFe.det[].imposto.ISSQN.indIncentivo` | numero |
+| `NFCe.json.infNFe.det[].imposto.ISSQN.indISS` | número |
+| `NFCe.json.infNFe.det[].imposto.ISSQN.indIncentivo` | número |
 | `NFCe.json.infNFe.det[].imposto.ISSQN.nProcesso` | texto |
 | `NFCe.json.infNFe.det[].imposto.ISSQN.vAliq` | texto |
 | `NFCe.json.infNFe.det[].imposto.ISSQN.vBC` | texto |
@@ -604,7 +694,7 @@
 
 | Caminho no JSON | Tipo |
 | --- | --- |
-| `NFCe.json.infNFe.det[].nItem` | numero |
+| `NFCe.json.infNFe.det[].nItem` | número |
 
 ### `det[].obsItem`
 
@@ -635,8 +725,8 @@
 | `NFCe.json.infNFe.det[].prod.DI[].dDI` | texto |
 | `NFCe.json.infNFe.det[].prod.DI[].dDesemb` | texto |
 | `NFCe.json.infNFe.det[].prod.DI[].nDI` | texto |
-| `NFCe.json.infNFe.det[].prod.DI[].tpIntermedio` | numero |
-| `NFCe.json.infNFe.det[].prod.DI[].tpViaTransp` | numero |
+| `NFCe.json.infNFe.det[].prod.DI[].tpIntermedio` | número |
+| `NFCe.json.infNFe.det[].prod.DI[].tpViaTransp` | número |
 | `NFCe.json.infNFe.det[].prod.DI[].vAFRMM` | texto |
 | `NFCe.json.infNFe.det[].prod.DI[].xLocDesemb` | texto |
 | `NFCe.json.infNFe.det[].prod.EXTIPI` | texto |
@@ -645,7 +735,7 @@
 | `NFCe.json.infNFe.det[].prod.arma[].descr` | texto |
 | `NFCe.json.infNFe.det[].prod.arma[].nCano` | texto |
 | `NFCe.json.infNFe.det[].prod.arma[].nSerie` | texto |
-| `NFCe.json.infNFe.det[].prod.arma[].tpArma` | numero |
+| `NFCe.json.infNFe.det[].prod.arma[].tpArma` | número |
 | `NFCe.json.infNFe.det[].prod.cBenef` | texto |
 | `NFCe.json.infNFe.det[].prod.cEAN` | texto |
 | `NFCe.json.infNFe.det[].prod.cEANTrib` | texto |
@@ -663,7 +753,7 @@
 | `NFCe.json.infNFe.det[].prod.comb.encerrante.vEncFin` | texto |
 | `NFCe.json.infNFe.det[].prod.comb.encerrante.vEncIni` | texto |
 | `NFCe.json.infNFe.det[].prod.comb.origComb[].cUFOrig` | texto |
-| `NFCe.json.infNFe.det[].prod.comb.origComb[].indImport` | numero |
+| `NFCe.json.infNFe.det[].prod.comb.origComb[].indImport` | número |
 | `NFCe.json.infNFe.det[].prod.comb.origComb[].pOrig` | texto |
 | `NFCe.json.infNFe.det[].prod.comb.pBio` | texto |
 | `NFCe.json.infNFe.det[].prod.comb.pGLP` | texto |
@@ -673,7 +763,7 @@
 | `NFCe.json.infNFe.det[].prod.comb.vPart` | texto |
 | `NFCe.json.infNFe.det[].prod.detExport[].nDraw` | texto |
 | `NFCe.json.infNFe.det[].prod.indEscala` | texto |
-| `NFCe.json.infNFe.det[].prod.indTot` | numero |
+| `NFCe.json.infNFe.det[].prod.indTot` | número |
 | `NFCe.json.infNFe.det[].prod.med.cProdANVISA` | texto |
 | `NFCe.json.infNFe.det[].prod.med.vPMC` | texto |
 | `NFCe.json.infNFe.det[].prod.med.xMotivoIsencao` | texto |
@@ -705,9 +795,9 @@
 | `NFCe.json.infNFe.det[].prod.veicProd.cMod` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.chassi` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.cilin` | texto |
-| `NFCe.json.infNFe.det[].prod.veicProd.condVeic` | numero |
+| `NFCe.json.infNFe.det[].prod.veicProd.condVeic` | número |
 | `NFCe.json.infNFe.det[].prod.veicProd.dist` | texto |
-| `NFCe.json.infNFe.det[].prod.veicProd.espVeic` | numero |
+| `NFCe.json.infNFe.det[].prod.veicProd.espVeic` | número |
 | `NFCe.json.infNFe.det[].prod.veicProd.lota` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.nMotor` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.nSerie` | texto |
@@ -715,9 +805,9 @@
 | `NFCe.json.infNFe.det[].prod.veicProd.pesoL` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.pot` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.tpComb` | texto |
-| `NFCe.json.infNFe.det[].prod.veicProd.tpOp` | numero |
+| `NFCe.json.infNFe.det[].prod.veicProd.tpOp` | número |
 | `NFCe.json.infNFe.det[].prod.veicProd.tpPint` | texto |
-| `NFCe.json.infNFe.det[].prod.veicProd.tpRest` | numero |
+| `NFCe.json.infNFe.det[].prod.veicProd.tpRest` | número |
 | `NFCe.json.infNFe.det[].prod.veicProd.tpVeic` | texto |
 | `NFCe.json.infNFe.det[].prod.veicProd.xCor` | texto |
 | `NFCe.json.infNFe.det[].prod.xPed` | texto |
@@ -730,7 +820,7 @@
 | `NFCe.json.infNFe.emit.CNAE` | texto |
 | `NFCe.json.infNFe.emit.CNPJ` | texto |
 | `NFCe.json.infNFe.emit.CPF` | texto |
-| `NFCe.json.infNFe.emit.CRT` | numero |
+| `NFCe.json.infNFe.emit.CRT` | número |
 | `NFCe.json.infNFe.emit.IE` | texto |
 | `NFCe.json.infNFe.emit.IEST` | texto |
 | `NFCe.json.infNFe.emit.IM` | texto |
@@ -801,27 +891,27 @@
 | `NFCe.json.infNFe.ide.NFref[].refNFP.serie` | texto |
 | `NFCe.json.infNFe.ide.NFref[].refNFe` | texto |
 | `NFCe.json.infNFe.ide.NFref[].refNFeSig` | texto |
-| `NFCe.json.infNFe.ide.cDV` | numero |
+| `NFCe.json.infNFe.ide.cDV` | número |
 | `NFCe.json.infNFe.ide.cMunFG` | texto |
 | `NFCe.json.infNFe.ide.cNF` | texto |
 | `NFCe.json.infNFe.ide.cUF` | texto |
 | `NFCe.json.infNFe.ide.dhCont` | texto |
 | `NFCe.json.infNFe.ide.dhEmi` | texto |
 | `NFCe.json.infNFe.ide.dhSaiEnt` | texto |
-| `NFCe.json.infNFe.ide.finNFe` | numero |
-| `NFCe.json.infNFe.ide.idDest` | numero |
-| `NFCe.json.infNFe.ide.indFinal` | numero |
-| `NFCe.json.infNFe.ide.indIntermed` | numero |
-| `NFCe.json.infNFe.ide.indPres` | numero |
-| `NFCe.json.infNFe.ide.mod` | numero |
+| `NFCe.json.infNFe.ide.finNFe` | número |
+| `NFCe.json.infNFe.ide.idDest` | número |
+| `NFCe.json.infNFe.ide.indFinal` | número |
+| `NFCe.json.infNFe.ide.indIntermed` | número |
+| `NFCe.json.infNFe.ide.indPres` | número |
+| `NFCe.json.infNFe.ide.mod` | número |
 | `NFCe.json.infNFe.ide.nNF` | texto |
 | `NFCe.json.infNFe.ide.natOp` | texto |
-| `NFCe.json.infNFe.ide.procEmi` | numero |
+| `NFCe.json.infNFe.ide.procEmi` | número |
 | `NFCe.json.infNFe.ide.serie` | texto |
-| `NFCe.json.infNFe.ide.tpAmb` | numero |
-| `NFCe.json.infNFe.ide.tpEmis` | numero |
-| `NFCe.json.infNFe.ide.tpImp` | numero |
-| `NFCe.json.infNFe.ide.tpNF` | numero |
+| `NFCe.json.infNFe.ide.tpAmb` | número |
+| `NFCe.json.infNFe.ide.tpEmis` | número |
+| `NFCe.json.infNFe.ide.tpImp` | número |
+| `NFCe.json.infNFe.ide.tpNF` | número |
 | `NFCe.json.infNFe.ide.verProc` | texto |
 | `NFCe.json.infNFe.ide.xJust` | texto |
 
@@ -835,7 +925,7 @@
 | `NFCe.json.infNFe.infAdic.obsCont[].xTexto` | texto |
 | `NFCe.json.infNFe.infAdic.obsFisco[].xCampo` | texto |
 | `NFCe.json.infNFe.infAdic.obsFisco[].xTexto` | texto |
-| `NFCe.json.infNFe.infAdic.procRef[].indProc` | numero |
+| `NFCe.json.infNFe.infAdic.procRef[].indProc` | número |
 | `NFCe.json.infNFe.infAdic.procRef[].nProc` | texto |
 | `NFCe.json.infNFe.infAdic.procRef[].tpAto` | texto |
 
@@ -868,9 +958,9 @@
 | `NFCe.json.infNFe.pag.detPag[].card.cAut` | texto |
 | `NFCe.json.infNFe.pag.detPag[].card.idTermPag` | texto |
 | `NFCe.json.infNFe.pag.detPag[].card.tBand` | texto |
-| `NFCe.json.infNFe.pag.detPag[].card.tpIntegra` | numero |
+| `NFCe.json.infNFe.pag.detPag[].card.tpIntegra` | número |
 | `NFCe.json.infNFe.pag.detPag[].dPag` | texto |
-| `NFCe.json.infNFe.pag.detPag[].indPag` | numero |
+| `NFCe.json.infNFe.pag.detPag[].indPag` | número |
 | `NFCe.json.infNFe.pag.detPag[].tPag` | texto |
 | `NFCe.json.infNFe.pag.detPag[].vPag` | texto |
 | `NFCe.json.infNFe.pag.detPag[].xPag` | texto |
@@ -930,7 +1020,7 @@
 | `NFCe.json.infNFe.total.ICMSTot.vST` | texto |
 | `NFCe.json.infNFe.total.ICMSTot.vSeg` | texto |
 | `NFCe.json.infNFe.total.ICMSTot.vTotTrib` | texto |
-| `NFCe.json.infNFe.total.ISSQNtot.cRegTrib` | numero |
+| `NFCe.json.infNFe.total.ISSQNtot.cRegTrib` | número |
 | `NFCe.json.infNFe.total.ISSQNtot.dCompet` | texto |
 | `NFCe.json.infNFe.total.ISSQNtot.vBC` | texto |
 | `NFCe.json.infNFe.total.ISSQNtot.vCOFINS` | texto |
@@ -955,7 +1045,7 @@
 | Caminho no JSON | Tipo |
 | --- | --- |
 | `NFCe.json.infNFe.transp.balsa` | texto |
-| `NFCe.json.infNFe.transp.modFrete` | numero |
+| `NFCe.json.infNFe.transp.modFrete` | número |
 | `NFCe.json.infNFe.transp.reboque[].RNTC` | texto |
 | `NFCe.json.infNFe.transp.reboque[].UF` | texto |
 | `NFCe.json.infNFe.transp.reboque[].placa` | texto |
@@ -992,7 +1082,7 @@
 
 ### `NFCe`
 
-Resolvido pelo adapter: `uuid` e a chave de idempotencia e `xml` e o caminho de XML pronto.
+Resolvido pelo adapter: `uuid` é a chave de idempotência e `xml` é o caminho do XML pronto.
 
 | Caminho no JSON | Tipo |
 | --- | --- |
@@ -1004,15 +1094,15 @@ Resolvido pelo adapter: `uuid` e a chave de idempotencia e `xml` e o caminho de 
 
 ### `paramsPDF`
 
-Resolvido pelo adapter: controla a geracao do DANFE na resposta (`gerarPDF`, `pdf_response`).
+Resolvido pelo adapter: controla a geração do DANFE na resposta (`gerarPDF`, `pdf_response`).
 
 | Caminho no JSON | Tipo |
 | --- | --- |
 | `paramsPDF.csc` | texto |
 | `paramsPDF.gerarPDF` | booleano |
 | `paramsPDF.imprimir` | booleano |
-| `paramsPDF.indexCSC` | numero |
-| `paramsPDF.indicePagina` | numero |
+| `paramsPDF.indexCSC` | número |
+| `paramsPDF.indicePagina` | número |
 | `paramsPDF.logoBase64` | texto |
 | `paramsPDF.nomeImpressora` | texto |
 | `paramsPDF.tamanhoPapel` | texto |
