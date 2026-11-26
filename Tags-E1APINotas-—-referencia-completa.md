@@ -1,5 +1,3 @@
-# Tags da E1 API — Referência Completa
-
 Documento de referência para integração via dialeto JSON da API E1. Contém as novas tags suportadas pelo Hub (incluindo a Reforma Tributária e alterações recentes) e o catálogo completo de campos mapeados.
 
 ---
