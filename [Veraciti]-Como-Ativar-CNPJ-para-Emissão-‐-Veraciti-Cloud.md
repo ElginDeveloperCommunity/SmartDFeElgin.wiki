@@ -109,8 +109,7 @@ Para liberar a emissão no Veraciti Cloud, verifique os pré-requisitos essencia
 | :-: | :--- | :---: | :--- |
 | 1 | Empresa cadastrada | Obrigatório | Via console ou via API |
 | 2 | Certificado digital A1 válido | Obrigatório | Vinculado no cadastro ou atualizado |
-| 3 | Dispositivo/Emissor ativado | Obrigatório | Ativado por código e vinculado ao CNPJ |
-| 4 | Credencial de API criada | Obrigatório | Token gerado com ambiente, séries e numeração |
+| 3 | Credencial de API criada | Obrigatório | Token gerado com ambiente, séries e numeração |
 
 ---
 
@@ -120,10 +119,8 @@ Utilize este roteiro para acompanhar cada etapa da ativação:
 
 - [ ] **1. Cadastro do CNPJ:** Empresa cadastrada no console ou via API
 - [ ] **2. Certificado Digital:** Certificado A1 enviado e data de validade conferida
-- [ ] **3. Dispositivo/Emissor:** Emissor ativado por código e associado à empresa
-- [ ] **4. Credencial de API e Parâmetros:** Token gerado na API com ambiente (Homologação/Produção), série e última nota configurados
-- [ ] **5. Teste de Emissão:** Nota emitida com sucesso em **Homologação**
-- [ ] **6. Liberação para Produção:** Credencial em ambiente de Produção e emissões fiscais liberadas
+- [ ] **3. Credencial de API e Parâmetros:** Token gerado na API com ambiente (Homologação/Produção), série e última nota configurados
+- [ ] **4. Teste de Emissão:** Nota emitida com sucesso
 
 ---
 
