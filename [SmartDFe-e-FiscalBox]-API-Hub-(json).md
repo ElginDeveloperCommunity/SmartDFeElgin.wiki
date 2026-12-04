@@ -184,7 +184,8 @@ O corpo da requisição deve ser enviado em JSON com os seguintes campos:
 | `valor` | number | Valor pago nesta forma de pagamento. |
 
 
-🔗 [referencia_campos_nota_json.json](https://github.com/user-attachments/files/32749269/referencia_campos_nota_json.json)
+🔗 [referencia_campos_nota_json.json](https://github.com/user-attachments/files/35873188/referencia_campos_nota_json.json)
+
 
 ---
 
