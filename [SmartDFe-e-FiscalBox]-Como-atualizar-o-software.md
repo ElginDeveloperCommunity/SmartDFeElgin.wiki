@@ -1,50 +1,57 @@
-Existem duas formas de enviar comandos pela plataforma: 
+# Guia de Atualização de Software de Dispositivos
 
-- Por dispositivo individual 
+No Console Veraciti, manter os dispositivos (como o SmartNFCe) e os agentes integradores atualizados é fundamental para garantir a estabilidade das emissões, a segurança dos dados e o cumprimento das normativas fiscais.
 
-- Por empresa (abrangendo todos os dispositivos vinculados à empresa selecionada) 
+## Como identificar uma atualização disponível
 
-## **Enviando comandos por dispositivo** 
+Na tela de **Dispositivos** (`/devices`), observe a coluna de *Status*. Quando um equipamento estiver desatualizado, aparecerá uma tag indicativa azul com a mensagem **"Atualização disponível"** logo ao lado do seu status atual. Esse ícone é o aviso de que uma nova versão do software já pode ser instalada.
 
-Ao acessar o portal Veraciti clique na aba dispositivos. 
+<img src="/knowledge/imagens/6b12f22a706b00a30ce87b03" alt="Tag de atualização disponível na tela de Dispositivos" width="800" />
 
-<img width="886" height="443" alt="image" src="https://github.com/user-attachments/assets/7a248cea-3a06-4d34-8340-66e6ececd97d" />
+<img src="/knowledge/imagens/6b12f23a706b00a30ce87b04" alt="Detalhe do aviso de atualização disponível" width="800" />
 
-Os dispositivos que tiverem desatualizados apresentarão a mensagem” **Atualização disponível** ” ao lado da coluna Status. 
+---
 
-<img width="886" height="120" alt="image" src="https://github.com/user-attachments/assets/cc215b57-3504-476e-be4f-b25a5cdad4c5" />
+## Métodos de Atualização
 
-Selecione o dispositivo que queira atualizar clicando em cima do código do dispositivo. 
+Para realizar a atualização, o sistema utiliza a arquitetura de **Comandos Remotos**. Existem duas maneiras de executar esse procedimento: individualmente ou em lote.
 
-<img width="886" height="114" alt="image" src="https://github.com/user-attachments/assets/171ef282-1921-43a7-9788-82ce111287de" />
+### Método 1: Atualização Individual (Por Dispositivo)
 
-Já na página do dispositivo, desça até os campos de históricos de comandos e clique em enviar comando. 
+Recomendado quando você precisa testar a atualização em um caixa específico ou atualizar um único terminal isolado.
 
-<img width="886" height="412" alt="image" src="https://github.com/user-attachments/assets/2d070000-2eb4-4843-b8a6-4313b4a6043c" />
+1. Acesse a aba **Dispositivos** (`/devices`) no menu lateral.
+2. Identifique o equipamento que possui o aviso de atualização disponível.
+3. Clique sobre o nome/ID do dispositivo para abrir a sua tela de detalhes.
+4. Dentro do perfil do dispositivo, acesse a área de **Histórico de comandos** (ou aba de ações).
 
-Seleciona o comando atualizar software e clique em enviar comando. 
+   <img src="/knowledge/imagens/6b12f269706b00a30ce87b05" alt="Histórico de comandos no perfil do dispositivo" width="800" />
 
-<img width="845" height="616" alt="image" src="https://github.com/user-attachments/assets/e9652209-5b88-449b-9f31-b77bdd72be14" />
+5. Utilize o botão para **Enviar Comando**.
+6. Na lista de ações, selecione o comando para **Atualização de software** e confirme o envio.
 
-Pronto, seu comando foi enviado. Após enviado o comando ficará no histórico e você deverá aguardar até que o campo status fique com status de “sucesso”. 
+   <img src="/knowledge/imagens/6b12f285706b00a30ce87b06" alt="Botão Enviar Comando no dispositivo" width="800" />
 
-<img width="886" height="668" alt="image" src="https://github.com/user-attachments/assets/9b4bfcd6-5dad-4e91-a16d-976cea58a5af" />
+   <img src="/knowledge/imagens/6b12f2b3706b00a30ce87b07" alt="Seleção do comando de atualização de software" width="800" />
 
-<img width="886" height="448" alt="image" src="https://github.com/user-attachments/assets/eb99507a-0bf8-4ce5-9e71-5cf76f3ed745" />
+   <img src="/knowledge/imagens/6b12f2ba706b00a30ce87b08" alt="Confirmação do envio do comando" width="800" />
 
-Após o status “Sucesso” a atualização está concluída. 
+### Método 2: Atualização em Lote (Menu Comandos)
 
-Atualizando um grupo de dispositivos ou a base toda. 
+Recomendado para rotinas de manutenção onde é necessário atualizar todos os caixas de uma empresa ou fazer uma atualização geral.
 
-- Por empresa (abrangendo todos os dispositivos vinculados à empresa selecionada) 
+1. Acesse a aba **Comandos** (`/commands`) no menu principal.
+2. Clique no botão de **Enviar Comando**.
 
-Clique em comandos, enviar comando. 
+   <img src="/knowledge/imagens/6b12f2d4706b00a30ce87b09" alt="Tela de Comandos com botão Enviar Comando" width="800" />
 
-<img width="886" height="414" alt="image" src="https://github.com/user-attachments/assets/a7937460-c90b-40d1-8ec9-4b59e3f109f1" />
+3. No formulário de envio, configure a ação:
+   * **Comando**: Selecione a opção para atualizar o software/agente.
+   * **Alvo/Filtro**: Escolha se o comando será disparado para uma **Empresa específica** (atualizando todos os dispositivos dela) ou se será um comando mais abrangente.
 
-Seleciona o comando atualizar software, selecione a empresa que deseja atualizar ou deixe todas para atualizar a base inteira e clique em enviar comando. 
+   <img src="/knowledge/imagens/6b12f2e5706b00a30ce87b0a" alt="Formulário de envio de comando em lote" width="800" />
 
-<img width="886" height="421" alt="image" src="https://github.com/user-attachments/assets/9105220d-01dd-433c-bdea-7772c2b9ec04" />
+4. **Execução**: Escolha se deseja que a atualização ocorra imediatamente ou faça o **agendamento** para um horário fora do expediente (evitando paradas de caixa).
+5. Envie o comando.
 
-O comando de atualização será enviado para toda a base, retornará o status de sucesso ou não no histórico de comandos. 
-
+> **Dica:** Independentemente do método escolhido, você pode acompanhar o progresso das atualizações acessando os detalhes do comando na tela `/commands`. Lá você verá o histórico individual informando se a atualização foi bem-sucedida ou se houve falha em cada equipamento.
