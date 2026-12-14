@@ -37,3 +37,15 @@ Os logs são importantes para análise e diagnóstico de possíveis problemas.
 
 Pronto o download dos logs será efetuado e poderá ser enviado para análises. 
 
+### Opção 2: Coleta local
+
+Caso tenha ocorrido perda de comunicação entre o Veraciti e o dispositivo, ou caso prefira coletar os logs diretamente, siga o procedimento abaixo.
+
+Acesse o computador onde o **SmartDFe está instalado**, utilizando acesso remoto, ou diretamente na máquina.
+
+Localize o arquivo de log no seguinte diretório:
+
+`C:\SmartNFCe\logs.txt`
+
+Após localizar o arquivo, faça uma cópia e encaminhe-o para análise técnica.
+
