@@ -81,6 +81,9 @@ Tenha em mãos:
 3. Aceite os termos de uso e clique em **Avançar**.
 4. Na tela **Componentes**, selecione **somente** a opção **Dispatcher (HUB)** e clique em **Avançar**.
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/b6f2e347-1821-4dd5-a34b-b4fbccf29638" />
+
+
 > [!IMPORTANT]
 > **Dispatcher (HUB)** é a única opção que deve ser marcada nesta etapa.
 
@@ -101,8 +104,15 @@ Preencha os campos conforme a tabela abaixo:
 **Passo a passo:**
 
 1. Informe o `Client ID` e o `CNPJ do Cliente`.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/52782882-0d8c-424f-98e2-e2282f8a2ee6" />
+
+
 2. Clique em **Avançar**.
 3. Informe o `Diretório Monitorado`.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/e65be15e-85b9-4df5-8cb1-a63c644458f1" />
+
 
 > [!WARNING]
 > O SmartDispatcher monitora a pasta selecionada e todas as suas subpastas.
