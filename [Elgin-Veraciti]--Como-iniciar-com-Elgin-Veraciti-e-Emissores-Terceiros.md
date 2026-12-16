@@ -5,9 +5,13 @@
 
 ---
 
+# Homologação – Veraciti Emissores Terceiros (SmartDispatcher)
+
 A linha completa de documentos fiscais da Elgin oferece praticidade e segurança para que a Software House possa focar no principal objetivo do seu software.
 
 Para softwares que já possuem emissor fiscal próprio (emissores terceiros), disponibilizamos o **SmartDispatcher**: um software para Windows que monitora o diretório onde seu sistema armazena os XMLs, realizando a custódia dos documentos fiscais de forma automática no Portal Veraciti — **sem necessidade de integração por código**.
+
+> 💡 **Alternativa via API:** Caso prefira, também é possível integrar diretamente via **API** para realizar a custódia dos documentos fiscais no Portal Veraciti. Nessa modalidade, há necessidade de desenvolvimento no sistema, porém **não há necessidade de instalação local**.
 
 ---
 
@@ -82,9 +86,7 @@ Entre em contato com nosso time de especialistas pelo canal oficial de WhatsApp:
 Um especialista irá criar seu cadastro no portal Veraciti (**obrigatório**) e gerar:
 - **Client ID** — código da sua empresa gerado pela plataforma
 
-
 Tenha em mãos para a instalação:
-
 - Client ID fornecido pela Elgin
 - CNPJ do cliente
 - Caminho da pasta onde os XMLs são armazenados
@@ -99,7 +101,8 @@ Em seguida, siga o tutorial oficial de instalação e ativação:
 **Resumo do procedimento:**
 1. Clique com o botão direito sobre o instalador e selecione **Executar como administrador**.
 2. Aceite os termos de uso e clique em **Avançar**.
-3. Na tela **Componentes**, selecione **Dispatcher (HUB)** e clique em **Avançar**.
+3. Na tela **Componentes**, selecione **somente** a opção **Dispatcher (HUB)** e clique em **Avançar**.
+   > ⚠️ **Importante:** **Dispatcher (HUB)** é a única opção que deve ser marcada nesta etapa.
 4. Informe o **Client ID** e o **CNPJ do Cliente** e clique em **Avançar**.
 5. Informe o **Diretório Monitorado** (pasta onde o sistema emissor grava os XMLs) e clique em **Avançar**.
    > O SmartDispatcher monitora a pasta selecionada e todas as suas subpastas. Caso o sistema organize os XMLs em várias pastas, selecione apenas a pasta principal que contém todas elas.
