@@ -1,4 +1,9 @@
-# Veraciti para Emissores Terceiros - SmartDispatcher
+# Procedimento de Instalação — Elgin SmartDispatcher
+
+<img height="250" alt="WhatsApp Image 2026-04-28 at 14 43 57 (1)" src="https://github.com/user-attachments/assets/b58e831d-60f1-4111-8252-4856518318d7" />
+
+
+---
 
 Este documento descreve o **Elgin SmartDispatcher**, componente para emissores terceiros que realiza a captura e custódia de documentos fiscais no portal **Veraciti**.
 
@@ -57,12 +62,11 @@ O SmartDispatcher captura:
 
 ## 4. Pré-requisitos
 
-Antes de iniciar a instalação, entre em contato com a equipe Elgin (WhatsApp **+55 11 99851-9559**, opção **2**) para criar seu cadastro no portal Veraciti (obrigatório) e gerar o `Client ID`.
+Antes de iniciar a instalação, tenha em mãos:
 
-Tenha em mãos:
-
-* `Client ID` fornecido pela Elgin
-* `CNPJ` do cliente
+* Licença fornecida pela Elgin
+* Client ID fornecido pela Elgin
+* CNPJ do cliente
 * Caminho da pasta onde os XMLs são armazenados
 
 ---
@@ -70,16 +74,12 @@ Tenha em mãos:
 ## 5. Passo 1: Download e instalação
 
 1. Acesse o repositório oficial da Elgin no GitHub e faça o download do instalador do SmartDispatcher:
-   * [Baixar instalador - PortalVeraciti (GitHub)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/PortalVeraciti)
-   * [Guia oficial de instalação do componente SmartDispatcher (Wiki)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BElgin-Veraciti%5D--Guia-de-Instala%C3%A7%C3%A3o-do-Componente-SmartDispatcher)
+   * [Repositório oficial - SmartDFeElgin](https://github.com/ElginDeveloperCommunity/SmartDFeElgin)
 2. Clique com o botão direito sobre o instalador e selecione **Executar como administrador**.
-3. Aceite os termos de uso e clique em **Avançar**.
-4. Na tela **Componentes**, selecione **somente** a opção **Dispatcher (HUB)** e clique em **Avançar**.
-
-> [!IMPORTANT]
-> **Dispatcher (HUB)** é a única opção que deve ser marcada nesta etapa.
-
-5. Após concluir esta etapa, prossiga para o Passo 2.
+3. Aceite os termos de uso.
+4. Clique em **Avançar**.
+5. Na tela **Componentes**, selecione **Dispatcher (HUB)** e clique em **Avançar**.
+6. Após concluir esta etapa, prossiga para o Passo 2.
 
 ---
 
@@ -90,12 +90,13 @@ Preencha os campos conforme a tabela abaixo:
 | Campo | Descrição |
 | ----- | --------- |
 | `Client ID` | Código gerado pela Elgin ao cadastrar a empresa na plataforma Veraciti |
+| `Licença` | Código de licença fornecido pela Elgin |
 | `CNPJ do Cliente` | CNPJ da empresa que utilizará o SmartDispatcher |
 | `Diretório Monitorado` | Pasta onde o sistema emissor grava os XMLs dos documentos fiscais |
 
 **Passo a passo:**
 
-1. Informe o `Client ID` e o `CNPJ do Cliente`.
+1. Informe o `Client ID`, a `Licença` e o `CNPJ do Cliente`.
 2. Clique em **Avançar**.
 3. Informe o `Diretório Monitorado`.
 
@@ -110,24 +111,11 @@ Preencha os campos conforme a tabela abaixo:
 
 ---
 
-## 7. Passo 3: Autorização na Plataforma Veraciti
-
-1. Acesse a plataforma **Veraciti**.
-2. Abra a aba **Dispositivos**.
-3. Localize o dispositivo recém-instalado.
-4. Clique em **Autorizar**.
-5. Selecione a opção **Apenas autorizar**.
-
-> [!NOTE]
-> Após a autorização, o SmartDispatcher iniciará automaticamente o monitoramento da pasta configurada e enviará os XMLs para a plataforma Veraciti, onde ficarão armazenados para consulta.
-
----
-
 ## Resumo rápido (checklist)
 
 1. [ ] Separar `Client ID`, `CNPJ do Cliente` e caminho da pasta de XMLs
 2. [ ] Baixar instalador no repositório oficial e executar como administrador
-3. [ ] Selecionar **somente** o componente `Dispatcher (HUB)`
+3. [ ] Selecionar componente `Dispatcher (HUB)`
 4. [ ] Informar `Client ID` e `CNPJ do Cliente`
 5. [ ] Informar `Diretório Monitorado` (pasta principal, com subpastas incluídas)
-6. [ ] Concluir instalação, autorizar o dispositivo na aba **Dispositivos** (**Autorizar** > **Apenas autorizar**) e validar a captura e custódia no portal Veraciti
+6. [ ] Concluir instalação e validar captura e custódia no portal Veraciti
