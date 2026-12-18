@@ -61,13 +61,13 @@ Emissor 100% online via API REST, sem necessidade de instalação local. Ideal p
 
 #### Tabela comparativa
 
-| Recurso | SmartDFe | FiscalBox | Veraciti Emissor |
-|---|---|---|---|
-| Controle de numeração, assinatura, impostos, QR Code, DANFE, impressão | ✅ | ✅ | ✅ |
-| Custódia em nuvem + Portal Veraciti | ✅ | ✅ | ✅ |
-| Contingência automática offline (sem internet) | ✅ | ✅ | — *exige internet, só cobre SEFAZ fora do ar* |
-| Instalação local | Windows / Linux / Android | Não — hardware dedicado | Não — só API Cloud |
-| Integração | DLL (Windows) / AAR (Android) / API Nativa XML / API Hub JSON | DLL / API Nativa XML / API Hub JSON | API Cloud REST |
+| Recurso                                                              | SmartDFe                                                      | FiscalBox                           | Veraciti Emissor                              |
+| :------------------------------------------------------------------- | :-----------------------------------------------------------: | :---------------------------------: | :-------------------------------------------: |
+| Controle de numeração, assinatura, impostos, QR Code, DANFE, impressão | ✅                                                            | ✅                                  | ✅                                            |
+| Custódia em nuvem + Portal Veraciti                                  | ✅                                                            | ✅                                  | ✅                                            |
+| Contingência automática offline (sem internet)                       | ✅                                                            | ✅                                  | — *exige internet, só cobre SEFAZ fora do ar* |
+| Instalação local                                                     | Windows / Linux / Android                                     | Não — hardware dedicado             | Não — só API Cloud                            |
+| Integração                                                           | DLL (Windows) / AAR (Android) / API Nativa XML / API Hub JSON | DLL / API Nativa XML / API Hub JSON | API Cloud REST                                |
 
 ### Portal Veraciti (Gestão e Inteligência Fiscal)
 Plataforma centralizada para gestão, monitoramento e análise das operações fiscais.
