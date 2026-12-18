@@ -1,12 +1,12 @@
 ## Homologação – Elgin Documentos Fiscais
 
-**SmartDFe** – Software Emissor para Windows | **FiscalBox** – Hardware Emissor | **Veraciti Emissor** – Emissor Cloud
+**SmartDFe** – Software Emissor para Windows, Linux e Android | **FiscalBox** – Hardware Emissor | **Veraciti Emissor** – Emissor Cloud
 
 A linha completa de documentos fiscais da Elgin oferece praticidade e segurança para que a Software House possa focar no principal objetivo do seu software.
 
 Disponibilizamos diferentes opções para emissão de documentos fiscais, além de recursos para gestão e monitoramento das operações realizadas nos ambientes de seus clientes:
 
-- **SmartDFe – Software Emissor** para Windows.
+- **SmartDFe – Software Emissor** para Windows, Linux e Android.
 - **FiscalBox – Hardware Emissor.**
 - **Veraciti Emissor – Emissor Cloud.**
 
@@ -48,7 +48,7 @@ Os três emissores compartilham o mesmo motor fiscal da Elgin:
 - ✅ Custódia dos documentos em nuvem + Portal Veraciti
 
 ### SmartDFe — Software Emissor
-Software emissor para Windows e Android (via AAR), instalado no PDV ou servidor local. Ideal para quem quer aproveitar o hardware existente.
+Software emissor para Windows, Linux e Android (via AAR), instalado no PDV ou servidor local. Ideal para quem quer aproveitar o hardware existente.
 **Diferencial:** gestão automática de contingência offline.
 
 ### FiscalBox — Hardware Emissor
@@ -61,13 +61,13 @@ Emissor 100% online via API REST, sem necessidade de instalação local. Ideal p
 
 #### Tabela comparativa
 
-| Recurso | SmartDFe | FiscalBox | Veraciti Cloud |
+| Recurso | SmartDFe | FiscalBox | Veraciti Emissor |
 |---|---|---|---|
 | Controle de numeração, assinatura, impostos, QR Code, DANFE, impressão | ✅ | ✅ | ✅ |
 | Custódia em nuvem + Portal Veraciti | ✅ | ✅ | ✅ |
 | Contingência automática offline (sem internet) | ✅ | ✅ | — *exige internet, só cobre SEFAZ fora do ar* |
-| Instalação local | Windows / Android | Não — hardware dedicado | Não — só API Cloud |
-| Integração | DLL / API Nativa XML / API Hub JSON | DLL / API Nativa XML / API Hub JSON | API Cloud REST |
+| Instalação local | Windows / Linux / Android | Não — hardware dedicado | Não — só API Cloud |
+| Integração | DLL (Windows) / AAR (Android) / API Nativa XML / API Hub JSON | DLL / API Nativa XML / API Hub JSON | API Cloud REST |
 
 ### Portal Veraciti (Gestão e Inteligência Fiscal)
 Plataforma centralizada para gestão, monitoramento e análise das operações fiscais.
@@ -116,7 +116,7 @@ Emissão 100% online, não sendo possível emitir sem internet.
 - **Contingência:** Suporte para contingência apenas quando a SEFAZ está fora do ar, mas **exige internet** para realizar o acesso à API.
 
 #### 🔄 Híbrida (Local + Cloud)
-**Produtos utilizáveis:** **SmartDFe – Software Emissor (Windows / Android)** e **FiscalBox – Hardware Emissor**
+**Produtos utilizáveis:** **SmartDFe – Software Emissor (Windows / Linux / Android)** e **FiscalBox – Hardware Emissor**
 Emissor local com custódia e gestão Cloud em tempo real.
 - **Alta Disponibilidade:** Não para de emitir sem internet e não para de emitir se a SEFAZ estiver fora do ar.
 - **Sincronização:** Todas as notas são sincronizadas com a nuvem e armazenadas em tempo real. Caso fique sem internet, as notas emitidas offline serão sincronizadas assim que a conexão retornar.
@@ -124,7 +124,7 @@ Emissor local com custódia e gestão Cloud em tempo real.
 > 📌 **Resumo:** Escolheu **100% Cloud** → usa o **Veraciti Emissor**. Escolheu **Híbrida** → usa o **SmartDFe** ou o **FiscalBox**. Independente da arquitetura, a custódia e gestão são feitas pelo **Portal Veraciti**.
 
 > ❓ **Dúvida sobre o funcionamento dos emissores e qual arquitetura escolher?**
-> Agende uma reunião inicial de homologação, nossos especialistas irão te atender e auxiliá-los a escolher o modelo ideal para o seu software.
+> Agende uma reunião inicial de homologação; nossos especialistas irão atendê-lo e auxiliá-lo a escolher o modelo ideal para o seu software.
 > 🔗 [Agendar Reunião Inicial de Homologação](https://bookings.cloud.microsoft/book/Homologaes@elgin.com.br/?ismsaljsauthenabled)
 
 ### 3. Instalação do Ambiente de Homologação
@@ -133,11 +133,9 @@ O processo de configuração do ambiente varia conforme a arquitetura escolhida 
 
 #### Para Arquitetura Híbrida (Local + Cloud)
 Com o **Client ID** em mãos, faça o download do instalador:
-
 🔗 [Baixar Instalador](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Instaladores)
 
 Em seguida, siga o tutorial oficial de instalação e ativação em ambiente de homologação:
-
 🔗 [Guia de Instalação do Elgin SmartDFe](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Guia-de-Instala%C3%A7%C3%A3o-do-Elgin-SmartDFe)
 
 #### Para Arquitetura 100% Cloud
@@ -151,33 +149,28 @@ Acesse o Portal Veraciti e siga os passos abaixo para gerar sua credencial:
 Pronto! Uma credencial será gerada e você estará apto a iniciar a integração.
 
 ### 4. Escolhendo o Tipo de Integração
-A plataforma Elgin Documentos Fiscais oferece diferentes modalidades de integração para se adaptar à arquitetura do seu software:
-- Biblioteca — DLL
-- API REST
-- Outros modelos de integração
+Após a instalação, escolha o tipo de integração mais adequado à arquitetura do seu software:
+- **Arquitetura Híbrida:** Biblioteca — DLL (Windows) / AAR (Android), API Nativa (XML) e API Hub (JSON)
+- **Arquitetura 100% Cloud:** API Cloud (REST)
 
 > 💡 **Nota:** Nossa equipe de especialistas está disponível para orientar você na escolha da abordagem mais adequada às suas necessidades técnicas. Além disso, o SmartDFe oferece suporte completo para geração e impressão de PDF dos documentos fiscais.
 
-Após a instalação, escolha o tipo de integração mais adequado ao seu software. Documentações específicas estão disponíveis para cada modalidade:
+Documentações específicas estão disponíveis para cada modalidade:
 
 #### 🔄 Integrações para Arquitetura Híbrida
-> 💡 **Nota:** Essas integrações são exclusivas para a **Arquitetura Híbrida** e podem ser utilizadas no SmartDFe Windows, SmartDFe Android e FiscalBox.
+> 💡 **Nota:** Essas integrações são exclusivas para a **Arquitetura Híbrida** e podem ser utilizadas no SmartDFe (Windows, Linux e Android) e FiscalBox.
 
-##### 📌 Biblioteca — DLL
+##### 📌 Biblioteca — DLL (Windows) / AAR (Android)
 Oferece suporte completo para emissão, geração de XML, geração de DANFE e impressão.
-
 🔗 [Documentação — Componente DLL](https://elgindevelopercommunity.github.io/group__g11.html)  
-
 🔗 [Download das Bibliotecas](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe/Bibliotecas)
 
 ##### 📌 API Nativa (XML)
 Utilizada para realizar a emissão e acessar os endpoints completos da SEFAZ utilizando arquivos XML. Retorna o XML assinado ou o resultado da requisição.
-
 🔗 [Documentação — API Nativa (XML)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-API-Nativa-(xml))
 
 ##### 📌 API Hub (JSON)
-Oferece suporte completo para emissão, geração de DANFE e impressão via spooler do Windows utilizando comunicação baseada em JSON.
-
+Oferece suporte completo para emissão, geração de DANFE e impressão (via spooler no Windows) utilizando comunicação baseada em JSON.
 🔗 [Documentação — API Hub (JSON)](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe-e-FiscalBox%5D-API-Hub-(json))
 
 #### ☁️ Integração para Arquitetura 100% Cloud
@@ -185,12 +178,10 @@ Oferece suporte completo para emissão, geração de DANFE e impressão via spoo
 
 ##### 📌 API Cloud (REST)
 A comunicação é realizada via API de forma totalmente online.
-
 🔗 [Documentação — API Veraciti](https://docs.veraciti.com.br/)
 
 #### 📌 Software Exemplo de Integração
 Exemplos de integração em diversas linguagens de programação estão disponíveis no repositório oficial:
-
 🔗 [Exemplos de Integração](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/tree/master/SmartDFe%20e%20FiscaBox/Exemplos)
 
 ### 5. Integrando seu Software
@@ -198,11 +189,9 @@ Após escolher o tipo de integração e baixar todo o material de apoio, insira 
 
 #### Roteiro de Testes e Integração
 Durante o processo de homologação, utilize o roteiro de testes para acompanhar a evolução da integração. Ao final, envie o roteiro preenchido ao time Elgin conforme as instruções disponíveis no link abaixo:
-
-🔗 [Roteiro de Homologação (SmartDFe e FiscalBox).xlsx](https://github.com/user-attachments/files/32749099/Roteiro_Homologacao_SmartDFe.e.FiscalBox_v4_.xlsx)
+🔗 [Roteiro de Homologação (SmartDFe e FiscalBox).xlsx](https://github.com/user-attachments/files/27258765/Roteiro_Homologacao_SmartDFe.e.FiscalBox.xlsx)
 
 Cada forma de integração escolhida terá referenciado em sua documentação o guia de tratamento de retorno.
-
 - 🔗 [Tabela de retornos Sefaz](https://github.com/ElginDeveloperCommunity/SmartDFeElgin/wiki/%5BSmartDFe%5D-Tabela-de-Retornos) — tabela para consultar o cStat da SEFAZ e seus significados.
 
 ---
